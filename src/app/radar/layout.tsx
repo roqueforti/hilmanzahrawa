@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Personal Job Radar — Private Job Intelligence',
   description: 'Private international freelance and remote job intelligence platform for Hilman Zahrawa.',

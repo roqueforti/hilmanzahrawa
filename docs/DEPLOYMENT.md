@@ -19,4 +19,4 @@ Configure these variables in **Vercel Project Settings > Environment Variables**
 - `APP_URL`
 
 ## 3. Scheduled Synchronization
-`vercel.json` schedules `/api/radar/cron/sync` every 20 minutes (`*/20 * * * *`). Vercel automatically sends `Authorization: Bearer $CRON_SECRET` when `CRON_SECRET` is configured.
+`vercel.json` schedules `/api/radar/cron/sync` daily (`0 1 * * *`) for compatibility with Vercel Hobby plans. If you are on Vercel Pro or use an external scheduler (e.g. GitHub Actions or cron-job.org every 20–30 minutes), call `/api/radar/cron/sync` with header `Authorization: Bearer <CRON_SECRET>`.

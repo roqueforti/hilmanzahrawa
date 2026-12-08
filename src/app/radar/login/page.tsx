@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Lock, Radar, AlertCircle, ArrowRight } from 'lucide-react';
 import { getBrowserSupabase } from '@/components/radar/RadarShell';
 
-export default function RadarLoginPage() {
+function RadarLoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = searchParams.get('next') || '/radar';
@@ -115,5 +115,13 @@ export default function RadarLoginPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function RadarLoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
+      <RadarLoginForm />
+    </Suspense>
   );
 }

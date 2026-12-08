@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -19,7 +19,7 @@ import RadarShell, {
 } from '@/components/radar/RadarShell';
 import type { JobWithMatch } from '@/lib/radar/types';
 
-export default function JobExplorerPage() {
+function JobExplorerContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -507,5 +507,13 @@ export default function JobExplorerPage() {
         </div>
       )}
     </RadarShell>
+  );
+}
+
+export default function JobExplorerPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
+      <JobExplorerContent />
+    </Suspense>
   );
 }

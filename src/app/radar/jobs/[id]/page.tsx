@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -20,7 +20,7 @@ import RadarShell, {
 } from '@/components/radar/RadarShell';
 import type { ApplicationStatus, JobWithMatch } from '@/lib/radar/types';
 
-export default function JobDetailPage() {
+function JobDetailContent() {
   const params = useParams<{ id: string }>();
   const searchParams = useSearchParams();
   const [job, setJob] = useState<JobWithMatch | null>(null);
@@ -543,5 +543,13 @@ export default function JobDetailPage() {
         </div>
       )}
     </RadarShell>
+  );
+}
+
+export default function JobDetailPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-slate-50" />}>
+      <JobDetailContent />
+    </Suspense>
   );
 }
