@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { RefreshCw, CheckCircle2, AlertTriangle } from 'lucide-react';
+import { RefreshCw, CheckCircle2, AlertTriangle, Send } from 'lucide-react';
 import RadarShell from '@/components/radar/RadarShell';
 import type { RadarProfile, UserPreferences } from '@/lib/radar/types';
 
@@ -25,14 +25,17 @@ export default function SettingsAndSourcesPage() {
   const [prefs, setPrefs] = useState<UserPreferences | null>(null);
   const [loading, setLoading] = useState(true);
   const [syncingSlug, setSyncingSlug] = useState<string | null>(null);
+  const [telegramConfigured, setTelegramConfigured] = useState<boolean>(false);
+  const [testingTelegram, setTestingTelegram] = useState(false);
   const [msg, setMsg] = useState('');
 
   async function loadAll() {
     setLoading(true);
     try {
-      const [srcRes, profRes] = await Promise.all([
+      const [srcRes, profRes, notifRes] = await Promise.all([
         fetch('/api/radar/sources'),
         fetch('/api/radar/profile'),
+        fetch('/api/radar/notifications'),
       ]);
       if (srcRes.ok) {
         const s = await srcRes.json();
@@ -41,6 +44,10 @@ export default function SettingsAndSourcesPage() {
       if (profRes.ok) {
         const p = await profRes.json();
         setPrefs((p.profile as RadarProfile)?.preferences || null);
+      }
+      if (notifRes.ok) {
+        const n = await notifRes.json();
+        setTelegramConfigured(Boolean(n.telegram_configured));
       }
     } finally {
       setLoading(false);
@@ -254,6 +261,45 @@ export default function SettingsAndSourcesPage() {
                   />
                   Enable In-App Notifications
                 </label>
+              </div>
+
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-semibold text-slate-800">
+                      Telegram Bot Push Alerts:{' '}
+                      <span className={telegramConfigured ? 'text-emerald-700' : 'text-amber-700'}>
+                        {telegramConfigured ? 'Connected' : 'Not configured on server'}
+                      </span>
+                    </p>
+                    <p className="mt-0.5 text-slate-500">
+                      Sends instant Telegram alerts for new jobs scoring ≥ {prefs.min_notification_score}% outside quiet hours ({prefs.quiet_hours_start || '23:00'}–{prefs.quiet_hours_end || '07:00'} {prefs.timezone}).
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={testingTelegram || !telegramConfigured}
+                    onClick={async () => {
+                      setTestingTelegram(true);
+                      setMsg('');
+                      try {
+                        const res = await fetch('/api/radar/notifications', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({ action: 'test_telegram' }),
+                        });
+                        const data = await res.json();
+                        setMsg(res.ok ? 'Test Telegram message sent.' : data.error || 'Failed to send test');
+                      } finally {
+                        setTestingTelegram(false);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+                  >
+                    <Send size={13} />
+                    {testingTelegram ? 'Sending...' : 'Send Test Telegram'}
+                  </button>
+                </div>
               </div>
 
               <button

@@ -9,6 +9,12 @@ import {
 import { logRadar } from './logger';
 import { computeProfileFingerprint, loadRadarProfileById } from './profile';
 import { evaluateJobWithAI } from './scoring';
+import {
+  formatJobMatchTelegramMessage,
+  isTelegramConfigured,
+  isWithinQuietHours,
+  sendTelegramMessage,
+} from './telegram';
 import type { JobSourceRecord, NormalizedJobInput, RadarProfile } from './types';
 
 export interface SyncSourceSummary {
@@ -428,7 +434,8 @@ export async function syncSingleSource(params: {
               analysis.match_score >= profile.preferences.match_thresholds.excellent
                 ? 'EXCELLENT_MATCH'
                 : 'STRONG_MATCH';
-            await admin
+            const dedupeKey = `match:${profile.id}:${insertedJob.id}`;
+            const { data: insertedNotif } = await admin
               .from('notifications')
               .upsert(
                 {
@@ -437,10 +444,47 @@ export async function syncSingleSource(params: {
                   notification_type: notifType,
                   title: `${analysis.match_score}% Match: ${normalized.title}`,
                   message: `${normalized.company_name} via ${source.name} (${eligibility.status})`,
-                  dedupe_key: `match:${profile.id}:${insertedJob.id}`,
+                  dedupe_key: dedupeKey,
                 },
-                { onConflict: 'dedupe_key' }
+                { onConflict: 'dedupe_key', ignoreDuplicates: true }
+              )
+              .select('id');
+
+            if (
+              insertedNotif &&
+              insertedNotif.length > 0 &&
+              isTelegramConfigured() &&
+              !isWithinQuietHours(
+                profile.preferences.quiet_hours_start,
+                profile.preferences.quiet_hours_end,
+                profile.preferences.timezone
+              )
+            ) {
+              const compText = normalized.salary_min
+                ? `${normalized.salary_currency || 'USD'} ${normalized.salary_min}${normalized.salary_max ? `–${normalized.salary_max}` : ''} (${normalized.compensation_type})`
+                : normalized.compensation_type;
+              const tgResult = await sendTelegramMessage(
+                formatJobMatchTelegramMessage({
+                  jobId: insertedJob.id,
+                  title: normalized.title,
+                  companyName: normalized.company_name,
+                  sourceName: source.name,
+                  sourceUrl: normalized.source_url,
+                  employmentType: normalized.employment_type,
+                  locationStatus: eligibility.status,
+                  compensationText: compText,
+                  matchScore: analysis.match_score,
+                  matchCategory: analysis.match_category,
+                  matchingSkills: analysis.matching_skills,
+                })
               );
+              if (!tgResult.ok) {
+                logRadar('warn', 'Telegram notification failed', {
+                  error: tgResult.error,
+                  jobId: insertedJob.id,
+                });
+              }
+            }
           }
         } catch (aiErr) {
           await admin.from('job_matches').upsert(

@@ -15,6 +15,10 @@ import { aiAnalysisSchema } from '../../src/lib/radar/schemas';
 import { evaluateDeterministicMatch } from '../../src/lib/radar/scoring';
 import { findDuplicateCandidate } from '../../src/lib/radar/sync';
 import {
+  formatJobMatchTelegramMessage,
+  isWithinQuietHours,
+} from '../../src/lib/radar/telegram';
+import {
   DEFAULT_PREFERENCES,
   INITIAL_VERIFIED_EXPERIENCES,
   INITIAL_VERIFIED_PROJECTS,
@@ -235,4 +239,34 @@ test('8. Scoring engine enforces hard eligibility gate and resists prompt inject
 
   const validated = aiAnalysisSchema.safeParse(analysis);
   assert.equal(validated.success, true);
+});
+
+test('9. Telegram formatter escapes HTML safely and respects quiet hours', () => {
+  const msg = formatJobMatchTelegramMessage({
+    jobId: 'job-123',
+    title: 'Full-Stack <script>alert(1)</script> & Next.js',
+    companyName: 'Acme <Corp>',
+    sourceName: 'Remote OK',
+    sourceUrl: 'https://remoteok.com/remote-jobs/123',
+    employmentType: 'contract',
+    locationStatus: 'ELIGIBLE',
+    compensationText: 'USD 50/hr',
+    matchScore: 88,
+    matchCategory: 'Strong Match',
+    matchingSkills: ['Next.js', 'TypeScript'],
+  });
+  assert.ok(!msg.includes('<script>'));
+  assert.ok(msg.includes('&lt;script&gt;'));
+  assert.ok(msg.includes('88% Strong Match'));
+
+  // 23:30 Asia/Jakarta (16:30 UTC) is inside 23:00 -> 07:00 quiet hours
+  assert.equal(
+    isWithinQuietHours('23:00', '07:00', 'Asia/Jakarta', new Date('2026-12-08T16:30:00Z')),
+    true
+  );
+  // 14:00 Asia/Jakarta (07:00 UTC) is outside 23:00 -> 07:00 quiet hours
+  assert.equal(
+    isWithinQuietHours('23:00', '07:00', 'Asia/Jakarta', new Date('2026-12-08T07:00:00Z')),
+    false
+  );
 });
