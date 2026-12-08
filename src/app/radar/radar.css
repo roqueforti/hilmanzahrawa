@@ -2,7 +2,12 @@
 
 .radar-root {
   background-color: #f8fafc;
+  background-image: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(56, 189, 248, 0.09) 0%,
+    rgba(248, 250, 252, 0.98) 55%
+  );
   color: #0f172a;
-  font-family: var(--font-sans), 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans-display, var(--font-sans)), 'Urbanist', system-ui, -apple-system, sans-serif;
   min-height: 100vh;
 }

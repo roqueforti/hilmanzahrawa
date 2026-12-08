@@ -189,12 +189,14 @@ export default function RadarShell({
     <div className="flex min-h-screen bg-slate-50 text-slate-900">
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white lg:flex">
-        <div className="flex h-16 items-center gap-2.5 border-b border-slate-200 px-5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-sky-400">
+        <div className="flex h-16 items-center gap-3 border-b border-slate-200 px-5">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-sky-400 shadow-sm">
             <Radar size={18} />
           </div>
           <div>
-            <div className="text-sm font-bold tracking-tight text-slate-900">Personal Job Radar</div>
+            <div className="text-sm font-bold tracking-tight text-slate-900">
+              Personal <span className="editorial-serif-italic font-normal text-sky-600">Job Radar</span>
+            </div>
             <div className="text-[11px] text-slate-500">Private Intelligence</div>
           </div>
         </div>

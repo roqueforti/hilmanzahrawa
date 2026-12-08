@@ -58,20 +58,50 @@ function RadarLoginForm() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-slate-900 text-sky-400">
+    <div
+      className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10"
+      style={{
+        background: '#f8fafc',
+        backgroundImage:
+          'radial-gradient(ellipse at 50% 20%, rgba(56, 189, 248, 0.14) 0%, rgba(248, 250, 252, 0.96) 65%)',
+      }}
+    >
+      {/* Subtle studio glow matching landing page */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-[14%] h-[360px] w-[540px] -translate-x-1/2 rounded-full blur-[55px]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, rgba(248, 250, 252, 0) 70%)',
+        }}
+      />
+
+      <div
+        className="relative z-10 w-full max-w-[440px] rounded-[28px] border border-slate-200 bg-white p-8 sm:p-10"
+        style={{
+          boxShadow:
+            '0 20px 50px -12px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03)',
+        }}
+      >
+        <div className="mb-7 flex flex-col items-center text-center">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-900 text-sky-400 shadow-lg shadow-slate-900/15">
             <Radar size={24} />
           </div>
-          <h1 className="text-xl font-bold text-slate-900">Personal Job Radar</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Private single-user workspace. Authorized sign-in only.
+          <h1 className="text-[1.85rem] font-extrabold tracking-tight text-slate-900">
+            Personal{' '}
+            <span
+              className="editorial-serif-italic font-normal text-sky-600"
+            >
+              Job Radar
+            </span>
+          </h1>
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
+            Private single-user job intelligence workspace.
           </p>
         </div>
 
         {error && (
-          <div className="mb-4 flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-700">
+          <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50/90 p-3.5 text-xs font-medium leading-relaxed text-rose-700">
             <AlertCircle size={16} className="mt-0.5 shrink-0" />
             <span>{error}</span>
           </div>
@@ -79,7 +109,7 @@ function RadarLoginForm() {
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+            <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-600">
               Authorized Email
             </label>
             <input
@@ -87,12 +117,12 @@ function RadarLoginForm() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white focus:ring-3 focus:ring-sky-500/15"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+            <label className="mb-1.5 block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-600">
               Password
             </label>
             <input
@@ -101,24 +131,27 @@ function RadarLoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your Supabase Auth password"
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+              className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white focus:ring-3 focus:ring-sky-500/15"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-slate-900/15 transition hover:bg-sky-600 disabled:opacity-50"
           >
             <Lock size={15} />
-            <span>{loading ? 'Signing in...' : 'Sign In'}</span>
+            <span>{loading ? 'Signing in...' : 'Open Job Radar'}</span>
             {!loading && <ArrowRight size={15} />}
           </button>
         </form>
 
-        <div className="mt-6 border-t border-slate-100 pt-4 text-center">
-          <Link href="/" className="text-xs font-medium text-slate-500 hover:text-slate-800">
-            ← Return to Public Portfolio
+        <div className="mt-7 border-t border-slate-100 pt-5 text-center">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 transition hover:text-sky-600"
+          >
+            ← Back to Public Portfolio
           </Link>
         </div>
       </div>
