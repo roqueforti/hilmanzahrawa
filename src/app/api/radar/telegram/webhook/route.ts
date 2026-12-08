@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { logRadar } from '@/lib/radar/logger';
 import { sendTelegramMessage } from '@/lib/radar/telegram';
-import { handleTelegramBotCommand } from '@/lib/radar/telegram-commands';
+import { handleTelegramBotCommand, MAIN_REPLY_KEYBOARD } from '@/lib/radar/telegram-commands';
 
 export const maxDuration = 60;
 
@@ -50,7 +50,7 @@ export async function POST(request: Request) {
 
   try {
     const reply = await handleTelegramBotCommand(msg.text);
-    await sendTelegramMessage(reply);
+    await sendTelegramMessage(reply, MAIN_REPLY_KEYBOARD);
   } catch (err) {
     logRadar('error', 'Telegram webhook command error', {
       error: err instanceof Error ? err.message : 'unknown',

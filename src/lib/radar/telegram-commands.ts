@@ -14,6 +14,32 @@ import { escapeTelegramHtml } from './telegram';
 
 const APP_BASE_URL = (process.env.APP_URL || 'https://hilmanzahrawa.vercel.app').replace(/\/+$/, '');
 
+export const MAIN_REPLY_KEYBOARD = {
+  keyboard: [
+    [{ text: '🎯 Top Jobs' }, { text: '🔄 Sync Jobs' }, { text: '🔍 Cari Job' }],
+    [{ text: '⭐ Saved' }, { text: '📋 Applications' }, { text: '❓ Menu' }],
+    [{ text: '💰 Saldo' }, { text: '📊 Rekap' }, { text: '🧾 Riwayat' }],
+    [{ text: '➕ Catat Keluar' }, { text: '💵 Catat Masuk' }, { text: '↩️ Undo' }],
+  ],
+  resize_keyboard: true,
+  is_persistent: true,
+};
+
+const BUTTON_TO_COMMAND: Record<string, string> = {
+  '🎯 top jobs': '/radar',
+  '🔄 sync jobs': '/sync',
+  '🔍 cari job': '/search',
+  '⭐ saved': '/saved',
+  '📋 applications': '/apps',
+  '❓ menu': '/menu',
+  '💰 saldo': '/saldo',
+  '📊 rekap': '/rekap',
+  '🧾 riwayat': '/riwayat',
+  '↩️ undo': '/undo',
+  '➕ catat keluar': '/out',
+  '💵 catat masuk': '/in',
+};
+
 async function getPrimaryRadarProfileId(): Promise<string | null> {
   const admin = getRadarAdminClient();
   const allowed = getAuthorizedEmails();
@@ -63,10 +89,13 @@ export function buildTelegramHelpText(): string {
 }
 
 export async function handleTelegramBotCommand(rawText: string): Promise<string> {
-  const text = (rawText || '').trim();
-  if (!text) {
+  const trimmed = (rawText || '').trim();
+  if (!trimmed) {
     return buildTelegramHelpText();
   }
+
+  const mapped = BUTTON_TO_COMMAND[trimmed.toLowerCase()];
+  const text = mapped || trimmed;
 
   // Strip optional @botname suffix from slash command
   const parts = text.split(/\s+/);

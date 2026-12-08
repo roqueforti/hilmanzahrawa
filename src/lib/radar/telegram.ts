@@ -92,7 +92,8 @@ export function formatJobMatchTelegramMessage(params: TelegramJobAlertParams): s
 }
 
 export async function sendTelegramMessage(
-  htmlText: string
+  htmlText: string,
+  replyMarkup?: Record<string, unknown>
 ): Promise<{ ok: boolean; error?: string }> {
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
   const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
@@ -101,15 +102,20 @@ export async function sendTelegramMessage(
   }
 
   try {
+    const payload: Record<string, unknown> = {
+      chat_id: chatId,
+      text: htmlText,
+      parse_mode: 'HTML',
+      disable_web_page_preview: true,
+    };
+    if (replyMarkup) {
+      payload.reply_markup = replyMarkup;
+    }
+
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: htmlText,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true,
-      }),
+      body: JSON.stringify(payload),
     });
 
     if (!res.ok) {
