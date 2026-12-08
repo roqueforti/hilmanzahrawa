@@ -16,28 +16,28 @@ const APP_BASE_URL = (process.env.APP_URL || 'https://hilmanzahrawa.vercel.app')
 
 export const MAIN_REPLY_KEYBOARD = {
   keyboard: [
-    [{ text: '🎯 Top Jobs' }, { text: '🔄 Sync Jobs' }, { text: '🔍 Cari Job' }],
-    [{ text: '⭐ Saved' }, { text: '📋 Applications' }, { text: '❓ Menu' }],
-    [{ text: '💰 Saldo' }, { text: '📊 Rekap' }, { text: '🧾 Riwayat' }],
-    [{ text: '➕ Catat Keluar' }, { text: '💵 Catat Masuk' }, { text: '↩️ Undo' }],
+    [{ text: 'Top Jobs' }, { text: 'Sync Jobs' }, { text: 'Cari Job' }],
+    [{ text: 'Saved' }, { text: 'Applications' }, { text: 'Menu' }],
+    [{ text: 'Saldo' }, { text: 'Rekap' }, { text: 'Riwayat' }],
+    [{ text: 'Catat Keluar' }, { text: 'Catat Masuk' }, { text: 'Undo' }],
   ],
   resize_keyboard: true,
   is_persistent: true,
 };
 
 const BUTTON_TO_COMMAND: Record<string, string> = {
-  '🎯 top jobs': '/radar',
-  '🔄 sync jobs': '/sync',
-  '🔍 cari job': '/search',
-  '⭐ saved': '/saved',
-  '📋 applications': '/apps',
-  '❓ menu': '/menu',
-  '💰 saldo': '/saldo',
-  '📊 rekap': '/rekap',
-  '🧾 riwayat': '/riwayat',
-  '↩️ undo': '/undo',
-  '➕ catat keluar': '/out',
-  '💵 catat masuk': '/in',
+  'top jobs': '/radar',
+  'sync jobs': '/sync',
+  'cari job': '/search',
+  'saved': '/saved',
+  'applications': '/apps',
+  'menu': '/menu',
+  'saldo': '/saldo',
+  'rekap': '/rekap',
+  'riwayat': '/riwayat',
+  'undo': '/undo',
+  'catat keluar': '/out',
+  'catat masuk': '/in',
 };
 
 async function getPrimaryRadarProfileId(): Promise<string | null> {
@@ -94,7 +94,8 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
     return buildTelegramHelpText();
   }
 
-  const mapped = BUTTON_TO_COMMAND[trimmed.toLowerCase()];
+  const cleanLabel = trimmed.replace(/^[^a-z0-9/]+/i, '').toLowerCase();
+  const mapped = BUTTON_TO_COMMAND[cleanLabel];
   const text = mapped || trimmed;
 
   // Strip optional @botname suffix from slash command
