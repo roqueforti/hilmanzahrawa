@@ -337,7 +337,7 @@ export async function ensureAndLoadRadarProfile(user: User): Promise<RadarProfil
     }
 
     // Seed verified experiences
-    await admin.from('experiences').insert(
+    await admin.from('radar_experiences').insert(
       INITIAL_VERIFIED_EXPERIENCES.map((e) => ({
         profile_id: profileId,
         ...e,
@@ -371,7 +371,7 @@ export async function loadRadarProfileById(profileId: string): Promise<RadarProf
       .from('profile_skills')
       .select('id, skill_id, proficiency, evidence_note, skills(id, name, slug, category)')
       .eq('profile_id', profileId),
-    admin.from('experiences').select('*').eq('profile_id', profileId).order('is_current', { ascending: false }),
+    admin.from('radar_experiences').select('*').eq('profile_id', profileId).order('is_current', { ascending: false }),
     admin.from('portfolio_projects').select('*').eq('profile_id', profileId).order('is_featured', { ascending: false }),
     admin.from('user_preferences').select('*').eq('profile_id', profileId).maybeSingle(),
   ]);

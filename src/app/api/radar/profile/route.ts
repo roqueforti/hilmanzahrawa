@@ -125,12 +125,12 @@ export async function PATCH(request: Request) {
       }
       if (parsed.data.id) {
         await admin
-          .from('experiences')
+          .from('radar_experiences')
           .update(parsed.data)
           .eq('id', parsed.data.id)
           .eq('profile_id', profile.id);
       } else {
-        await admin.from('experiences').insert({ profile_id: profile.id, ...parsed.data });
+        await admin.from('radar_experiences').insert({ profile_id: profile.id, ...parsed.data });
       }
       break;
     }
@@ -138,7 +138,7 @@ export async function PATCH(request: Request) {
     case 'delete_experience': {
       const { id } = (body.payload || {}) as { id?: string };
       if (!id) return NextResponse.json({ error: 'id required' }, { status: 400 });
-      await admin.from('experiences').delete().eq('id', id).eq('profile_id', profile.id);
+      await admin.from('radar_experiences').delete().eq('id', id).eq('profile_id', profile.id);
       break;
     }
 

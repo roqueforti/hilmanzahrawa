@@ -12,7 +12,7 @@ BEGIN
   NEW.updated_at = NOW();
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql SET search_path = public;
 
 -- ============================================================================
 -- 1. PROFILES
@@ -60,9 +60,9 @@ CREATE TABLE IF NOT EXISTS public.profile_skills (
 );
 
 -- ============================================================================
--- 3. EXPERIENCES
+-- 3. RADAR EXPERIENCES
 -- ============================================================================
-CREATE TABLE IF NOT EXISTS public.experiences (
+CREATE TABLE IF NOT EXISTS public.radar_experiences (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   profile_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
   company TEXT NOT NULL,
@@ -354,8 +354,8 @@ CREATE TRIGGER trg_profiles_updated_at BEFORE UPDATE ON public.profiles FOR EACH
 DROP TRIGGER IF EXISTS trg_profile_skills_updated_at ON public.profile_skills;
 CREATE TRIGGER trg_profile_skills_updated_at BEFORE UPDATE ON public.profile_skills FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
-DROP TRIGGER IF EXISTS trg_experiences_updated_at ON public.experiences;
-CREATE TRIGGER trg_experiences_updated_at BEFORE UPDATE ON public.experiences FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
+DROP TRIGGER IF EXISTS trg_radar_experiences_updated_at ON public.radar_experiences;
+CREATE TRIGGER trg_radar_experiences_updated_at BEFORE UPDATE ON public.radar_experiences FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
 
 DROP TRIGGER IF EXISTS trg_portfolio_projects_updated_at ON public.portfolio_projects;
 CREATE TRIGGER trg_portfolio_projects_updated_at BEFORE UPDATE ON public.portfolio_projects FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -384,7 +384,7 @@ CREATE TRIGGER trg_applications_updated_at BEFORE UPDATE ON public.applications 
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.skills ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.profile_skills ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.experiences ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.radar_experiences ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.portfolio_projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.user_preferences ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.job_sources ENABLE ROW LEVEL SECURITY;
@@ -401,45 +401,45 @@ ALTER TABLE public.notifications ENABLE ROW LEVEL SECURITY;
 CREATE OR REPLACE FUNCTION public.is_authorized_radar_user()
 RETURNS BOOLEAN AS $$
 BEGIN
-  RETURN auth.uid() IS NOT NULL AND EXISTS (
-    SELECT 1 FROM public.profiles p WHERE p.user_id = auth.uid()
+  RETURN (SELECT auth.uid()) IS NOT NULL AND EXISTS (
+    SELECT 1 FROM public.profiles p WHERE p.user_id = (SELECT auth.uid())
   );
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER STABLE;
+$$ LANGUAGE plpgsql SECURITY INVOKER STABLE SET search_path = public;
 
 -- Profiles: only the owning authenticated user can read/update
 CREATE POLICY "Owner read own profile" ON public.profiles
-  FOR SELECT USING (auth.uid() = user_id);
+  FOR SELECT USING ((SELECT auth.uid()) = user_id);
 CREATE POLICY "Owner update own profile" ON public.profiles
-  FOR UPDATE USING (auth.uid() = user_id);
+  FOR UPDATE USING ((SELECT auth.uid()) = user_id);
 
 -- Profile-owned tables
 CREATE POLICY "Owner manage profile_skills" ON public.profile_skills
-  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = auth.uid()));
+  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = (SELECT auth.uid())));
 
-CREATE POLICY "Owner manage experiences" ON public.experiences
-  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = auth.uid()));
+CREATE POLICY "Owner manage radar_experiences" ON public.radar_experiences
+  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = (SELECT auth.uid())));
 
 CREATE POLICY "Owner manage portfolio_projects" ON public.portfolio_projects
-  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = auth.uid()));
+  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = (SELECT auth.uid())));
 
 CREATE POLICY "Owner manage user_preferences" ON public.user_preferences
-  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = auth.uid()));
+  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = (SELECT auth.uid())));
 
 CREATE POLICY "Owner manage job_matches" ON public.job_matches
-  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = auth.uid()));
+  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = (SELECT auth.uid())));
 
 CREATE POLICY "Owner manage saved_jobs" ON public.saved_jobs
-  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = auth.uid()));
+  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = (SELECT auth.uid())));
 
 CREATE POLICY "Owner manage applications" ON public.applications
-  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = auth.uid()));
+  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = (SELECT auth.uid())));
 
 CREATE POLICY "Owner manage application_notes" ON public.application_notes
-  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = auth.uid()));
+  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = (SELECT auth.uid())));
 
 CREATE POLICY "Owner manage notifications" ON public.notifications
-  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = auth.uid()));
+  FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = profile_id AND p.user_id = (SELECT auth.uid())));
 
 -- Shared operational tables (restricted strictly to authorized single-user)
 CREATE POLICY "Authorized user manage skills" ON public.skills
