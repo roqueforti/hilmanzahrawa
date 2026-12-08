@@ -57,11 +57,11 @@ const WORD_OPEN = 'card-nav__word card-nav__word--open';
 const WORD_CLOSE = 'card-nav__word card-nav__word--close';
 const LOGO = 'card-nav__logo';
 const CTA = 'card-nav__cta';
-const CTA_WIDE = 'card-nav__cta card-nav__cta--wide';
 const CONTENT = 'card-nav__content';
 const CARDS = 'card-nav__cards';
 const CARD = 'card-nav__card';
 const CARD_HEAD = 'card-nav__card-head';
+const INDEX_TAG = 'card-nav__index';
 const LABEL = 'card-nav__label';
 const DESCRIPTION = 'card-nav__description';
 const LINKS = 'card-nav__links';
@@ -70,7 +70,7 @@ const ARROW = 'card-nav__arrow';
 const ARROW_OUT = 'card-nav__arrow-icon card-nav__arrow-icon--out';
 const ARROW_IN = 'card-nav__arrow-icon card-nav__arrow-icon--in';
 
-const NARROW = 560;
+const NARROW = 768;
 const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -192,10 +192,10 @@ const CardNav: React.FC<CardNavProps> = ({
   const vars: Record<string, string> = {
     ...palette,
     '--cn-max': `${maxWidth}px`,
-    '--cn-bar': '60px',
-    '--cn-inset': '8px',
-    '--cn-gap': '8px',
-    '--cn-radius': '18px',
+    '--cn-bar': '58px',
+    '--cn-inset': '10px',
+    '--cn-gap': '12px',
+    '--cn-radius': '16px',
     '--cn-logo': '24px',
     '--cn-card': `${cardHeight}px`
   };
@@ -342,9 +342,29 @@ const CardNav: React.FC<CardNavProps> = ({
       setOpenRef.current(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return;
-      setOpenRef.current(false);
-      menuRef.current?.focus();
+      if (event.key === 'Escape') {
+        setOpenRef.current(false);
+        menuRef.current?.focus();
+        return;
+      }
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        const focusable = Array.from(
+          contentRef.current?.querySelectorAll<HTMLElement>('a[href], button') || []
+        );
+        if (focusable.length === 0) return;
+        const activeIdx = focusable.indexOf(document.activeElement as HTMLElement);
+        if (activeIdx === -1 && event.key === 'ArrowDown') {
+          event.preventDefault();
+          focusable[0]?.focus();
+        } else if (activeIdx !== -1) {
+          event.preventDefault();
+          const nextIdx =
+            event.key === 'ArrowDown'
+              ? (activeIdx + 1) % focusable.length
+              : (activeIdx - 1 + focusable.length) % focusable.length;
+          focusable[nextIdx]?.focus();
+        }
+      }
     };
     document.addEventListener('pointerdown', onPointerDown);
     document.addEventListener('keydown', onKeyDown);
@@ -412,15 +432,14 @@ const CardNav: React.FC<CardNavProps> = ({
     );
   };
 
-  const ctaButton = (target: any, wide: boolean) =>
+  const ctaButton = (target: any) =>
     anchor(
       target,
       {
-        className: wide ? CTA_WIDE : CTA,
-        tabIndex: wide && !open ? -1 : undefined,
+        className: CTA,
         onClick: (event: React.MouseEvent) => {
           target.onClick?.(event);
-          if (wide) setOpen(false);
+          setOpen(false);
         }
       },
       target.label
@@ -446,7 +465,7 @@ const CardNav: React.FC<CardNavProps> = ({
             data-icon-only={menuLabel ? undefined : ''}
             aria-expanded={open}
             aria-controls={contentId}
-            aria-label={menuLabel ? undefined : open ? 'Close menu' : 'Open menu'}
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={() => setOpen(!open)}
           >
             <span className={BURGER} aria-hidden="true">
@@ -471,7 +490,7 @@ const CardNav: React.FC<CardNavProps> = ({
             </LinkComponent>
           )}
 
-          {cta && !narrow && ctaButton(cta, false)}
+          {cta && ctaButton(cta)}
         </div>
 
         <div ref={contentRef} id={contentId} className={CONTENT} aria-hidden={!open}>
@@ -487,7 +506,8 @@ const CardNav: React.FC<CardNavProps> = ({
                 style={item.bgColor ? { background: item.bgColor, color: item.textColor } : undefined}
               >
                 <div className={CARD_HEAD}>
-                  <span className={LABEL}>{item.label}</span>
+                  <span className={INDEX_TAG}>{String(index + 1).padStart(2, '0')}</span>
+                  <h3 className={LABEL}>{item.label}</h3>
                   {item.description && <p className={DESCRIPTION}>{item.description}</p>}
                 </div>
                 <ul className={LINKS}>
@@ -498,7 +518,7 @@ const CardNav: React.FC<CardNavProps> = ({
                         {
                           className: LINK,
                           'aria-label': link.ariaLabel,
-                          tabIndex: open ? undefined : -1,
+                          tabIndex: open ? 0 : -1,
                           onClick: (event: React.MouseEvent) => {
                             onLinkClick?.(link, item, event);
                             setOpen(false);
@@ -506,10 +526,10 @@ const CardNav: React.FC<CardNavProps> = ({
                         },
                         <>
                           <span className={ARROW} aria-hidden="true">
-                            <HugeiconsIcon className={ARROW_OUT} icon={ArrowUpRight01Icon} size={14} strokeWidth={2} />
-                            <HugeiconsIcon className={ARROW_IN} icon={ArrowUpRight01Icon} size={14} strokeWidth={2} />
+                            <HugeiconsIcon className={ARROW_OUT} icon={ArrowUpRight01Icon} size={13} strokeWidth={2} />
+                            <HugeiconsIcon className={ARROW_IN} icon={ArrowUpRight01Icon} size={13} strokeWidth={2} />
                           </span>
-                          {link.label}
+                          <span>{link.label}</span>
                         </>
                       )}
                     </li>
@@ -518,15 +538,6 @@ const CardNav: React.FC<CardNavProps> = ({
               </div>
             ))}
           </div>
-          {cta && narrow && (
-            <div
-              ref={element => {
-                cardRefs.current[items.length] = element;
-              }}
-            >
-              {ctaButton(cta, true)}
-            </div>
-          )}
         </div>
         <span className={RIM} />
       </nav>

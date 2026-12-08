@@ -808,37 +808,37 @@ export default function ClientPage({ initialData }: ClientPageProps) {
   const cardNavItems = [
     {
       label: 'Works',
-      description: 'Case studies across enterprise systems, AI apps, and SaaS.',
+      description: 'Selected software, AI systems, and creative productions.',
       links: [
-        { label: 'Selected Projects', href: '#works' },
-        { label: 'Web Apps & AI', href: '#works' },
-        { label: 'Enterprise Systems', href: '#works' }
+        { label: 'Selected Works', href: '#works' },
+        { label: 'Web Applications', href: '#works' },
+        { label: 'Creative Media', href: '#works' }
       ]
     },
     {
-      label: 'Services',
-      description: 'What I build, technical capabilities, and delivery process.',
+      label: 'About',
+      description: 'Background, core services, and how I build.',
       links: [
-        { label: 'Services', href: '#services' },
-        { label: 'Technical Skills', href: '#skills' },
-        { label: 'How I Work', href: '#process' }
+        { label: 'About Me', href: '#about' },
+        { label: 'Core Services', href: '#services' },
+        { label: 'Engineering Process', href: '#process' }
       ]
     },
     {
-      label: 'Background',
-      description: 'About me, work experience, and academic credentials.',
+      label: 'Trajectory',
+      description: 'Work experience, education, and recognitions.',
       links: [
-        { label: 'About', href: '#about' },
-        { label: 'Experience', href: '#experience' },
-        { label: 'Education & Honors', href: '#credentials' }
+        { label: 'Career Orbit', href: '#experience' },
+        { label: 'Education Pass', href: '#credentials' },
+        { label: 'Honors & Grants', href: '#credentials' }
       ]
     },
     {
       label: 'Connect',
-      description: 'Start a freelance or contract discussion.',
+      description: 'Writings and direct project inquiries.',
       links: [
-        { label: 'Work Together', href: '#contact' },
-        { label: 'WhatsApp', href: `https://wa.me/${whatsapp}?text=Hi%20Hilman,%20I'd%20like%20to%20discuss%20a%20project` },
+        { label: 'Tech Articles', href: '#articles' },
+        { label: 'WhatsApp Chat', href: `https://wa.me/${whatsapp}?text=Hi%20Hilman,%20let's%20connect` },
         { label: 'Send Email', href: `mailto:${email}` }
       ]
     }
@@ -872,13 +872,13 @@ export default function ClientPage({ initialData }: ClientPageProps) {
         zIndex: 999,
         pointerEvents: 'none'
       }}>
-        <div style={{ pointerEvents: 'auto', width: '100%', maxWidth: '920px' }}>
+        <div style={{ pointerEvents: 'auto', width: '100%', maxWidth: '980px' }}>
           <CardNav
             logo={
               <span 
                 className="editorial-serif-italic landing-logo"
                 style={{
-                  fontSize: isMobile ? '1.35rem' : '1.65rem',
+                  fontSize: isMobile ? '1.3rem' : '1.6rem',
                   lineHeight: 1,
                   letterSpacing: '-0.02em',
                   fontWeight: 600,
@@ -892,8 +892,22 @@ export default function ClientPage({ initialData }: ClientPageProps) {
             logoAlt={name}
             logoHref="#"
             items={cardNavItems}
+            onLinkClick={(link) => {
+              if (link.label === 'Web Applications') {
+                setPortfolioTrack('it');
+                setGalleryFilter('all');
+                setCurrentPage(1);
+              } else if (link.label === 'Creative Media') {
+                setPortfolioTrack('art');
+                setGalleryFilter('all');
+                setCurrentPage(1);
+              } else if (link.label === 'Selected Works') {
+                setGalleryFilter('all');
+                setCurrentPage(1);
+              }
+            }}
             cta={{
-              label: "Let's Work Together",
+              label: "Let's Talk",
               href: `https://wa.me/${whatsapp}?text=Hi%20Hilman,%20I'd%20like%20to%20discuss%20a%20project`
             }}
             accentColor="#0284c7"
@@ -901,7 +915,7 @@ export default function ClientPage({ initialData }: ClientPageProps) {
             surface="glass"
             cardEffect="rise"
             openOn="click"
-            maxWidth={920}
+            maxWidth={980}
           />
         </div>
       </header>
