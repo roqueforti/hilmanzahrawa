@@ -14,18 +14,38 @@ import { escapeTelegramHtml } from './telegram';
 
 const APP_BASE_URL = (process.env.APP_URL || 'https://hilmanzahrawa.vercel.app').replace(/\/+$/, '');
 
-export const MAIN_REPLY_KEYBOARD = {
+export const MAIN_HOME_KEYBOARD = {
+  keyboard: [[{ text: 'Job Finding' }, { text: 'Finance' }, { text: 'Menu Utama' }]],
+  resize_keyboard: true,
+  is_persistent: true,
+};
+
+export const JOB_MENU_KEYBOARD = {
   keyboard: [
     [{ text: 'Top Jobs' }, { text: 'Sync Jobs' }, { text: 'Cari Job' }],
-    [{ text: 'Saved' }, { text: 'Applications' }, { text: 'Menu' }],
+    [{ text: 'Saved' }, { text: 'Applications' }],
+    [{ text: 'Pindah ke Finance' }, { text: 'Menu Utama' }],
+  ],
+  resize_keyboard: true,
+  is_persistent: true,
+};
+
+export const FINANCE_MENU_KEYBOARD = {
+  keyboard: [
     [{ text: 'Saldo' }, { text: 'Rekap' }, { text: 'Riwayat' }],
     [{ text: 'Catat Keluar' }, { text: 'Catat Masuk' }, { text: 'Undo' }],
+    [{ text: 'Set Budget' }, { text: 'Pindah ke Job' }, { text: 'Menu Utama' }],
   ],
   resize_keyboard: true,
   is_persistent: true,
 };
 
 const BUTTON_TO_COMMAND: Record<string, string> = {
+  'job finding': '/menu_job',
+  'pindah ke job': '/menu_job',
+  'finance': '/menu_finance',
+  'pindah ke finance': '/menu_finance',
+  'menu utama': '/menu',
   'top jobs': '/radar',
   'sync jobs': '/sync',
   'cari job': '/search',
@@ -38,6 +58,7 @@ const BUTTON_TO_COMMAND: Record<string, string> = {
   'undo': '/undo',
   'catat keluar': '/out',
   'catat masuk': '/in',
+  'set budget': '/budget',
 };
 
 async function getPrimaryRadarProfileId(): Promise<string | null> {
@@ -88,10 +109,15 @@ export function buildTelegramHelpText(): string {
   ].join('\n');
 }
 
-export async function handleTelegramBotCommand(rawText: string): Promise<string> {
+export interface TelegramCommandReply {
+  text: string;
+  replyMarkup: Record<string, unknown>;
+}
+
+export async function handleTelegramBotCommand(rawText: string): Promise<TelegramCommandReply> {
   const trimmed = (rawText || '').trim();
   if (!trimmed) {
-    return buildTelegramHelpText();
+    return { text: buildTelegramHelpText(), replyMarkup: MAIN_HOME_KEYBOARD };
   }
 
   const cleanLabel = trimmed.replace(/^[^a-z0-9/]+/i, '').toLowerCase();
@@ -104,12 +130,43 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
   const args = parts.slice(1).join(' ').trim();
 
   if (cmd === '/start' || cmd === '/help' || cmd === '/menu') {
-    return buildTelegramHelpText();
+    return { text: buildTelegramHelpText(), replyMarkup: MAIN_HOME_KEYBOARD };
+  }
+
+  if (cmd === '/menu_job') {
+    return {
+      text: [
+        '<b>Menu Job Finding</b>',
+        'Pilih tombol di bawah:',
+        '• <code>/radar</code> — Top 5 lowongan cocok',
+        '• <code>/sync</code> — Tarik lowongan terbaru',
+        '• <code>/search nextjs</code> — Cari keyword',
+        '• <code>/saved</code> · <code>/apps</code>',
+      ].join('\n'),
+      replyMarkup: JOB_MENU_KEYBOARD,
+    };
+  }
+
+  if (cmd === '/menu_finance') {
+    return {
+      text: [
+        '<b>Menu Finance Pribadi</b>',
+        'Pilih tombol di bawah:',
+        '• <code>/out 35k makan siang</code> — Catat pengeluaran',
+        '• <code>/in 5jt freelance</code> — Catat pemasukan',
+        '• <code>/saldo</code> · <code>/rekap</code> · <code>/riwayat</code>',
+        '• <code>/budget makan 1.5jt</code> · <code>/undo</code>',
+      ].join('\n'),
+      replyMarkup: FINANCE_MENU_KEYBOARD,
+    };
   }
 
   const profileId = await getPrimaryRadarProfileId();
   if (!profileId) {
-    return `Profil belum terinisialisasi. Login sekali di <a href="${APP_BASE_URL}/radar/login">Personal Job Radar</a> dulu ya.`;
+    return {
+      text: `Profil belum terinisialisasi. Login sekali di <a href="${APP_BASE_URL}/radar/login">Personal Job Radar</a> dulu ya.`,
+      replyMarkup: MAIN_HOME_KEYBOARD,
+    };
   }
 
   // =========================================================================
@@ -139,7 +196,7 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
     const lines = [`<b>Job Radar Summary</b> (${activeCount ?? 0} active jobs)`];
     if (!topMatches || topMatches.length === 0) {
       lines.push('', 'Belum ada lowongan ter-score. Jalankan <code>/sync</code> untuk menarik lowongan.');
-      return lines.join('\n');
+      return { text: lines.join('\n'), replyMarkup: JOB_MENU_KEYBOARD };
     }
 
     lines.push('', '<b>Top 5 Eligible / Unclear Matches:</b>');
@@ -159,7 +216,7 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
         `• <b>${row.match_score}%</b> <a href="${APP_BASE_URL}/radar/jobs/${j.id}">${escapeTelegramHtml(j.title)}</a> — ${escapeTelegramHtml(j.company_name)} (<code>${escapeTelegramHtml(j.employment_type)}</code> · ${escapeTelegramHtml(j.location_restriction_status)})`
       );
     }
-    return lines.join('\n');
+    return { text: lines.join('\n'), replyMarkup: JOB_MENU_KEYBOARD };
   }
 
   if (cmd === '/sync') {
@@ -176,12 +233,15 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
       );
     }
     lines.push('', `Total: ${totalFetched} fetched, <b>${totalNew} new</b>. Kirim <code>/radar</code> untuk lihat top matches.`);
-    return lines.join('\n');
+    return { text: lines.join('\n'), replyMarkup: JOB_MENU_KEYBOARD };
   }
 
   if (cmd === '/search' || cmd === '/cari') {
     if (!args) {
-      return 'Contoh pemakaian: <code>/search nextjs</code> atau <code>/search laravel</code>';
+      return {
+        text: 'Contoh pemakaian: <code>/search nextjs</code> atau <code>/search laravel</code>',
+        replyMarkup: JOB_MENU_KEYBOARD,
+      };
     }
     const admin = getRadarAdminClient();
     const safePattern = `%${args.replace(/[%_,]/g, '')}%`;
@@ -195,7 +255,10 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
       .limit(5);
 
     if (!jobs || jobs.length === 0) {
-      return `Tidak ada lowongan aktif untuk keyword <code>${escapeTelegramHtml(args)}</code>.`;
+      return {
+        text: `Tidak ada lowongan aktif untuk keyword <code>${escapeTelegramHtml(args)}</code>.`,
+        replyMarkup: JOB_MENU_KEYBOARD,
+      };
     }
     const lines = [`<b>Search: ${escapeTelegramHtml(args)}</b>`];
     for (const j of jobs) {
@@ -203,7 +266,7 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
         `• <a href="${APP_BASE_URL}/radar/jobs/${j.id}">${escapeTelegramHtml(j.title)}</a> — ${escapeTelegramHtml(j.company_name)} (<code>${escapeTelegramHtml(j.employment_type)}</code> · ${escapeTelegramHtml(j.location_restriction_status)})`
       );
     }
-    return lines.join('\n');
+    return { text: lines.join('\n'), replyMarkup: JOB_MENU_KEYBOARD };
   }
 
   if (cmd === '/saved') {
@@ -216,7 +279,7 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
       .limit(6);
 
     if (!saved || saved.length === 0) {
-      return 'Belum ada lowongan tersimpan.';
+      return { text: 'Belum ada lowongan tersimpan.', replyMarkup: JOB_MENU_KEYBOARD };
     }
     const lines = ['<b>Saved Jobs</b>'];
     for (const item of saved as unknown as Array<{
@@ -227,7 +290,7 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
         `• [${escapeTelegramHtml(item.priority)}] <a href="${APP_BASE_URL}/radar/jobs/${item.jobs.id}">${escapeTelegramHtml(item.jobs.title)}</a> — ${escapeTelegramHtml(item.jobs.company_name)}`
       );
     }
-    return lines.join('\n');
+    return { text: lines.join('\n'), replyMarkup: JOB_MENU_KEYBOARD };
   }
 
   if (cmd === '/apps' || cmd === '/tracker') {
@@ -240,7 +303,7 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
       .limit(15);
 
     if (!apps || apps.length === 0) {
-      return 'Pipeline lamaran masih kosong.';
+      return { text: 'Pipeline lamaran masih kosong.', replyMarkup: JOB_MENU_KEYBOARD };
     }
     const counts: Record<string, number> = {};
     for (const a of apps as Array<{ application_status: string }>) {
@@ -259,7 +322,7 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
         `• <code>${escapeTelegramHtml(a.application_status)}</code> — <a href="${APP_BASE_URL}/radar/jobs/${a.jobs.id}">${escapeTelegramHtml(a.jobs.title)}</a> (${escapeTelegramHtml(a.jobs.company_name)})`
       );
     }
-    return lines.join('\n');
+    return { text: lines.join('\n'), replyMarkup: JOB_MENU_KEYBOARD };
   }
 
   // =========================================================================
@@ -268,7 +331,10 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
   if (cmd === '/out' || cmd === '/keluar' || cmd === '/catat') {
     const parsed = parseFinanceCommandArgs(args);
     if (!parsed) {
-      return 'Format: <code>/out &lt;nominal&gt; &lt;kategori&gt; [catatan]</code>\nContoh: <code>/out 35k makan siang warteg</code>';
+      return {
+        text: 'Format: <code>/out &lt;nominal&gt; &lt;kategori&gt; [catatan]</code>\nContoh: <code>/out 35k makan siang warteg</code>',
+        replyMarkup: FINANCE_MENU_KEYBOARD,
+      };
     }
     const tx = await recordFinanceTransaction({
       profileId,
@@ -296,13 +362,16 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
         `Budget ${escapeTelegramHtml(tx.category)} bulan ini: ${formatMoney(catSpent, tx.currency)} / ${formatMoney(budget.monthly_limit, tx.currency)} (${pct}%)`
       );
     }
-    return lines.join('\n');
+    return { text: lines.join('\n'), replyMarkup: FINANCE_MENU_KEYBOARD };
   }
 
   if (cmd === '/in' || cmd === '/masuk') {
     const parsed = parseFinanceCommandArgs(args);
     if (!parsed) {
-      return 'Format: <code>/in &lt;nominal&gt; &lt;kategori&gt; [catatan]</code>\nContoh: <code>/in 5jt freelance nextjs</code> atau <code>/in $400 project</code>';
+      return {
+        text: 'Format: <code>/in &lt;nominal&gt; &lt;kategori&gt; [catatan]</code>\nContoh: <code>/in 5jt freelance nextjs</code> atau <code>/in $400 project</code>',
+        replyMarkup: FINANCE_MENU_KEYBOARD,
+      };
     }
     const tx = await recordFinanceTransaction({
       profileId,
@@ -320,7 +389,7 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
       `Kategori: <code>${escapeTelegramHtml(tx.category)}</code>`,
     ];
     if (tx.note) lines.push(`Catatan: ${escapeTelegramHtml(tx.note)}`);
-    return lines.join('\n');
+    return { text: lines.join('\n'), replyMarkup: FINANCE_MENU_KEYBOARD };
   }
 
   if (cmd === '/saldo' || cmd === '/balance') {
@@ -352,7 +421,7 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
       }
     }
     lines.push('', `<a href="${APP_BASE_URL}/radar/finance">Buka Finance Dashboard</a>`);
-    return lines.join('\n');
+    return { text: lines.join('\n'), replyMarkup: FINANCE_MENU_KEYBOARD };
   }
 
   if (cmd === '/rekap' || cmd === '/summary') {
@@ -380,7 +449,7 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
     const currs = Object.keys(summary.byCurrency);
     if (currs.length === 0) {
       lines.push('', 'Belum ada data transaksi pada periode ini.');
-      return lines.join('\n');
+      return { text: lines.join('\n'), replyMarkup: FINANCE_MENU_KEYBOARD };
     }
 
     for (const curr of currs) {
@@ -404,21 +473,30 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
         lines.push(`• <code>${escapeTelegramHtml(cat)}</code>: ${formatMoney(val.amount, val.currency)}${budgetInfo}`);
       }
     }
-    return lines.join('\n');
+    return { text: lines.join('\n'), replyMarkup: FINANCE_MENU_KEYBOARD };
   }
 
   if (cmd === '/budget') {
     const tokens = args.split(/\s+/).filter(Boolean);
     if (tokens.length < 2) {
-      return 'Format: <code>/budget &lt;kategori&gt; &lt;limit&gt;</code>\nContoh: <code>/budget makan 1.5jt</code>';
+      return {
+        text: 'Format: <code>/budget &lt;kategori&gt; &lt;limit&gt;</code>\nContoh: <code>/budget makan 1.5jt</code>',
+        replyMarkup: FINANCE_MENU_KEYBOARD,
+      };
     }
     const category = tokens[0];
     const parsed = parseMoneyAmount(tokens[1]);
     if (!parsed) {
-      return 'Nominal budget tidak valid. Contoh: <code>/budget makan 1.5jt</code>';
+      return {
+        text: 'Nominal budget tidak valid. Contoh: <code>/budget makan 1.5jt</code>',
+        replyMarkup: FINANCE_MENU_KEYBOARD,
+      };
     }
     const saved = await upsertFinanceBudget(profileId, category, parsed.amount, parsed.currency);
-    return `Budget bulanan <code>${escapeTelegramHtml(saved.category)}</code> diset ke <b>${formatMoney(saved.monthly_limit, saved.currency)}</b>.`;
+    return {
+      text: `Budget bulanan <code>${escapeTelegramHtml(saved.category)}</code> diset ke <b>${formatMoney(saved.monthly_limit, saved.currency)}</b>.`,
+      replyMarkup: FINANCE_MENU_KEYBOARD,
+    };
   }
 
   if (cmd === '/riwayat' || cmd === '/history') {
@@ -426,7 +504,7 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
     const summary = await getFinanceSummary(profileId, 'all');
     const items = summary.recent.slice(0, limit);
     if (items.length === 0) {
-      return 'Belum ada riwayat transaksi.';
+      return { text: 'Belum ada riwayat transaksi.', replyMarkup: FINANCE_MENU_KEYBOARD };
     }
     const lines = [`<b>${items.length} Transaksi Terakhir</b>`];
     for (const tx of items) {
@@ -437,21 +515,30 @@ export async function handleTelegramBotCommand(rawText: string): Promise<string>
       );
     }
     lines.push('', 'Hapus salah input: <code>/undo</code> atau <code>/hapus &lt;id&gt;</code>');
-    return lines.join('\n');
+    return { text: lines.join('\n'), replyMarkup: FINANCE_MENU_KEYBOARD };
   }
 
   if (cmd === '/undo' || cmd === '/hapus') {
     const target = cmd === '/undo' ? 'last' : args;
     if (!target) {
-      return 'Format: <code>/undo</code> atau <code>/hapus &lt;6-char-id&gt;</code>';
+      return {
+        text: 'Format: <code>/undo</code> atau <code>/hapus &lt;6-char-id&gt;</code>',
+        replyMarkup: FINANCE_MENU_KEYBOARD,
+      };
     }
     const deleted = await deleteFinanceTransaction(profileId, target);
     if (!deleted) {
-      return 'Transaksi tidak ditemukan.';
+      return { text: 'Transaksi tidak ditemukan.', replyMarkup: FINANCE_MENU_KEYBOARD };
     }
     const sign = deleted.tx_type === 'income' ? '+' : '-';
-    return `Dihapus: <code>${deleted.id.slice(0, 6)}</code> <b>${sign}${formatMoney(deleted.amount, deleted.currency)}</b> [<code>${escapeTelegramHtml(deleted.category)}</code>]`;
+    return {
+      text: `Dihapus: <code>${deleted.id.slice(0, 6)}</code> <b>${sign}${formatMoney(deleted.amount, deleted.currency)}</b> [<code>${escapeTelegramHtml(deleted.category)}</code>]`,
+      replyMarkup: FINANCE_MENU_KEYBOARD,
+    };
   }
 
-  return `Perintah <code>${escapeTelegramHtml(cmd)}</code> tidak dikenal.\n\n${buildTelegramHelpText()}`;
+  return {
+    text: `Perintah <code>${escapeTelegramHtml(cmd)}</code> tidak dikenal.\n\n${buildTelegramHelpText()}`,
+    replyMarkup: MAIN_HOME_KEYBOARD,
+  };
 }
