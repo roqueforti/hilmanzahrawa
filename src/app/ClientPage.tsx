@@ -1021,7 +1021,7 @@ export default function ClientPage({ initialData }: ClientPageProps) {
                 <span>Available for Freelance & Contract Work</span>
               </motion.div>
 
-              {/* Bottom: Verified Project Scope */}
+              {/* Bottom: Core Stack & Remote Availability */}
               <motion.div
                 className="hero-trusted-avatars"
                 initial={{ opacity: 0, y: 20 }}
@@ -1033,27 +1033,30 @@ export default function ClientPage({ initialData }: ClientPageProps) {
                   gap: '0.85rem'
                 }}
               >
-                <div style={{ display: 'flex' }}>
-                  {['https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&h=80&fit=crop&crop=faces',
-                    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=faces',
-                    'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop&crop=faces'].map((src, i) => (
-                    <img
-                      key={i}
-                      src={src}
-                      alt="Client and team collaboration"
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  {['Next.js', 'Laravel', 'TypeScript'].map((tech, i) => (
+                    <div
+                      key={tech}
+                      title={tech}
                       style={{
                         width: '34px',
                         height: '34px',
                         borderRadius: '50%',
                         border: '2px solid #ffffff',
-                        marginLeft: i === 0 ? 0 : '-10px',
-                        objectFit: 'cover'
+                        background: '#f8fafc',
+                        boxShadow: '0 2px 6px rgba(15, 23, 42, 0.08)',
+                        marginLeft: i === 0 ? 0 : '-8px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center'
                       }}
-                    />
+                    >
+                      {getTechIcon(tech)}
+                    </div>
                   ))}
                 </div>
                 <span style={{ fontSize: '0.82rem', color: '#64748b', lineHeight: 1.45, fontWeight: 400 }}>
-                  Web apps, enterprise HRIS tools, dashboards, and AI systems built for real operations.
+                  Based in Indonesia · Working remotely with startups, agencies, and teams worldwide.
                 </span>
               </motion.div>
             </div>
