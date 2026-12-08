@@ -44,7 +44,7 @@ export const fallbackPortfolioData = {
       displayCategory: "NLP & AI System",
       slug: "certimatch",
       tags: ["Next.js 16", "Python", "NLP", "Sentence Transformers", "Prisma", "Tailwind CSS", "Shadcn UI"],
-      description: "CertiMatch is an intelligent Natural Language Processing (NLP) and machine learning platform engineered to parse, map, and automatically match competency certification documents (PDF format) against national and international professional competency benchmarks (including Adobe Certified Professional, Autodesk Certified User, Microsoft Office Specialist, Cisco CCST, and Unity).\n\nThe system integrates intelligent text extraction pipelines, semantic embeddings using Sentence Transformers (all-MiniLM-L6-v2), Cosine Similarity matching algorithms, and a responsive administrative dashboard for audit histories and certification curriculum curation across educational institutions and enterprise talent programs.",
+      description: "Overview: CertiMatch is an AI-assisted certification matching platform that parses PDF competency certificates and maps them against national and international professional standards, including Adobe Certified Professional, Autodesk Certified User, Microsoft Office Specialist, Cisco CCST, and Unity.\nProblem: Academic programs and talent evaluators often compare student or candidate certificates against competency frameworks manually, which is slow and inconsistent across different certificate formats.\nMy Contribution: Designed and built the full-stack web application, PDF text-extraction workflow, NLP matching pipeline, and admin review dashboard.\nImplementation: Built with Next.js 16 (App Router), TypeScript, Tailwind CSS, Shadcn UI, and Prisma on the web side, paired with a Python NLP service using NLTK, Sentence Transformers (all-MiniLM-L6-v2), and Cosine Similarity.\nOutcome: Replaced manual spreadsheet comparison with automated semantic similarity scoring and an auditable review history for evaluators.",
       image: "/projects/certimatch/home.webp",
       image_url: "/projects/certimatch/home.webp",
       coverImage: "/projects/certimatch/home.webp",
@@ -59,7 +59,7 @@ export const fallbackPortfolioData = {
       deviceType: "desktop",
       featured: true,
       stack: "Next.js 16 (App Router) · Python · Sentence Transformers · NLTK · Prisma · Tailwind CSS · Shadcn UI",
-      outcome: "Automated competency certification evaluation with semantic precision, cutting manual credential verification and audit workflows by 75%.",
+      outcome: "Automated PDF certificate parsing and semantic matching against competency benchmarks with a reviewable audit log.",
       sort_order: 1
     },
     {
@@ -74,7 +74,7 @@ export const fallbackPortfolioData = {
       displayCategory: "GovTech & E-Office",
       slug: "persuratan-pal",
       tags: ["Laravel 12", "Livewire 4.3", "Tailwind CSS 4", "DomPDF", "SQLite/MySQL", "E-Office"],
-      description: "Official enterprise digital correspondence governance (E-Office) platform for Indonesia's state naval shipyard and defense industry, built strictly in compliance with official ministerial administrative drafting guidelines. Engineered with a high-availability Dual-System architecture (Full Online Multi-tier Approval & Mass Offline Production Pipelines) supporting 4 official statutory document classifications: Decrees (Cat. A), Contracts & Treaties (Cat. B), Official Directives (Cat. C), and Administrative Dispatches (Cat. D).\n\nFeatures dynamic role-based approval routing, split-screen letter composition with real-time official drafting preview, collision-resistant automated document numbering engine, an integrated Enterprise ID Card Design Studio with A4 batch print-sheet compilation, and cryptographic QR verification with timestamped digital signatures.",
+      description: "Overview: LAYARPAL is an internal enterprise digital correspondence (E-Office) platform developed for PT PAL Indonesia (Persero) to manage official document drafting, routing, and verification.\nProblem: Paper-based and decentralized letter drafting created approval bottlenecks, inconsistent formatting across document categories, and risk of duplicate document numbers.\nMy Contribution: Contributed to full-stack feature development, role-based approval workflows, split-screen live document preview, automated numbering logic, QR verification, and the integrated ID card studio.\nImplementation: Built with Laravel 12, Livewire 4.3, Tailwind CSS 4, DomPDF, QR code verification, and SQLite/MySQL supporting four statutory document categories and both online approval and batch offline workflows.\nOutcome: Standardized official correspondence formatting, enforced collision-free document numbering, and enabled verifiable digital signatures across departments.",
       image: "/projects/persuratan-pal/letter-live-preview.webp",
       image_url: "/projects/persuratan-pal/letter-live-preview.webp",
       coverImage: "/projects/persuratan-pal/letter-live-preview.webp",
@@ -90,7 +90,7 @@ export const fallbackPortfolioData = {
       deviceType: "desktop",
       featured: true,
       stack: "Laravel 12 · Livewire 4.3 · Tailwind CSS 4 · DomPDF · QR Engine · SQLite/MySQL",
-      outcome: "Eliminated single-desk bureaucracy bottlenecks through structured multi-tier delegation, processing thousands of official dispatches and HR memos with zero numbering collisions.",
+      outcome: "Structured multi-tier document approvals and collision-free automated numbering for enterprise correspondence.",
       sort_order: 2
     },
     {
@@ -105,7 +105,7 @@ export const fallbackPortfolioData = {
       displayCategory: "GovTech & Certification",
       slug: "lsp-pal",
       tags: ["Laravel 13", "Livewire", "Tailwind CSS", "BNSP Standards", "SQLite/MySQL", "E-Office"],
-      description: "Official institutional digital certification body platform (LSP P-2) for PT PAL Indonesia (Persero), licensed under the National Professional Certification Agency (BNSP). Powers the sovereign assessment and credentialing ecosystem for Indonesia's defense and maritime shipyard industries across naval architecture, welding, marine machinery, NDT inspection, and maritime safety standards.\n\nArchitected with multi-stakeholder role workspaces (Admin LSP, Certified Assessors, Internal & Enterprise Partner Candidates, and Executive Leadership). Manages standard FR.APL-01/02 self-assessment portfolios, multi-method technical evaluations (demonstrations, theoretical exams, structured interviews), automated KUK competency matrices, independent LSP correspondence & provisional graduation decree (SKL) generation, and multi-candidate corporate billing pipelines.",
+      description: "Overview: LSP PAL is a digital professional certification platform for PT PAL Indonesia's BNSP-licensed certification body (LSP P-2), supporting maritime, welding, machinery, NDT inspection, and safety assessments.\nProblem: Managing candidate portfolios (FR.APL-01/02), assessor assignments, competency matrices, official LSP correspondence, and corporate billing across separate manual files made audit tracking difficult.\nMy Contribution: Collaborated on the system architecture and implemented multi-role workspaces, assessment event workflows, competency unit mapping, and automated document generation.\nImplementation: Built with Laravel 13, Livewire, Tailwind CSS, DomPDF, and SQLite/MySQL aligned with BNSP SKKNI assessment standards.\nOutcome: Unified candidate registration, assessor evaluation, provisional graduation decree (SKL) generation, and corporate billing into a single traceable workflow.",
       image: "/projects/lsp-pal/portal-homepage.webp",
       image_url: "/projects/lsp-pal/portal-homepage.webp",
       coverImage: "/projects/lsp-pal/portal-homepage.webp",
@@ -122,7 +122,7 @@ export const fallbackPortfolioData = {
       deviceType: "desktop",
       featured: true,
       stack: "Laravel 13 · Livewire · Tailwind CSS · SQLite/MySQL · DomPDF · BNSP SKKNI Standards",
-      outcome: "Digitized the end-to-end maritime competency certification pipeline from candidate registration to assessor assignment and provisional SKL dispatch, reducing examination cycle turnaround by 70%.",
+      outcome: "Consolidated candidate assessment, assessor workflows, and official SKL document generation into one traceable platform.",
       sort_order: 3
     },
     {
@@ -137,7 +137,7 @@ export const fallbackPortfolioData = {
       displayCategory: "Corporate L&D & EdTech",
       slug: "learning-development-system",
       tags: ["Laravel", "PHP 8.3", "PostgreSQL", "Tailwind CSS", "Blade", "Vite", "LDNA"],
-      description: "Unified enterprise digital ecosystem engineered for human capital capability acceleration and shipyard workforce competency development at PT PAL Indonesia (Persero). Bridges the end-to-end organizational learning lifecycle: Learning & Development Needs Analysis (LDNA), job competency matrix mapping (SKKNI & occupational standards), specialized naval engineering training syllabi, in-class training cycles, self-paced interactive e-learning modules, mentorship programs, job shadowing, and executive Management Trainee (MT) tracks.\n\nTracks enterprise Learning Hours (LH), manages internal technical certifications, and integrates competency reconciliation pipelines to maintain sovereign maritime engineering readiness.",
+      description: "Overview: PALKA is an internal corporate Learning & Development platform for PT PAL Indonesia's Human Capital division, supporting workforce training and competency tracking.\nProblem: Training needs analysis (LDNA), competency matrices, learning hours tracking, and internal certifications were previously managed across disconnected documents and spreadsheets.\nMy Contribution: Worked as part of the engineering team to implement LDNA workflows, competency matrix mapping, training management modules, and executive telemetry views.\nImplementation: Built with Laravel, PHP 8.3, PostgreSQL, Blade, Tailwind CSS, Alpine.js, and Vite.\nOutcome: Centralized training programs, learning-hour records, and competency tracking into a unified portal for HR and division managers.",
       image: "/projects/learning-development-system/palka-executive-telemetry.webp",
       image_url: "/projects/learning-development-system/palka-executive-telemetry.webp",
       coverImage: "/projects/learning-development-system/palka-executive-telemetry.webp",
@@ -152,8 +152,8 @@ export const fallbackPortfolioData = {
       videoUrl: null,
       deviceType: "desktop",
       featured: true,
-      stack: "Laravel · PHP 8.3 · PostgreSQL · Blade · Tailwind CSS · Alpine.js · Vite · Enterprise Sync",
-      outcome: "Standardized competency compliance across all shipyard business units with measurable telemetry, cutting training approval and certification turnaround by 65%.",
+      stack: "Laravel · PHP 8.3 · PostgreSQL · Blade · Tailwind CSS · Alpine.js · Vite",
+      outcome: "Centralized LDNA workflows, competency matrices, and learning-hour tracking across business units.",
       sort_order: 4
     },
     {
@@ -168,7 +168,7 @@ export const fallbackPortfolioData = {
       displayCategory: "HRIS & Enterprise Analytics",
       slug: "hca-pal",
       tags: ["Laravel 13", "PHP 8.3", "PostgreSQL", "Tailwind CSS", "Chart.js", "Three.js"],
-      description: "Strategic Human Capital Analytics (HCA) and intelligent HRIS telemetry platform powering executive decision-making across the Human Capital division at PT PAL Indonesia (Persero). Consolidates multi-dimensional workforce telemetry into real-time interactive command dashboards.\n\nKey modules include Career Recruitment Funnel (7-stage pipeline analytics, departmental SLAs, talent pool telemetry), Continuous Improvement Idea (CII innovation trends & departmental engagement scoring), PACES (structured technical interview competency evaluation), MBPAL (operational logistics & catering satisfaction metrics), workforce demographic risk matrices, and an immersive WebGL 3D Shipyard Login experience.",
+      description: "Overview: HCA Insights is an internal Human Capital Analytics portal for PT PAL Indonesia that brings recruitment, innovation programs, competency assessments, and operational metrics into one dashboard.\nProblem: HR leadership needed consolidated visibility across multiple internal programs—such as Career recruitment funnels, CII innovation submissions, PACES assessments, and MBPAL operations—without pulling separate reports.\nMy Contribution: Contributed to dashboard development, data aggregation queries, interactive chart views, and front-end UI implementation.\nImplementation: Built with Laravel 13, PHP 8.3, PostgreSQL, Blade, Tailwind CSS, Chart.js, Three.js, and Vite.\nOutcome: Provided HR stakeholders with unified, filterable dashboards across core Human Capital modules in a single portal.",
       image: "/projects/hca-pal/insights-dashboard.webp",
       image_url: "/projects/hca-pal/insights-dashboard.webp",
       coverImage: "/projects/hca-pal/insights-dashboard.webp",
@@ -184,8 +184,8 @@ export const fallbackPortfolioData = {
       videoUrl: null,
       deviceType: "desktop",
       featured: true,
-      stack: "Laravel 13 · PHP 8.3 · PostgreSQL 18 · Blade · Tailwind CSS · Chart.js · Three.js 3D · Vite",
-      outcome: "Unified telemetry across 6 core HRIS strategic pillars into real-time executive dashboards, enabling predictive talent allocation for naval defense projects.",
+      stack: "Laravel 13 · PHP 8.3 · PostgreSQL · Blade · Tailwind CSS · Chart.js · Three.js · Vite",
+      outcome: "Consolidated core Human Capital modules into interactive, filterable executive dashboards.",
       sort_order: 5
     },
     {
@@ -200,7 +200,7 @@ export const fallbackPortfolioData = {
       displayCategory: "EdTech & Management Portal",
       slug: "internship-pal",
       tags: ["Laravel", "Livewire", "Tailwind CSS", "Alpine.js", "SQLite/MySQL", "Canvas Studio"],
-      description: "End-to-end industrial internship lifecycle and applicant tracking platform managing nationwide vocational and university candidates for PT PAL Indonesia (Persero). Covers the complete lifecycle: departmental quota submissions by work-unit PICs, official vacancy broadcasting, individual and group candidate applications, multi-tier competency screening, integrated departmental placement, digital ID card canvas studio with batch rendering, and cryptographically verified digital graduation certificates.\n\nEquipped with geofenced radius check-in within shipyard coordinates, mentor logbook evaluation, and standardized performance grading for thousands of students across Indonesia.",
+      description: "Overview: Internship PAL is an end-to-end internship management and applicant tracking platform for PT PAL Indonesia, covering quota requests, vacancy publishing, candidate screening, attendance, and document issuance.\nProblem: Coordinating internship quotas across multiple work units, screening applicants, tracking attendance, and issuing ID cards and certificates required heavy manual administration.\nMy Contribution: Contributed to full-stack feature development, including quota approval workflows, applicant screening tables, attendance tracking, and the interactive ID card and certificate template studios.\nImplementation: Built with Laravel 13, Livewire, Tailwind CSS, Alpine.js, HTML5 Canvas, SQLite/MySQL, and browser Geolocation.\nOutcome: Unified the internship lifecycle into one platform and automated digital ID card and graduation certificate generation.",
       image: "/projects/intern-pal/portal-hero.webp",
       image_url: "/projects/intern-pal/portal-hero.webp",
       coverImage: "/projects/intern-pal/portal-hero.webp",
@@ -218,8 +218,8 @@ export const fallbackPortfolioData = {
       videoUrl: null,
       deviceType: "desktop",
       featured: true,
-      stack: "Laravel 13 · Livewire · Tailwind CSS · Alpine.js · Canvas/Fabric.js · SQLite/MySQL · Geolocation API",
-      outcome: "Cut intern onboarding administrative turnaround by 80%, automating the generation and validation of hundreds of physical and digital ID cards and certificates in minutes.",
+      stack: "Laravel 13 · Livewire · Tailwind CSS · Alpine.js · Canvas Studio · SQLite/MySQL · Geolocation API",
+      outcome: "Digitized quota approvals, applicant screening, attendance tracking, and automated ID card and certificate generation.",
       sort_order: 6
     },
     {
@@ -234,7 +234,7 @@ export const fallbackPortfolioData = {
       displayCategory: "Cloud POS & Retail SaaS",
       slug: "duasisi-pos",
       tags: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Google Apps Script", "Web Bluetooth", "PWA"],
-      description: "Modern Cloud/PWA Point of Sale (POS) and operations management system integrated with Google Apps Script as a serverless backend engine and database. Specifically architected for Express and Self-Service Coin Laundry operations with a responsive tablet-first touchscreen interface.\n\nFeatures physical drop-off Kanban production pipeline tracking (Wash, Dry, Iron, Fold, Ready for Pickup), real-time washer & dryer equipment telemetry, cashier shift handover with physical cash reconciliation, GPS-verified selfie attendance, Web Bluetooth ESC/POS thermal receipt printing, automated WhatsApp e-receipt dispatch, and a customer self-service tracking portal with an interactive 3D DriftWall showcase and 2FA order verification.",
+      description: "Overview: A cloud/PWA Point of Sale (POS) and operations management system built for Express and Self-Service Coin Laundry outlets.\nProblem: Managing walk-in orders, multi-stage laundry production, shift cash reconciliation, thermal receipts, and customer order updates manually led to tracking gaps between shifts.\nMy Contribution: Designed and developed the full-stack POS interface, Kanban production board, shift handover workflow, Bluetooth thermal printing, and customer order-tracking portal.\nImplementation: Built with Next.js 16, React 19, TypeScript, Tailwind CSS, Web Bluetooth ESC/POS printing, and Google Apps Script as a low-cost serverless backend.\nOutcome: Replaced manual paper tickets with a digital POS, shift cash tracking, automated WhatsApp e-receipts, and self-service order status lookup.",
       image: "/projects/duasisi-pos/pos-terminal.webp",
       image_url: "/projects/duasisi-pos/pos-terminal.webp",
       coverImage: "/projects/duasisi-pos/pos-terminal.webp",
@@ -249,7 +249,7 @@ export const fallbackPortfolioData = {
       deviceType: "desktop",
       featured: true,
       stack: "Next.js 16 (Turbopack) · React 19 · TypeScript · Tailwind CSS · Google Apps Script · Web Bluetooth ESC/POS · OpenStreetMap Photon API",
-      outcome: "Digitized 100% of cashier operations and Kanban production, eliminating per-shift cash discrepancies and providing transparent real-time tracking for hundreds of customer orders.",
+      outcome: "Digitized cashier transactions, shift reconciliation, Kanban laundry tracking, and Bluetooth thermal receipt printing.",
       sort_order: 7
     },
     {
@@ -264,7 +264,7 @@ export const fallbackPortfolioData = {
       displayCategory: "E-Commerce & Interactive Web",
       slug: "hayday-daku-cello",
       tags: ["Next.js", "React", "Tailwind CSS", "Firebase", "SheetJS"],
-      description: "Interactive e-commerce product catalog and real-time order calculator for gaming store Hay Day Daku Cello. Enables thousands of gamers to effortlessly browse cross-category commodities (Tools & Expansion Materials, Farm & Barn Products, Marine Goods, Mining Resources), dynamically calculate order totals with tiered quantity discounts, and complete one-tap checkouts directly formatted into structured WhatsApp orders.",
+      description: "Overview: An interactive product catalog and order calculator web application built for a gaming commodity store.\nProblem: Buyers previously had to ask for prices manually across dozens of item tiers, creating slow back-and-forth chats and calculation mistakes.\nMy Contribution: Built the responsive frontend catalog, tiered discount calculator, admin inventory management view, and formatted WhatsApp checkout generator.\nImplementation: Built with Next.js 14, React, Tailwind CSS, Firebase, and SheetJS for spreadsheet import/export.\nOutcome: Enabled buyers to browse items, calculate totals automatically, and send structured order summaries directly to WhatsApp.",
       image: "/projects/hayday/catalog.webp",
       image_url: "/projects/hayday/catalog.webp",
       coverImage: "/projects/hayday/catalog.webp",
@@ -278,7 +278,7 @@ export const fallbackPortfolioData = {
       deviceType: "desktop",
       featured: false,
       stack: "Next.js 14 · React · Tailwind CSS · Firebase · SheetJS · WhatsApp API Integration",
-      outcome: "Increased order conversion rates by 60% with instant dynamic cart calculations, completely removing checkout friction and manual price quote errors.",
+      outcome: "Replaced manual price quoting with an instant cart calculator and structured WhatsApp order checkout.",
       sort_order: 8
     },
     {
@@ -293,7 +293,7 @@ export const fallbackPortfolioData = {
       displayCategory: "SaaS & LMS",
       slug: "brewtech",
       tags: ["Fullstack"],
-      description: "BREWTECH is a Software-as-a-Service (SaaS) platform designed to connect vocational schools, particularly those serving students with disabilities, with cafés and coffee industry partners. The platform provides integrated tools for barista skills development, digital assessment, and sociopreneurship training, enabling schools to deliver adaptive, interactive learning while linking students directly to real-world work opportunities in partner cafés.\n\nBy creating a bridge between educational institutions and industry, BREWTECH empowers students with disabilities to gain practical experience, build confidence, and develop social entrepreneurship skills, while enabling cafés to access trained, ready-to-work baristas. The platform supports inclusive education, workforce development, and equitable economic participation, aligning with Sustainable Development Goals (SDGs) 4 (Quality Education), 8 (Decent Work and Economic Growth), and 10 (Reduced Inequalities).",
+      description: "Overview: BrewTech is a SaaS web platform created under the Innovillage program to connect vocational schools—particularly those serving students with disabilities—with partner cafés for barista training and placement.\nProblem: Schools and café partners lacked a shared platform to deliver accessible barista training modules, track student assessments, and coordinate internship placements.\nMy Contribution: Contributed to requirements analysis, system architecture, frontend and backend feature implementation, database schema design, and deployment.\nImplementation: Built with Next.js, TypeScript, Supabase, and Tailwind CSS with accessibility-focused interface design.\nOutcome: Delivered a working training and placement platform selected in the Innovillage Top 180 social projects.",
       image: "https://cdn.sanity.io/images/1plh3iom/production/d75bf594d37430dc296b5ed08c38dca3e5fb212b-1920x9728.png",
       image_url: "https://cdn.sanity.io/images/1plh3iom/production/d75bf594d37430dc296b5ed08c38dca3e5fb212b-1920x9728.png",
       coverImage: "https://cdn.sanity.io/images/1plh3iom/production/d75bf594d37430dc296b5ed08c38dca3e5fb212b-1920x9728.png",
@@ -302,8 +302,8 @@ export const fallbackPortfolioData = {
       videoUrl: null,
       deviceType: "desktop",
       featured: true,
-      stack: "Next.js · TypeScript · Supabase · Tailwind · Accessibility",
-      outcome: "Empowering 50+ youth with disabilities through certified barista vocational education and industry placement pipeline.",
+      stack: "Next.js · TypeScript · Supabase · Tailwind CSS · Accessibility",
+      outcome: "Connected vocational schools and partner cafés with accessible barista training and placement workflows (Innovillage Top 180).",
       sort_order: 9
     },
     {
@@ -318,7 +318,7 @@ export const fallbackPortfolioData = {
       displayCategory: "HRIS Suite",
       slug: "profile-plus",
       tags: ["UI/UX Design"],
-      description: "ProFile+ HR Management System is a comprehensive HR platform designed to streamline and centralize key workforce processes, featuring an intuitive UI/UX that supports efficient management of employee data, attendance tracking, and performance evaluation, enabling HR teams to operate more effectively and make informed decisions across the organization.",
+      description: "Overview: ProFile+ is an HR Management System interface designed to centralize employee records, attendance tracking, and performance evaluations.\nProblem: HR teams needed a clearer, unified dashboard layout to handle day-to-day personnel records and review workflows without cluttered spreadsheets.\nMy Contribution: Designed the UI/UX architecture, dashboard views, and interactive Figma components for employee management and evaluation screens.\nImplementation: Designed in Figma with component-based layouts ready for React, Tailwind CSS, and REST API integration.\nOutcome: Delivered a cohesive HRIS design system covering employee profiles, attendance, and performance review workflows.",
       image: "https://cdn.sanity.io/images/1plh3iom/production/ff6aebe776f7332fce8dcbd0b018bc15103ec8ba-1920x2370.png",
       image_url: "https://cdn.sanity.io/images/1plh3iom/production/ff6aebe776f7332fce8dcbd0b018bc15103ec8ba-1920x2370.png",
       coverImage: "https://cdn.sanity.io/images/1plh3iom/production/ff6aebe776f7332fce8dcbd0b018bc15103ec8ba-1920x2370.png",
@@ -327,8 +327,8 @@ export const fallbackPortfolioData = {
       videoUrl: null,
       deviceType: "desktop",
       featured: true,
-      stack: "Figma · React · TailwindCSS · REST APIs · Dashboard",
-      outcome: "Centralized personnel telemetry and employee lifecycle ops, cutting manual document verification by 40%.",
+      stack: "Figma · React · Tailwind CSS · REST APIs · Dashboard",
+      outcome: "Delivered a structured HRIS UI/UX system for employee data, attendance, and performance workflows.",
       sort_order: 9
     },
     {
@@ -343,7 +343,7 @@ export const fallbackPortfolioData = {
       displayCategory: "GovTech Portal",
       slug: "disnakertrans-jatim",
       tags: ["UI/UX Design"],
-      description: "Designed a modern, accessible, and user-friendly website interface for the East Java Manpower and Transmigration Office (Disnakertrans Jatim), focusing on improving usability, enhancing user experience, and ensuring that information and services are easily accessible to a wide range of users.",
+      description: "Overview: Public web portal interface redesign for the East Java Manpower and Transmigration Office (Disnakertrans Jatim).\nProblem: Citizens and employers needed clearer navigation and mobile-friendly access to public labor services, regulations, and grievance information.\nMy Contribution: Designed responsive web and mobile UI/UX layouts and CMS dashboard views during my role at SEAL.\nImplementation: Built around WCAG accessibility principles and structured for Laravel, Livewire, MySQL, and Bootstrap.\nOutcome: Improved information hierarchy and mobile usability for public manpower service portals.",
       image: "https://cdn.sanity.io/images/1plh3iom/production/a4dac36d02b97aabf019333450c398342b02fa29-360x5140.png",
       image_url: "https://cdn.sanity.io/images/1plh3iom/production/a4dac36d02b97aabf019333450c398342b02fa29-360x5140.png",
       coverImage: "https://cdn.sanity.io/images/1plh3iom/production/a4dac36d02b97aabf019333450c398342b02fa29-360x5140.png",
@@ -353,7 +353,7 @@ export const fallbackPortfolioData = {
       deviceType: "mobile",
       featured: false,
       stack: "Laravel · MySQL · Bootstrap · Livewire · WCAG",
-      outcome: "Standardized public labor service access across 38 regencies in East Java with dispute resolution and grievance channels.",
+      outcome: "Delivered an accessible, mobile-first public service interface and CMS layout.",
       sort_order: 10
     },
     {
@@ -368,7 +368,7 @@ export const fallbackPortfolioData = {
       displayCategory: "Landing Page",
       slug: "among-rasa",
       tags: [],
-      description: "Among Rasa is derived from two words: “Among”, a Javanese term meaning to nurture and guide, and “Rasa”, which represents sensory awareness and emotional connection.\n\nWe are a collaborative space born from a deep concern for the future of graduates from SLB YPAC Malang. Among Rasa stands as a testament that limitations are not barriers to creativity, growth, and meaningful contribution.",
+      description: "Overview: A web showcase built for Kafe Among Rasa, a sociopreneurship café initiative supporting graduates of SLB YPAC Malang.\nProblem: The community initiative needed an online presence to communicate its mission, story, and inclusive barista training collaboration.\nMy Contribution: Designed and developed the responsive landing page and content presentation.\nImplementation: Built with Next.js and Tailwind CSS.\nOutcome: Established a clear web presence for Kafe Among Rasa and its community partnership program.",
       image: "https://cdn.sanity.io/images/1plh3iom/production/c401442607a60e14c6db577a2975c03702065f52-1920x17643.png",
       image_url: "https://cdn.sanity.io/images/1plh3iom/production/c401442607a60e14c6db577a2975c03702065f52-1920x17643.png",
       coverImage: "https://cdn.sanity.io/images/1plh3iom/production/c401442607a60e14c6db577a2975c03702065f52-1920x17643.png",
@@ -377,8 +377,8 @@ export const fallbackPortfolioData = {
       videoUrl: null,
       deviceType: "desktop",
       featured: false,
-      stack: "Next.js · TailwindCSS · Creative Direction · Micro-interactions",
-      outcome: "Empowering social entrepreneurship with Kafe Among Rasa & SLB YPAC Malang barista internships.",
+      stack: "Next.js · Tailwind CSS · Responsive Web",
+      outcome: "Launched an accessible web showcase for Kafe Among Rasa's inclusive barista initiative.",
       sort_order: 11
     },
     {
@@ -393,7 +393,7 @@ export const fallbackPortfolioData = {
       displayCategory: "UI/UX & Travel",
       slug: "jayatrans",
       tags: [],
-      description: "JayaTrans is an intercity and interprovincial bus company that has been serving land transportation in Indonesia for over 20 years. Known for its modern fleet, professional drivers, and commitment to punctuality, JayaTrans has become the top choice for thousands of passengers every month.",
+      description: "Overview: A responsive landing page concept for JayaTrans, an intercity and interprovincial bus operator.\nProblem: Prospective passengers needed a clearer booking entry point, route overview, and fleet presentation.\nMy Contribution: Created the UI/UX design and responsive landing page layout.\nImplementation: Designed in Figma with a structured component system.\nOutcome: Delivered a clean booking-focused landing page prototype.",
       image: "https://cdn.sanity.io/images/1plh3iom/production/b83e52dfa349eb8267e7a3bf878d44bc338d348e-1440x5702.png",
       image_url: "https://cdn.sanity.io/images/1plh3iom/production/b83e52dfa349eb8267e7a3bf878d44bc338d348e-1440x5702.png",
       coverImage: "https://cdn.sanity.io/images/1plh3iom/production/b83e52dfa349eb8267e7a3bf878d44bc338d348e-1440x5702.png",
@@ -403,7 +403,7 @@ export const fallbackPortfolioData = {
       deviceType: "desktop",
       featured: false,
       stack: "Figma · Responsive Web Design · Design System",
-      outcome: "Streamlined travel shuttle booking flow and dynamic schedule exploration for customer convenience.",
+      outcome: "Designed a structured shuttle booking and route exploration interface.",
       sort_order: 12
     },
     {
@@ -418,7 +418,7 @@ export const fallbackPortfolioData = {
       displayCategory: "Education Portal",
       slug: "pos-paud-teratai",
       tags: [],
-      description: "Landing page for Pos Paud Teratai Malang",
+      description: "Overview: Informational web portal for Pos Paud Teratai, an early childhood education center in Malang.\nProblem: Parents lacked an accessible online page to view program details, schedules, and enrollment contact information.\nMy Contribution: Built and deployed the responsive landing page.\nImplementation: Built with Next.js and Tailwind CSS.\nOutcome: Provided parents with a clear informational portal for early childhood programs.",
       image: "https://cdn.sanity.io/images/1plh3iom/production/403983ef18bd5a49ade223f973fa199270bc0211-1920x3835.png",
       image_url: "https://cdn.sanity.io/images/1plh3iom/production/403983ef18bd5a49ade223f973fa199270bc0211-1920x3835.png",
       coverImage: "https://cdn.sanity.io/images/1plh3iom/production/403983ef18bd5a49ade223f973fa199270bc0211-1920x3835.png",
@@ -427,8 +427,8 @@ export const fallbackPortfolioData = {
       videoUrl: null,
       deviceType: "desktop",
       featured: false,
-      stack: "Next.js · TailwindCSS · Mobile-First UI",
-      outcome: "Digital informational hub connecting parents and educators for early childhood programs.",
+      stack: "Next.js · Tailwind CSS · Mobile-First UI",
+      outcome: "Created an accessible informational hub for parents and educators.",
       sort_order: 13
     },
     {
@@ -443,7 +443,7 @@ export const fallbackPortfolioData = {
       displayCategory: "Creative Hub",
       slug: "polinema-creative-center",
       tags: [],
-      description: "Polinema Creative Center is a reservation website for public places and facilities in Politeknik Negeri Malang",
+      description: "Overview: A web-based reservation system for campus public spaces and creative facilities at Politeknik Negeri Malang.\nProblem: Student organizations and departments previously relied on manual booking forms to check room availability and reserve facilities.\nMy Contribution: Developed reservation workflows, database tables, and front-end pages as part of a college engineering project.\nImplementation: Built with PHP, Laravel, MySQL, and Bootstrap.\nOutcome: Structured facility availability viewing and booking requests into a centralized web application.",
       image: "https://cdn.sanity.io/images/1plh3iom/production/21d72650259fbff73393b508a78b51ae681efb76-1920x2602.png",
       image_url: "https://cdn.sanity.io/images/1plh3iom/production/21d72650259fbff73393b508a78b51ae681efb76-1920x2602.png",
       coverImage: "https://cdn.sanity.io/images/1plh3iom/production/21d72650259fbff73393b508a78b51ae681efb76-1920x2602.png",
@@ -453,7 +453,7 @@ export const fallbackPortfolioData = {
       deviceType: "desktop",
       featured: false,
       stack: "PHP · Laravel · MySQL · Bootstrap",
-      outcome: "College ecosystem connecting student creative projects, digital portfolios, and cross-department collaboration.",
+      outcome: "Digitized campus facility availability checks and booking requests.",
       sort_order: 14
     },
     {
@@ -468,7 +468,7 @@ export const fallbackPortfolioData = {
       displayCategory: "Web Series",
       slug: "the-nevasca-ep-1",
       tags: [],
-      description: "Perjalanan manis yang telah kalian lewati sampai saat ini pastinya memiliki banyak kisah dan lika-liku yang menarik untuk diceritakan.\nSama seperti perjalanan manis Nevara, gadis berbakat dan pantang menyerah dalam menggali bakatnya, dan tidak mudah menyerah dengan keadaan, yang akan menemani weekend kalian dengan kisah kisah manis dari Nevara dalam episode 1 Exclusive web series The Nevasca 2021.",
+      description: "Episode 1 (Intention) of The Nevasca 2021 web series produced for SMAN 1 Malang, introducing Nevara's creative journey and determination.",
       image: "https://cdn.sanity.io/images/1plh3iom/production/2d9eb0f76d140258299449a4c1f5c118ddf30d8d-1513x851.png",
       image_url: "https://cdn.sanity.io/images/1plh3iom/production/2d9eb0f76d140258299449a4c1f5c118ddf30d8d-1513x851.png",
       coverImage: "https://cdn.sanity.io/images/1plh3iom/production/2d9eb0f76d140258299449a4c1f5c118ddf30d8d-1513x851.png",
@@ -493,7 +493,7 @@ export const fallbackPortfolioData = {
       displayCategory: "Web Series",
       slug: "the-nevasca-ep-2",
       tags: [],
-      description: "Nikmati selalu proses dan kisah dalam hidup kalian, karena setiap pengalaman pasti ada hikmahnya. Seperti kisah Nevara pada episode 2 ini yang pantang menyerah dan pantang untuk terpuruk dalam kesedihannya karena dilarang oleh ayahnya untuk mengikuti Oprec. Akankah Nevara mengikuti Oprec The Nevasca?🤔",
+      description: "Episode 2 (Decision) of The Nevasca 2021 web series, following Nevara as she faces family pushback while pursuing open recruitment.",
       image: "https://cdn.sanity.io/images/1plh3iom/production/8b65b746a0e05321f214a45e03d08d7d3812093a-1920x1080.png",
       image_url: "https://cdn.sanity.io/images/1plh3iom/production/8b65b746a0e05321f214a45e03d08d7d3812093a-1920x1080.png",
       coverImage: "https://cdn.sanity.io/images/1plh3iom/production/8b65b746a0e05321f214a45e03d08d7d3812093a-1920x1080.png",
@@ -518,7 +518,7 @@ export const fallbackPortfolioData = {
       displayCategory: "Web Series",
       slug: "the-nevasca-ep-3",
       tags: [],
-      description: "Sebagai seorang anak muda yang ingin keluar dari zona nyaman pasti tidak sedikit rintangan yang akan dihadapi, rintangan dapat hadir dari diri sendiri seperti takut atau malas, maupun dari orang lain seperti tidak adanya support atau persetujuan orang tua. Sama halnya Nevara, gadis yang pantang menyerah yang ingin keluar dari zona nyamannya dan mencoba membuat pengalaman baru dan tentunya harus melalui beberapa rintangan. Akankah Nevara menyerah? 🤔",
+      description: "Episode 3 (Reality) of The Nevasca 2021 web series, depicting the personal and family challenges of stepping outside one's comfort zone.",
       image: "https://cdn.sanity.io/images/1plh3iom/production/104ec3cb88f75d4013ba69a2ce1ca45c8c90b4e5-1556x875.png",
       image_url: "https://cdn.sanity.io/images/1plh3iom/production/104ec3cb88f75d4013ba69a2ce1ca45c8c90b4e5-1556x875.png",
       coverImage: "https://cdn.sanity.io/images/1plh3iom/production/104ec3cb88f75d4013ba69a2ce1ca45c8c90b4e5-1556x875.png",
@@ -543,7 +543,7 @@ export const fallbackPortfolioData = {
       displayCategory: "Web Series",
       slug: "the-nevasca-ep-4",
       tags: [],
-      description: "Nevara, gadis berbakat dan pantang menyerah dalam menggali bakatnya dengan mengikuti oprec The Nevasca tetapi terhalang oleh orang tuanya. Sampai realita yang akhirnya dihadapi Nevara, dia bertengkar hebat dengan bapaknya dan munculah berita Covid-19 yang menyebabkan The Nevasca terpaksa dibatalkan.",
+      description: "Final episode (Episode 4) of The Nevasca 2021 web series, concluding the story amidst the disruptions of the pandemic.",
       image: "https://cdn.sanity.io/images/1plh3iom/production/b885e34db220974faec1bdd670629e2eb3140f6c-1280x720.png",
       image_url: "https://cdn.sanity.io/images/1plh3iom/production/b885e34db220974faec1bdd670629e2eb3140f6c-1280x720.png",
       coverImage: "https://cdn.sanity.io/images/1plh3iom/production/b885e34db220974faec1bdd670629e2eb3140f6c-1280x720.png",
@@ -593,7 +593,7 @@ export const fallbackPortfolioData = {
       displayCategory: "Music Video",
       slug: "kos-atos-mv",
       tags: [],
-      description: "$15",
+      description: "Official music video editing and post-production for Indonesian indie band Kos Atos — Kita Beda Berbahaya.",
       image: "https://cdn.sanity.io/images/1plh3iom/production/e304bf388a1f2e1ac0e30d6118e9cdb9d89b86c7-519x416.jpg",
       image_url: "https://cdn.sanity.io/images/1plh3iom/production/e304bf388a1f2e1ac0e30d6118e9cdb9d89b86c7-519x416.jpg",
       coverImage: "https://cdn.sanity.io/images/1plh3iom/production/e304bf388a1f2e1ac0e30d6118e9cdb9d89b86c7-519x416.jpg",
@@ -609,15 +609,15 @@ export const fallbackPortfolioData = {
   ],
   bio: {
     name: "Hilman Zahrawa",
-    headline: "Fullstack Developer | UI/UX Designer",
-    tagline: "Building Scalable Web Products, Workflow Automation & Human-Centered Experiences.",
-    about: "Software Engineer passionate about building scalable web applications, AI-powered solutions, and meaningful digital experiences. I bridge engineering, product thinking, and visual design to create software that performs exceptionally and leaves a lasting impression.",
-    experience_summary: "3+ years crafting scalable web applications, internal systems, and intuitive interfaces.",
-    location: "Malang, Indonesia (Available for Remote Worldwide)",
+    headline: "Full-Stack Developer | Business-Oriented Digital Solutions | AI-Powered Applications",
+    tagline: "Building Digital Products That Solve Real Business Problems.",
+    about: "Full-Stack Developer experienced in building web applications, enterprise HRIS and internal business tools, data dashboards, and AI-powered systems. At PT PAL Indonesia (Persero), I work on Human Capital Management and HRIS platforms—collaborating with stakeholders to turn operational requirements into maintainable production software using Next.js, Laravel, TypeScript, SQL, and Python.",
+    experience_summary: "Full-stack development across enterprise HRIS systems, internal business tools, and AI-powered web applications.",
+    location: "Malang, Indonesia (Available for Remote Work Worldwide)",
     email: "budiarto3788@gmail.com",
     whatsapp: "6285806003234",
     avatar_url: "/avatar.png",
-    skills: "Web Application Development, UI/UX Architecture, Information Systems, Workflow Automation, Google Apps Script, Interactive 3D, Clean Code & Scalability, English (Full Professional)",
+    skills: "React, Next.js, TypeScript, JavaScript, Tailwind CSS, Laravel, PHP, Node.js, REST APIs, PostgreSQL, MySQL, Python, NLP, Sentence Transformers, Power BI, Looker Studio",
     medium_username: "hilmanzahrawa",
     social_links: [
       { platform: "LinkedIn", url: "https://linkedin.com/in/hilmanzahrawa" },
@@ -628,22 +628,12 @@ export const fallbackPortfolioData = {
     {
       id: "exp-pal",
       company: "PT PAL Indonesia (Persero)",
-      role: "HRIS Developer – HCM Division",
+      role: "HRIS Developer — Human Capital Management Division",
       slug: "pt-pal-indonesia",
       start_date: "Apr 2026",
       end_date: "Present",
-      description: "Developing Human Capital Management and HR Information Systems (HRIS) to streamline personnel operations, organizational data, and enterprise human resource workflows.",
-      details: "Engineering enterprise HRIS dashboards, relational database optimizations, and cross-department personnel tracking pipelines."
-    },
-    {
-      id: "exp-mandala-strat",
-      company: "Mandala Pure Love",
-      role: "Creative Strategist",
-      slug: "mandala-creative-strategist",
-      start_date: "Sept 2025",
-      end_date: "Present",
-      description: "Led inclusive communication strategies and creative direction to promote disability inclusion and community empowerment. Developed insights-driven campaigns and collaborated with disability communities and partners. Contributed to the development of 'The Cup We Share' barista training program with Kafe Among Rasa, which supported sociopreneurship initiatives at SLB YPAC Kota Malang and enabled students to participate in real-world coffee shop internships.",
-      details: "Inclusive campaign strategy, partnership management, social impact storytelling, and community development."
+      description: "Developing and maintaining internal Human Capital Management and HRIS web applications to digitize personnel workflows, correspondence approvals, competency certification, and workforce analytics.",
+      details: "Collaborating with HR stakeholders and engineering teams to translate operational requirements into production Laravel and Livewire applications, relational SQL schemas, automated document generation, and analytics dashboards."
     },
     {
       id: "exp-mandala-dev",
@@ -652,18 +642,8 @@ export const fallbackPortfolioData = {
       slug: "mandala-web-developer",
       start_date: "Dec 2025",
       end_date: "Apr 2026",
-      description: "Contributed to the development of BrewTech under the Innovillage program. Responsible for system requirements analysis, website architecture, front-end and back-end functionalities, database management, and performance optimization.",
-      details: "Next.js, TypeScript, database schemas, accessible interfaces, and social impact delivery."
-    },
-    {
-      id: "exp-nzbox",
-      company: "NZ Box Smart Laundry",
-      role: "Social Media Specialist",
-      slug: "nz-box-smart-laundry",
-      start_date: "Feb 2026",
-      end_date: "Apr 2026",
-      description: "Developed marketing strategies to increase brand awareness, customer acquisition, and retention. Managed social media campaigns, created promotional materials, optimized advertising performance, and analyzed metrics for a 24-hour self-service laundry solution.",
-      details: "Content creation, paid ads optimization, audience analysis, and customer loyalty retention."
+      description: "Contributed to the BrewTech web platform under the Innovillage program, handling requirements analysis, frontend and backend development, database structure, and deployment.",
+      details: "Built with Next.js, TypeScript, Supabase, and Tailwind CSS with accessible interfaces for vocational training and placement workflows."
     },
     {
       id: "exp-seal",
@@ -672,8 +652,28 @@ export const fallbackPortfolioData = {
       slug: "seal-accelerator",
       start_date: "Aug 2025",
       end_date: "Dec 2025",
-      description: "Designed modern, accessible, and user-friendly website interface for East Java Manpower and Transmigration Office (Disnakertrans Jatim). Created intuitive CMS dashboards and designed UI/UX for ProFile+ HR Management System.",
-      details: "Figma design systems, public sector accessibility audits, wireframing, and interactive prototyping."
+      description: "Designed responsive web interfaces and CMS dashboard layouts for the East Java Manpower and Transmigration Office (Disnakertrans Jatim) and ProFile+ HR Management System.",
+      details: "Figma design systems, public-sector usability reviews, wireframing, and developer-ready interface specifications."
+    },
+    {
+      id: "exp-mandala-strat",
+      company: "Mandala Pure Love",
+      role: "Creative Strategist",
+      slug: "mandala-creative-strategist",
+      start_date: "Sept 2025",
+      end_date: "Present",
+      description: "Coordinated inclusive communication campaigns and partner collaboration for disability empowerment initiatives, including 'The Cup We Share' barista training program with Kafe Among Rasa.",
+      details: "Program planning, partner coordination, and community outreach."
+    },
+    {
+      id: "exp-nzbox",
+      company: "NZ Box Smart Laundry",
+      role: "Social Media Specialist",
+      slug: "nz-box-smart-laundry",
+      start_date: "Feb 2026",
+      end_date: "Apr 2026",
+      description: "Managed digital campaigns, promotional content, and ad performance tracking for a 24-hour self-service laundry brand.",
+      details: "Content production, campaign analytics, and customer acquisition support."
     },
     {
       id: "exp-hmti-chair",
@@ -682,8 +682,8 @@ export const fallbackPortfolioData = {
       slug: "hmti-polinema-chairman",
       start_date: "Feb 2024",
       end_date: "Feb 2025",
-      description: "Led student organization overseeing 11 programs and 30+ agendas across 5 departments. Fostered inter-campus collaboration and enhanced student engagement.",
-      details: "Executive leadership, strategic planning, cross-functional organizational management, and public representation."
+      description: "Led the Information Technology student association, overseeing 11 programs across 5 departments and coordinating cross-campus initiatives.",
+      details: "Organizational leadership, program planning, and stakeholder coordination."
     },
     {
       id: "exp-hmti-comm",
@@ -692,8 +692,8 @@ export const fallbackPortfolioData = {
       slug: "hmti-polinema-committee",
       start_date: "Feb 2023",
       end_date: "Feb 2024",
-      description: "Planned and executed departmental events, coordinating logistics, technical readiness, and student-faculty communication.",
-      details: "Event management, timeline scheduling, and technical operations."
+      description: "Coordinated logistics, technical readiness, and schedules for departmental events and student-faculty programs.",
+      details: "Event operations, scheduling, and technical coordination."
     },
     {
       id: "exp-debate",
@@ -702,8 +702,8 @@ export const fallbackPortfolioData = {
       slug: "it-debate-mentor",
       start_date: "Dec 2023",
       end_date: "Feb 2025",
-      description: "Mentored collegiate debaters in critical reasoning, international relations motion analysis, and British Parliamentary debate formats.",
-      details: "Public speaking coaching, argument construction, and debate competition adjudication."
+      description: "Coached student debaters in structured argumentation, policy analysis, and British Parliamentary debate.",
+      details: "English communication coaching, argument structuring, and competition adjudication."
     }
   ],
   education: [
@@ -842,7 +842,7 @@ export const fallbackPortfolioData = {
   ],
   landingPage: {
     title: "Home",
-    tagline: "Building Scalable Web Products, Workflow Automation & Human-Centered Experiences."
+    tagline: "Building Digital Products That Solve Real Business Problems."
   }
 };
 

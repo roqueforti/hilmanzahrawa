@@ -2,7 +2,20 @@ import { getProjectBySlug } from "@/lib/supabase";
 import { getImageUrl } from "@/lib/imageHelper";
 import ContentRenderer from "@/components/ContentRenderer";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getProjectBySlug(slug);
+  if (!project) {
+    return { title: 'Project Not Found — Hilman Zahrawa' };
+  }
+  return {
+    title: `${project.title} — Hilman Zahrawa`,
+    description: project.outcome || project.description?.slice(0, 160) || `${project.title} case study by Hilman Zahrawa.`,
+  };
+}
 
 export default async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -47,11 +60,11 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
               />
             </div>
           )}
-          <div className="portable-text" style={{ fontSize: '1.1rem', lineHeight: 1.8, color: 'var(--text-secondary)' }}>
+          <div className="portable-text" style={{ fontSize: '1.08rem', lineHeight: 1.8, color: 'var(--text-secondary)', whiteSpace: 'pre-line' }}>
             {project.content ? (
               <ContentRenderer content={project.content} />
             ) : (
-              <p>{project.description}</p>
+              <p style={{ whiteSpace: 'pre-line' }}>{project.description}</p>
             )}
           </div>
         </div>

@@ -453,11 +453,11 @@ export default function ClientPage({ initialData }: ClientPageProps) {
   const name = rawName === rawName.toUpperCase() && rawName.length > 3
     ? rawName.split(' ').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ')
     : rawName;
-  const headline = bio?.headline || "Fullstack Developer | UI/UX Designer";
+  const headline = bio?.headline || "Full-Stack Developer | Business-Oriented Digital Solutions | AI-Powered Applications";
   const email = bio?.email || "budiarto3788@gmail.com";
   const whatsapp = bio?.whatsapp || "6285806003234";
-  const location = bio?.location || "Malang, Indonesia (Available for Remote Worldwide)";
-  const about = bio?.about || "Software Engineer passionate about building scalable web applications, AI-powered solutions, and meaningful digital experiences. I bridge engineering, product thinking, and visual design to create software that performs exceptionally and leaves a lasting impression.";
+  const location = bio?.location || "Malang, Indonesia (Available for Remote Work Worldwide)";
+  const about = bio?.about || "Full-Stack Developer experienced in building web applications, enterprise HRIS and internal business tools, data dashboards, and AI-powered systems. At PT PAL Indonesia (Persero), I work on Human Capital Management and HRIS platforms—collaborating with stakeholders to turn operational requirements into maintainable production software using Next.js, Laravel, TypeScript, SQL, and Python.";
   const mediumUsername = bio?.mediumUsername || bio?.medium_username || "hilmanzahrawa";
 
   // Authentic Hilman Zahrawa Projects with full gallery screenshots
@@ -608,58 +608,58 @@ export default function ClientPage({ initialData }: ClientPageProps) {
         {
           id: "exp-pal",
           company: "PT PAL Indonesia (Persero)",
-          role: "HRIS Developer – HCM Division",
+          role: "HRIS Developer — Human Capital Management Division",
           period: "Apr 2026 — Present",
-          description: "Developing Human Capital Management and HR Information Systems (HRIS) to streamline personnel operations, organizational data, and enterprise human resource workflows."
-        },
-        {
-          id: "exp-mandala-strat",
-          company: "Mandala Pure Love",
-          role: "Creative Strategist",
-          period: "Sept 2025 — Present",
-          description: "Led inclusive communication strategies and creative direction to promote disability inclusion and community empowerment. Developed 'The Cup We Share' barista training program with Kafe Among Rasa for SLB YPAC Kota Malang."
+          description: "Developing and maintaining internal Human Capital Management and HRIS web applications to digitize personnel workflows, correspondence approvals, competency certification, and workforce analytics."
         },
         {
           id: "exp-mandala-dev",
           company: "Mandala Pure Love",
           role: "Web Developer",
           period: "Dec 2025 — Apr 2026",
-          description: "Contributed to BrewTech under the Innovillage program. Responsible for system requirements analysis, website architecture, front-end and back-end functionalities, database management, and performance optimization."
-        },
-        {
-          id: "exp-nzbox",
-          company: "NZ Box Smart Laundry",
-          role: "Social Media Specialist",
-          period: "Feb 2026 — Apr 2026",
-          description: "Developed marketing strategies to increase brand awareness, customer acquisition, and retention. Managed social media campaigns and optimized advertising performance for a 24-hr self-service laundry solution."
+          description: "Contributed to the BrewTech web platform under the Innovillage program, handling requirements analysis, frontend and backend development, database structure, and deployment."
         },
         {
           id: "exp-seal",
           company: "Social Economic Accelerator Lab (SEAL)",
           role: "UI/UX Designer",
           period: "Aug 2025 — Dec 2025",
-          description: "Designed modern, accessible, and user-friendly website interface for East Java Manpower and Transmigration Office (Disnakertrans Jatim). Created intuitive CMS dashboards and designed UI/UX for ProFile+ HR Management System."
+          description: "Designed responsive web interfaces and CMS dashboard layouts for the East Java Manpower and Transmigration Office (Disnakertrans Jatim) and ProFile+ HR Management System."
+        },
+        {
+          id: "exp-mandala-strat",
+          company: "Mandala Pure Love",
+          role: "Creative Strategist",
+          period: "Sept 2025 — Present",
+          description: "Coordinated inclusive communication campaigns and partner collaboration for disability empowerment initiatives, including 'The Cup We Share' barista training program with Kafe Among Rasa."
+        },
+        {
+          id: "exp-nzbox",
+          company: "NZ Box Smart Laundry",
+          role: "Social Media Specialist",
+          period: "Feb 2026 — Apr 2026",
+          description: "Managed digital campaigns, promotional content, and ad performance tracking for a 24-hour self-service laundry brand."
         },
         {
           id: "exp-hmti-chair",
           company: "HMTI Polinema",
           role: "Chairman",
           period: "Feb 2024 — Feb 2025",
-          description: "Led student organization overseeing 11 programs and 30+ agendas across 5 departments. Fostered inter-campus collaboration and enhanced student engagement."
+          description: "Led the Information Technology student association, overseeing 11 programs across 5 departments and coordinating cross-campus initiatives."
         },
         {
           id: "exp-hmti-comm",
           company: "HMTI Polinema",
           role: "Organizing Committee",
           period: "Feb 2023 — Feb 2024",
-          description: "Planned and executed departmental events, coordinating logistics, technical readiness, and student-faculty communication."
+          description: "Coordinated logistics, technical readiness, and schedules for departmental events and student-faculty programs."
         },
         {
           id: "exp-debate",
           company: "IT Dept English Community",
           role: "Debate Mentor",
           period: "Dec 2023 — Feb 2025",
-          description: "Mentored collegiate debaters in critical reasoning, international relations motion analysis, and British Parliamentary debate formats."
+          description: "Coached student debaters in structured argumentation, policy analysis, and British Parliamentary debate."
         }
       ];
 
@@ -717,80 +717,128 @@ export default function ClientPage({ initialData }: ClientPageProps) {
         }
       ];
 
-  // Services & Specializations
+  // Services & Capabilities
   const servicesList = [
     {
       num: "01",
-      badge: "DEVELOPMENT",
-      title: "Web App & SaaS Development",
-      desc: "Engineering high-performance web applications, internal business management systems, and scalable cloud platforms.",
+      badge: "WEB APPS",
+      title: "Full-Stack Web Development",
+      valueProp: "End-to-end web applications built for reliability, speed, and maintainability.",
+      desc: "From scoping and database structure to production deployment, I build custom web platforms, customer portals, and SaaS applications tailored to how your business operates.",
       checks: [
-        "Custom SaaS Platforms & Web Apps (LMS, CRM, Portals)",
-        "Corporate Websites & Government Public Portals",
-        "Point of Sale & Retail Management Systems",
-        "High-Performance, SEO-Optimized Web Applications"
+        "Custom Web Apps & Customer Portals (Next.js, React, TypeScript)",
+        "Backend Business Logic & Role Permissions (Laravel, PHP, Node.js)",
+        "Relational Database Design (PostgreSQL, MySQL, Supabase)",
+        "Responsive Interfaces for Desktop, Tablet & Mobile"
       ]
     },
     {
       num: "02",
-      badge: "BRANDING & UI/UX",
-      title: "Brand Identity & UI/UX Architecture",
-      desc: "Designing distinctive brand identities, design systems, and intuitive user experiences from wireframes to full production.",
+      badge: "ENTERPRISE",
+      title: "Enterprise Systems & Internal Tools",
+      valueProp: "Custom internal software that replaces manual spreadsheets and fragmented approvals.",
+      desc: "I digitize multi-step organizational workflows—such as HR administration, document approvals, certification tracking, and operations—into structured internal systems.",
       checks: [
-        "Brand Identity & Design Systems",
-        "Interactive Prototypes & Wireframing in Figma",
-        "Web & Mobile App UI/UX Architecture",
-        "WCAG-Compliant & Inclusive Design Systems"
+        "HRIS, Recruitment & Workforce Management Systems",
+        "Multi-Tier Approval & Digital Correspondence (E-Office)",
+        "Automated PDF, ID Card & Certificate Generation",
+        "Built with Laravel, Livewire & SQL Databases"
       ]
     },
     {
       num: "03",
-      badge: "AUTOMATION",
-      title: "Workflow Automation & Google Apps Script",
-      desc: "Streamlining Google Workspace workflows (Sheets, Docs, Gmail, Forms) to boost operational efficiency without high server costs.",
+      badge: "AI & NLP",
+      title: "AI-Powered Applications",
+      valueProp: "Practical AI features integrated directly into your product workflows.",
+      desc: "I build document parsing, semantic search, and automated matching tools that help teams process unstructured text and reduce manual review work.",
       checks: [
-        "Google Sheets, PDF & Automated Email Generation",
-        "WhatsApp & Telegram Bot Integrations",
-        "Custom Web Forms via Google Apps Script",
-        "Automated Data Cleaning, Sync & Webhooks"
+        "PDF Document Parsing & Text Extraction Pipelines",
+        "Semantic Matching with Sentence Transformers",
+        "TF-IDF & Cosine Similarity Scoring",
+        "Python NLP Services Connected to Web Dashboards"
       ]
+    },
+    {
+      num: "04",
+      badge: "ANALYTICS",
+      title: "Dashboard & Data Applications",
+      valueProp: "Clear reporting tools that turn operational records into decision-ready visibility.",
+      desc: "I consolidate scattered operational data across departments into interactive dashboards, KPI tracking views, and exportable management reports.",
+      checks: [
+        "Executive & Operational Analytics Dashboards",
+        "Data Aggregation, Filtering & SQL Reporting",
+        "Interactive Visualizations (Chart.js, Power BI, Looker Studio)",
+        "Structured Export & Audit-Ready Views"
+      ]
+    },
+    {
+      num: "05",
+      badge: "INTEGRATION",
+      title: "UI Implementation & API Integration",
+      valueProp: "Clean frontend interfaces connected reliably to your APIs and external tools.",
+      desc: "I translate Figma designs into production interfaces and connect them with REST APIs, webhooks, cloud databases, and messaging or reporting workflows.",
+      checks: [
+        "Figma to Responsive React / Next.js / Tailwind CSS",
+        "REST API Integration & Webhook Automation",
+        "Google Apps Script, WhatsApp & Hardware Print Integrations",
+        "Clean Component Structure & Cross-Browser Testing"
+      ]
+    }
+  ];
+
+  const skillCategories = [
+    {
+      title: "Frontend",
+      items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML", "CSS"]
+    },
+    {
+      title: "Backend",
+      items: ["Laravel", "PHP", "Node.js", "REST API"]
+    },
+    {
+      title: "Database",
+      items: ["PostgreSQL", "MySQL", "SQLite", "Supabase", "Prisma"]
+    },
+    {
+      title: "AI & Data",
+      items: ["Python", "NLP", "TF-IDF", "Cosine Similarity", "Sentence Transformers", "Power BI", "Looker Studio"]
     }
   ];
 
   const cardNavItems = [
     {
       label: 'Works',
-      description: 'Production systems, UI/UX, and enterprise solutions.',
+      description: 'Case studies across enterprise systems, AI apps, and SaaS.',
       links: [
-        { label: 'Selected Works', href: '#works' },
-        { label: 'Web Applications', href: '#works' },
-        { label: 'Creative Media', href: '#works' }
+        { label: 'Selected Projects', href: '#works' },
+        { label: 'Web Apps & AI', href: '#works' },
+        { label: 'Enterprise Systems', href: '#works' }
       ]
     },
     {
-      label: 'About',
-      description: 'Background, design philosophy, and technical skills.',
+      label: 'Services',
+      description: 'What I build, technical capabilities, and delivery process.',
       links: [
-        { label: 'About Me', href: '#about' },
-        { label: 'Core Services', href: '#services' },
-        { label: 'Engineering Process', href: '#process' }
+        { label: 'Services', href: '#services' },
+        { label: 'Technical Skills', href: '#skills' },
+        { label: 'How I Work', href: '#process' }
       ]
     },
     {
-      label: 'Trajectory',
-      description: 'Professional career timeline and academic credentials.',
+      label: 'Background',
+      description: 'About me, work experience, and academic credentials.',
       links: [
-        { label: 'Career Orbit', href: '#experience' },
-        { label: 'Education Pass', href: '#credentials' },
-        { label: 'Honors & Grants', href: '#credentials' }
+        { label: 'About', href: '#about' },
+        { label: 'Experience', href: '#experience' },
+        { label: 'Education & Honors', href: '#credentials' }
       ]
     },
     {
       label: 'Connect',
-      description: 'Technical articles and consultation inquiries.',
+      description: 'Start a freelance or contract discussion.',
       links: [
-        { label: 'Tech Articles', href: '#articles' },
-        { label: 'WhatsApp Chat', href: `https://wa.me/${whatsapp}?text=Hi%20Hilman,%20let's%20connect` },
+        { label: 'Work Together', href: '#contact' },
+        { label: 'WhatsApp', href: `https://wa.me/${whatsapp}?text=Hi%20Hilman,%20I'd%20like%20to%20discuss%20a%20project` },
         { label: 'Send Email', href: `mailto:${email}` }
       ]
     }
@@ -845,8 +893,8 @@ export default function ClientPage({ initialData }: ClientPageProps) {
             logoHref="#"
             items={cardNavItems}
             cta={{
-              label: "Let's Talk",
-              href: `https://wa.me/${whatsapp}?text=Hi%20Hilman,%20let's%20talk%20about%20a%20project`
+              label: "Let's Work Together",
+              href: `https://wa.me/${whatsapp}?text=Hi%20Hilman,%20I'd%20like%20to%20discuss%20a%20project`
             }}
             accentColor="#0284c7"
             theme="light"
@@ -876,44 +924,47 @@ export default function ClientPage({ initialData }: ClientPageProps) {
           position: 'relative',
           zIndex: 10
         }}>
-          {/* Top Micro-Kicker: Location */}
+          {/* Top Micro-Kicker: Positioning & Location */}
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
             gap: '0.45rem',
-            fontSize: '0.85rem',
+            fontSize: '0.84rem',
             color: '#475569',
-            fontWeight: 500,
+            fontWeight: 600,
             letterSpacing: '0.02em',
-            marginBottom: '0.85rem',
+            marginBottom: '0.9rem',
             zIndex: 10
           }}>
-            <span>( 1/1 ) {location}</span>
+            <span>Full-Stack Developer · Business-Oriented Digital Solutions · AI-Powered Applications</span>
           </div>
 
           {/* Hero Main Headline */}
           <h1 className="hero-headline" style={{
-            fontSize: 'clamp(3.2rem, 7.5vw, 6.2rem)',
+            fontSize: 'clamp(2.5rem, 6vw, 4.9rem)',
             fontWeight: 500,
             letterSpacing: '-0.035em',
-            lineHeight: 0.98,
+            lineHeight: 1.02,
             margin: 0,
             zIndex: 10,
-            color: '#0f172a'
+            color: '#0f172a',
+            maxWidth: '1040px'
           }}>
-            Hi I'm {name.split(' ')[0]}
+            Building Digital Products
             <span 
               className="editorial-serif-italic"
               style={{
                 display: 'block',
-                fontSize: '1.05em',
+                fontSize: '1.02em',
                 fontWeight: 400,
                 color: '#0f172a',
-                marginTop: '0.1rem',
+                marginTop: '0.12rem',
                 letterSpacing: '-0.02em'
               }}
             >
-              {headline}
+              That Solve Real Business Problems.
             </span>
           </h1>
 
@@ -967,10 +1018,10 @@ export default function ClientPage({ initialData }: ClientPageProps) {
                   background: '#0ea5e9',
                   boxShadow: '0 0 10px #0ea5e9'
                 }} />
-                <span>Available for new projects</span>
+                <span>Available for Freelance & Contract Work</span>
               </motion.div>
 
-              {/* Bottom: Real impact metrics */}
+              {/* Bottom: Verified Project Scope */}
               <motion.div
                 className="hero-trusted-avatars"
                 initial={{ opacity: 0, y: 20 }}
@@ -989,7 +1040,7 @@ export default function ClientPage({ initialData }: ClientPageProps) {
                     <img
                       key={i}
                       src={src}
-                      alt="Partner"
+                      alt="Client and team collaboration"
                       style={{
                         width: '34px',
                         height: '34px',
@@ -1002,7 +1053,7 @@ export default function ClientPage({ initialData }: ClientPageProps) {
                   ))}
                 </div>
                 <span style={{ fontSize: '0.82rem', color: '#64748b', lineHeight: 1.45, fontWeight: 400 }}>
-                  15+ projects delivered with 100% client satisfaction across web & UI/UX.
+                  Web apps, enterprise HRIS tools, dashboards, and AI systems built for real operations.
                 </span>
               </motion.div>
             </div>
@@ -1011,13 +1062,13 @@ export default function ClientPage({ initialData }: ClientPageProps) {
             <div className="hero-portrait-wrap">
               <img 
                 src="/profilephoto_bust.png" 
-                alt={`${name} - ${headline}`}
+                alt={`${name} — Freelance Full-Stack Developer`}
                 className="hero-portrait-img"
                 loading="eager"
               />
             </div>
 
-            {/* Right Flank: Statement + Let's Talk CTA */}
+            {/* Right Flank: Statement + CTAs */}
             <div className="hero-flank-right">
               <motion.p
                 className="hero-statement-right"
@@ -1025,45 +1076,71 @@ export default function ClientPage({ initialData }: ClientPageProps) {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5, delay: 0.15 }}
                 style={{
-                  fontSize: '0.98rem',
+                  fontSize: '0.96rem',
                   lineHeight: 1.55,
                   color: '#334155',
                   fontWeight: 400,
                   margin: 0,
-                  maxWidth: '300px',
+                  maxWidth: '320px',
                   marginTop: '3.75rem'
                 }}
               >
-                Bridging robust software engineering, scalable cloud products, and human-centered user experiences.
+                I develop web applications, enterprise systems, and AI-powered solutions from concept to deployment—helping teams turn operational requirements into reliable software.
               </motion.p>
 
-              <motion.a
-                className="hero-cta-btn"
-                href={`https://wa.me/${whatsapp}?text=Hi%20Hilman,%20let's%20talk`}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.25 }}
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.45rem',
-                  padding: '0.85rem 2rem',
-                  borderRadius: '9999px',
-                  background: '#0f172a',
-                  color: '#ffffff',
-                  fontSize: '0.95rem',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                  boxShadow: '0 10px 25px rgba(15, 23, 42, 0.2)',
-                  width: 'fit-content'
-                }}
-              >
-                Let's Talk <ArrowUpRight size={16} />
-              </motion.a>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', alignItems: 'center' }}>
+                <motion.a
+                  className="hero-cta-btn"
+                  href={`https://wa.me/${whatsapp}?text=Hi%20Hilman,%20let's%20work%20together`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.25 }}
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.45rem',
+                    padding: '0.82rem 1.55rem',
+                    borderRadius: '9999px',
+                    background: '#0f172a',
+                    color: '#ffffff',
+                    fontSize: '0.9rem',
+                    fontWeight: 600,
+                    textDecoration: 'none',
+                    boxShadow: '0 10px 25px rgba(15, 23, 42, 0.2)',
+                    width: 'fit-content'
+                  }}
+                >
+                  Let's Work Together <ArrowUpRight size={16} />
+                </motion.a>
+                <motion.a
+                  href="#works"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.96 }}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    padding: '0.8rem 1.35rem',
+                    borderRadius: '9999px',
+                    background: '#ffffff',
+                    color: '#0f172a',
+                    border: '1.5px solid #cbd5e1',
+                    fontSize: '0.9rem',
+                    fontWeight: 600,
+                    textDecoration: 'none',
+                    width: 'fit-content'
+                  }}
+                >
+                  View My Work
+                </motion.a>
+              </div>
             </div>
           </div>
 
@@ -2425,7 +2502,7 @@ export default function ClientPage({ initialData }: ClientPageProps) {
             marginBottom: '2.5rem'
           }}
         >
-          I focus on
+          About & Focus
         </span>
 
         <div className="focus-grid-layout" style={{
@@ -2437,9 +2514,9 @@ export default function ClientPage({ initialData }: ClientPageProps) {
           {/* Left Column */}
           <div className="focus-left-pills" style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem', alignItems: 'flex-start' }}>
             {[
-              { label: "Fullstack Web Apps", color: "#ea580c", bg: "#fff7ed", border: "#fed7aa" },
-              { label: "UI/UX Architecture", color: "#0284c7", bg: "#f0f9ff", border: "#bae6fd" },
-              { label: "Enterprise Systems", color: "#4f46e5", bg: "#eef2ff", border: "#c7d2fe" }
+              { label: "Full-Stack Web Apps", color: "#ea580c", bg: "#fff7ed", border: "#fed7aa" },
+              { label: "Enterprise Systems", color: "#0284c7", bg: "#f0f9ff", border: "#bae6fd" },
+              { label: "AI-Powered Features", color: "#4f46e5", bg: "#eef2ff", border: "#c7d2fe" }
             ].map((p, idx) => (
               <motion.div
                 key={idx}
@@ -2466,7 +2543,7 @@ export default function ClientPage({ initialData }: ClientPageProps) {
 
           {/* Center Column: Statement */}
           <blockquote className="focus-center-quote" style={{
-            fontSize: 'clamp(1.8rem, 3.8vw, 2.9rem)',
+            fontSize: 'clamp(1.7rem, 3.4vw, 2.6rem)',
             fontWeight: 400,
             letterSpacing: '-0.025em',
             lineHeight: 1.25,
@@ -2474,18 +2551,18 @@ export default function ClientPage({ initialData }: ClientPageProps) {
             margin: 0,
             textAlign: 'center'
           }}>
-            focus is on blending scalable engineering, human-centered UI/UX, and empathetic strategy to{' '}
-            <span style={{ color: '#94a3b8' }}>
-              solve real problems and deliver measurable impact
+            I translate complex business workflows into reliable web applications, internal tools, and AI-powered systems{' '}
+            <span style={{ color: '#64748b' }}>
+              from frontend interfaces to backend architecture.
             </span>
           </blockquote>
 
           {/* Right Column */}
           <div className="focus-right-pills" style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem', alignItems: 'flex-end' }}>
             {[
-              { label: "Workflow Automation", color: "#059669", bg: "#f0fdf4", border: "#bbf7d0" },
-              { label: "Google Apps Script", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4" },
-              { label: "Inclusive Design", color: "#db2777", bg: "#fdf2f8", border: "#fbcfe8" }
+              { label: "Data Dashboards", color: "#059669", bg: "#f0fdf4", border: "#bbf7d0" },
+              { label: "API & SQL Databases", color: "#0d9488", bg: "#f0fdfa", border: "#99f6e4" },
+              { label: "UI Implementation", color: "#db2777", bg: "#fdf2f8", border: "#fbcfe8" }
             ].map((p, idx) => (
               <motion.div
                 key={idx}
@@ -2510,20 +2587,30 @@ export default function ClientPage({ initialData }: ClientPageProps) {
             ))}
           </div>
         </div>
+
+        <p style={{
+          maxWidth: '780px',
+          margin: '2.75rem auto 0 auto',
+          fontSize: '1rem',
+          lineHeight: 1.7,
+          color: '#475569',
+          textAlign: 'center'
+        }}>
+          I am a Full-Stack Developer working across frontend and backend development, enterprise information systems, and applied AI. At PT PAL Indonesia (Persero), I contribute to internal Human Capital Management and HRIS platforms—working with stakeholders to turn multi-step operational and administrative requirements into maintainable production software using Next.js, TypeScript, Laravel, SQL databases, and Python NLP pipelines.
+        </p>
       </section>
 
       {/* =========================================================================
-         5. SERVICES & SPECIALIZATIONS (from previous website)
+         5. SERVICES & TECHNICAL SKILLS
          ========================================================================= */}
-      {false && (
-      <section id="specializations" style={{
+      <section id="services" style={{
         padding: '5rem 1.5rem',
         maxWidth: '1380px',
         margin: '0 auto'
       }}>
         <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
           <span className="editorial-kicker">
-            / What I Deliver /
+            / Services & Capabilities /
           </span>
           <h2 style={{
             fontSize: 'clamp(2.4rem, 5vw, 3.8rem)',
@@ -2532,14 +2619,23 @@ export default function ClientPage({ initialData }: ClientPageProps) {
             margin: 0,
             color: '#0f172a'
           }}>
-            Services & Specializations
+            What I Can Build for You
           </h2>
+          <p style={{
+            fontSize: '1rem',
+            color: '#64748b',
+            maxWidth: '640px',
+            margin: '0.85rem auto 0 auto',
+            lineHeight: 1.6
+          }}>
+            Practical software engineering focused on solving operational bottlenecks, automating manual workflows, and shipping reliable digital products.
+          </p>
         </div>
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
-          gap: '2rem'
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+          gap: '1.75rem'
         }}>
           {servicesList.map((svc) => (
             <motion.div
@@ -2550,7 +2646,7 @@ export default function ClientPage({ initialData }: ClientPageProps) {
                 background: '#ffffff',
                 border: '1.5px solid #e2e8f0',
                 borderRadius: '24px',
-                padding: '2.25rem',
+                padding: '2.1rem',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
@@ -2558,23 +2654,28 @@ export default function ClientPage({ initialData }: ClientPageProps) {
               }}
             >
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                  <span style={{ fontSize: '2.2rem', fontWeight: 300, color: '#0ea5e9', lineHeight: 1 }}>{svc.num}</span>
-                  <span style={{ fontSize: '0.8rem', background: '#f8fafc', color: '#0f172a', padding: '0.3rem 0.75rem', borderRadius: '9999px', fontWeight: 700, border: '1px solid #e2e8f0' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.15rem' }}>
+                  <span style={{ fontSize: '2.1rem', fontWeight: 300, color: '#0ea5e9', lineHeight: 1 }}>{svc.num}</span>
+                  <span style={{ fontSize: '0.75rem', background: '#f8fafc', color: '#0f172a', padding: '0.3rem 0.75rem', borderRadius: '9999px', fontWeight: 700, border: '1px solid #e2e8f0' }}>
                     {svc.badge}
                   </span>
                 </div>
-                <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.75rem', letterSpacing: '-0.02em' }}>
+                <h3 style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.5rem', letterSpacing: '-0.02em' }}>
                   {svc.title}
                 </h3>
-                <p style={{ fontSize: '0.94rem', color: '#334155', lineHeight: 1.6, marginBottom: '1.5rem', fontWeight: 400 }}>
+                {svc.valueProp && (
+                  <p style={{ fontSize: '0.92rem', color: '#0284c7', fontWeight: 600, lineHeight: 1.5, marginBottom: '0.75rem' }}>
+                    {svc.valueProp}
+                  </p>
+                )}
+                <p style={{ fontSize: '0.92rem', color: '#334155', lineHeight: 1.6, marginBottom: '1.35rem', fontWeight: 400 }}>
                   {svc.desc}
                 </p>
 
-                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.5rem 0', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.5rem 0', display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
                   {svc.checks.map((chk, i) => (
-                    <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', fontSize: '0.9rem', color: '#1e293b', lineHeight: 1.5, fontWeight: 500 }}>
-                      <Check size={18} color="#0284c7" style={{ flexShrink: 0, marginTop: '2px' }} />
+                    <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', fontSize: '0.88rem', color: '#1e293b', lineHeight: 1.5, fontWeight: 500 }}>
+                      <Check size={17} color="#0284c7" style={{ flexShrink: 0, marginTop: '2px' }} />
                       <span>{chk}</span>
                     </li>
                   ))}
@@ -2582,7 +2683,7 @@ export default function ClientPage({ initialData }: ClientPageProps) {
               </div>
 
               <a
-                href={`https://wa.me/${whatsapp}?text=Hi%20Hilman,%20I'm%20interested%20in%20${encodeURIComponent(svc.title)}`}
+                href={`https://wa.me/${whatsapp}?text=Hi%20Hilman,%20I'd%20like%20to%20discuss%20${encodeURIComponent(svc.title)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -2597,14 +2698,79 @@ export default function ClientPage({ initialData }: ClientPageProps) {
                   borderTop: '1px solid #f1f5f9'
                 }}
               >
-                <span>Consult on WhatsApp</span>
+                <span>Discuss This Service</span>
                 <ArrowUpRight size={14} />
               </a>
             </motion.div>
           ))}
         </div>
+
+        {/* Technical Skills Grid */}
+        <div id="skills" style={{ marginTop: '5rem', paddingTop: '4rem', borderTop: '1px solid #e2e8f0' }}>
+          <div style={{ textAlign: 'center', marginBottom: '2.75rem' }}>
+            <span className="editorial-kicker">
+              / Technical Stack /
+            </span>
+            <h3 style={{
+              fontSize: 'clamp(1.85rem, 3.8vw, 2.75rem)',
+              fontWeight: 400,
+              letterSpacing: '-0.025em',
+              margin: 0,
+              color: '#0f172a'
+            }}>
+              Core Technologies
+            </h3>
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+            gap: '1.5rem'
+          }}>
+            {skillCategories.map((cat) => (
+              <div
+                key={cat.title}
+                style={{
+                  background: '#ffffff',
+                  border: '1.5px solid #e2e8f0',
+                  borderRadius: '20px',
+                  padding: '1.65rem',
+                  boxShadow: '0 6px 20px rgba(0,0,0,0.02)'
+                }}
+              >
+                <h4 style={{
+                  fontSize: '0.82rem',
+                  fontWeight: 800,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: '#0284c7',
+                  margin: '0 0 1rem 0'
+                }}>
+                  {cat.title}
+                </h4>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  {cat.items.map((item) => (
+                    <span
+                      key={item}
+                      style={{
+                        fontSize: '0.85rem',
+                        fontWeight: 600,
+                        color: '#0f172a',
+                        background: '#f8fafc',
+                        border: '1px solid #e2e8f0',
+                        padding: '0.38rem 0.8rem',
+                        borderRadius: '9999px'
+                      }}
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
-      )}
 
       {/* =========================================================================
          6. PROCESS SECTION
@@ -2729,7 +2895,7 @@ export default function ClientPage({ initialData }: ClientPageProps) {
             <div>
               <h3 style={{ fontSize: '1.45rem', fontWeight: 600, color: '#0f172a', marginBottom: '0.65rem' }}>Discover & Scope</h3>
               <p style={{ fontSize: '0.9rem', color: '#64748b', lineHeight: 1.55, margin: 0 }}>
-                In-depth user research, stakeholder requirement analysis, accessibility audits, and technical scoping to establish high-impact objectives.
+                Understand your business workflows, operational bottlenecks, and technical requirements to define a clear, practical project scope.
               </p>
             </div>
           </motion.div>
@@ -2764,9 +2930,9 @@ export default function ClientPage({ initialData }: ClientPageProps) {
           >
             <span style={{ fontSize: '2.8rem', fontWeight: 300, color: '#0f172a', lineHeight: 1 }}>02</span>
             <div>
-              <h3 style={{ fontSize: '1.45rem', fontWeight: 600, color: '#0f172a', marginBottom: '0.65rem' }}>Design & Prototype</h3>
+              <h3 style={{ fontSize: '1.45rem', fontWeight: 600, color: '#0f172a', marginBottom: '0.65rem' }}>Design & Architecture</h3>
               <p style={{ fontSize: '0.9rem', color: '#64748b', lineHeight: 1.55, margin: 0 }}>
-                Architecting modular Figma design systems, interactive prototypes, and human-centered user flows validated against real use cases.
+                Structure database schemas, API contracts, and responsive UI layouts so both user experience and system logic align before build.
               </p>
             </div>
           </motion.div>
@@ -2800,9 +2966,9 @@ export default function ClientPage({ initialData }: ClientPageProps) {
           >
             <span style={{ fontSize: '2.8rem', fontWeight: 300, color: '#0f172a', lineHeight: 1 }}>03</span>
             <div>
-              <h3 style={{ fontSize: '1.45rem', fontWeight: 600, color: '#0f172a', marginBottom: '0.65rem' }}>Engineer & Deploy</h3>
+              <h3 style={{ fontSize: '1.45rem', fontWeight: 600, color: '#0f172a', marginBottom: '0.65rem' }}>Build & Deploy</h3>
               <p style={{ fontSize: '0.9rem', color: '#64748b', lineHeight: 1.55, margin: 0 }}>
-                Clean, production-ready codebases (Next.js, TypeScript, Laravel), database architecture, automated testing, and scalable deployment.
+                Develop maintainable frontend and backend code using Next.js, TypeScript, Laravel, or Python, followed by testing and production deployment.
               </p>
             </div>
           </motion.div>
@@ -2836,7 +3002,7 @@ export default function ClientPage({ initialData }: ClientPageProps) {
             color: '#0f172a',
             lineHeight: 1.15
           }}>
-            Pushing Boundaries <span style={{ fontWeight: 300, color: '#94a3b8' }}>since 2021</span>
+            Work & Leadership <span style={{ fontWeight: 300, color: '#94a3b8' }}>Experience</span>
           </h2>
           <p style={{
             fontSize: '0.94rem',
@@ -2845,7 +3011,7 @@ export default function ClientPage({ initialData }: ClientPageProps) {
             margin: '0 auto',
             lineHeight: 1.5
           }}>
-            Interactive Career Orbit · Swipe horizontally or click any organization satellite to inspect trajectory milestones and engineering impact.
+            Select any organization node to view project responsibilities, technical contributions, and stakeholder collaboration.
           </p>
         </div>
 
@@ -4302,7 +4468,7 @@ export default function ClientPage({ initialData }: ClientPageProps) {
       {/* =========================================================================
          11. CTA BANNER WITH 3D WAVES
          ========================================================================= */}
-      <section className="cta-banner-wrapper" style={{
+      <section id="contact" className="cta-banner-wrapper" style={{
         padding: '3rem 1.5rem',
         maxWidth: '1380px',
         margin: '0 auto'
@@ -4321,50 +4487,73 @@ export default function ClientPage({ initialData }: ClientPageProps) {
 
           <div style={{ position: 'relative', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <h2 className="cta-headline" style={{
-              fontSize: 'clamp(2.8rem, 6.5vw, 4.8rem)',
-              fontWeight: 400,
+              fontSize: 'clamp(2.3rem, 5.2vw, 4.1rem)',
+              fontWeight: 500,
               letterSpacing: '-0.03em',
               margin: 0,
               color: '#0f172a',
-              lineHeight: 1.05
+              lineHeight: 1.08,
+              maxWidth: '820px'
             }}>
-              Let’s Make It Happen
+              Have a project in mind? Let's build something useful.
             </h2>
 
             <p style={{
-              fontSize: '1rem',
+              fontSize: '1.02rem',
               color: '#0f172a',
-              maxWidth: '560px',
+              maxWidth: '620px',
               marginTop: '1.25rem',
-              marginBottom: '2.5rem',
-              lineHeight: 1.55,
+              marginBottom: '2.25rem',
+              lineHeight: 1.6,
               fontWeight: 400
             }}>
-              Always open for new software engineering challenges, UI/UX collaborations, and impactful digital products. Let's work together to bring your ideas to life.
+              Available for freelance projects, contract-based development, and collaborations with startups and agencies—covering full-stack web applications, internal business tools, dashboards, and AI integration.
             </p>
 
-            <a
-              href={`https://wa.me/${whatsapp}?text=Hi%20Hilman,%20let's%20make%20it%20happen`}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                padding: '0.85rem 2.2rem',
-                borderRadius: '9999px',
-                background: '#0f172a',
-                color: '#ffffff',
-                fontSize: '0.85rem',
-                fontWeight: 500,
-                letterSpacing: '0.06em',
-                textDecoration: 'none',
-                boxShadow: '0 10px 25px rgba(15, 23, 42, 0.35)',
-                transition: 'transform 0.2s'
-              }}
-            >
-              ✦ DROP A LINE
-            </a>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', justifyContent: 'center', alignItems: 'center' }}>
+              <a
+                href={`https://wa.me/${whatsapp}?text=Hi%20Hilman,%20I'd%20like%20to%20discuss%20a%20project`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  padding: '0.9rem 2rem',
+                  borderRadius: '9999px',
+                  background: '#0f172a',
+                  color: '#ffffff',
+                  fontSize: '0.9rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  boxShadow: '0 10px 25px rgba(15, 23, 42, 0.3)',
+                  transition: 'transform 0.2s'
+                }}
+              >
+                <MessageCircle size={17} />
+                <span>Start a Conversation</span>
+              </a>
+              <a
+                href={`mailto:${email}?subject=Project%20Inquiry`}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  padding: '0.9rem 1.85rem',
+                  borderRadius: '9999px',
+                  background: 'rgba(255, 255, 255, 0.92)',
+                  color: '#0f172a',
+                  fontSize: '0.9rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                  boxShadow: '0 8px 20px rgba(15, 23, 42, 0.12)',
+                  transition: 'transform 0.2s'
+                }}
+              >
+                <Mail size={17} />
+                <span>Send an Email</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -4388,14 +4577,14 @@ export default function ClientPage({ initialData }: ClientPageProps) {
           paddingBottom: '3rem',
           borderBottom: '1px solid #f1f5f9'
         }}>
-          <div className="footer-links-wrap" style={{ display: 'flex', gap: '2rem' }}>
+          <div className="footer-links-wrap" style={{ display: 'flex', gap: '1.75rem', flexWrap: 'wrap' }}>
             <Link href="/" style={{ color: '#0f172a', fontWeight: 500, textDecoration: 'none', fontSize: '0.85rem' }}>Home</Link>
             <a href="#works" style={{ color: '#64748b', fontWeight: 500, textDecoration: 'none', fontSize: '0.85rem' }}>Works</a>
             <a href="#about" style={{ color: '#64748b', fontWeight: 500, textDecoration: 'none', fontSize: '0.85rem' }}>About</a>
-            <a href="#process" style={{ color: '#64748b', fontWeight: 500, textDecoration: 'none', fontSize: '0.85rem' }}>Process</a>
+            <a href="#services" style={{ color: '#64748b', fontWeight: 500, textDecoration: 'none', fontSize: '0.85rem' }}>Services</a>
+            <a href="#skills" style={{ color: '#64748b', fontWeight: 500, textDecoration: 'none', fontSize: '0.85rem' }}>Skills</a>
             <a href="#experience" style={{ color: '#64748b', fontWeight: 500, textDecoration: 'none', fontSize: '0.85rem' }}>Experience</a>
-            <a href="#credentials" style={{ color: '#64748b', fontWeight: 500, textDecoration: 'none', fontSize: '0.85rem' }}>Education</a>
-            <a href={`mailto:${email}`} style={{ color: '#64748b', fontWeight: 500, textDecoration: 'none', fontSize: '0.85rem' }}>Contact</a>
+            <a href="#contact" style={{ color: '#64748b', fontWeight: 500, textDecoration: 'none', fontSize: '0.85rem' }}>Contact</a>
           </div>
 
           <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
@@ -4847,16 +5036,35 @@ export default function ClientPage({ initialData }: ClientPageProps) {
                 ) : null}
 
                 {/* Description */}
+                {/* Case Study Breakdown */}
                 <div style={{ marginBottom: '1.5rem' }}>
-                  <h4 style={{ fontSize: '0.86rem', fontWeight: 800, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.05em', margin: '0 0 0.5rem 0' }}>
-                    Project Overview
+                  <h4 style={{ fontSize: '0.86rem', fontWeight: 800, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.05em', margin: '0 0 0.75rem 0' }}>
+                    Case Study
                   </h4>
-                  <p style={{ fontSize: '1.02rem', color: '#1e293b', lineHeight: 1.7, margin: 0, fontWeight: 400 }}>
-                    {selectedProject.description || selectedProject.desc || selectedProject.subtitle}
-                  </p>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                    {(selectedProject.description || selectedProject.desc || selectedProject.subtitle || '')
+                      .split('\n')
+                      .filter((line: string) => line.trim().length > 0)
+                      .map((line: string, idx: number) => {
+                        const match = line.match(/^(Overview|Problem|My Contribution|Implementation|Outcome):\s*(.*)$/i);
+                        if (match) {
+                          return (
+                            <p key={idx} style={{ fontSize: '0.98rem', color: '#1e293b', lineHeight: 1.65, margin: 0 }}>
+                              <strong style={{ color: '#0f172a', fontWeight: 700 }}>{match[1]}:</strong>{' '}
+                              {match[2]}
+                            </p>
+                          );
+                        }
+                        return (
+                          <p key={idx} style={{ fontSize: '0.98rem', color: '#1e293b', lineHeight: 1.65, margin: 0 }}>
+                            {line}
+                          </p>
+                        );
+                      })}
+                  </div>
                 </div>
 
-                {/* Key Outcome & Social Impact */}
+                {/* Key Outcome */}
                 {selectedProject.outcome && (
                   <div style={{
                     background: '#f0fdf4',
@@ -4867,7 +5075,7 @@ export default function ClientPage({ initialData }: ClientPageProps) {
                   }}>
                     <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#16a34a', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '0.45rem', marginBottom: '0.4rem', letterSpacing: '0.04em' }}>
                       <CheckCircle2 size={18} />
-                      Key Outcome & Social Impact
+                      Key Outcome
                     </span>
                     <p style={{ fontSize: '0.96rem', color: '#15803d', lineHeight: 1.6, margin: 0, fontWeight: 500 }}>
                       {selectedProject.outcome}

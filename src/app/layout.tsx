@@ -10,8 +10,40 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'Hilman Zahrawa — Software Developer & Product Designer',
-  description: 'Personal portfolio of Hilman Zahrawa. Blending clear strategy, thoughtful design, and robust engineering to craft digital experiences that solve real problems.',
+  title: 'Hilman Zahrawa — Freelance Full-Stack Developer | Enterprise & AI Web Applications',
+  description: 'Freelance Full-Stack Developer building Next.js and Laravel web applications, enterprise HRIS & internal systems, dashboards, and AI-powered solutions for international clients, startups, and agencies.',
+  keywords: [
+    'Freelance Full-Stack Developer',
+    'Next.js Developer',
+    'Laravel Developer',
+    'Enterprise Web Application Development',
+    'AI Application Development',
+    'Dashboard Development',
+    'Remote Software Developer',
+    'Hilman Zahrawa',
+  ],
+  openGraph: {
+    title: 'Hilman Zahrawa — Freelance Full-Stack Developer | Business & AI Solutions',
+    description: 'Independent Full-Stack Developer helping international clients, startups, and agencies build web applications, enterprise internal tools, dashboards, and AI-powered systems.',
+    url: 'https://hilmanzahrawa.vercel.app',
+    siteName: 'Hilman Zahrawa Portfolio',
+    type: 'website',
+    locale: 'en_US',
+    images: [
+      {
+        url: 'https://hilmanzahrawa.vercel.app/profilephoto_bust.png',
+        width: 1200,
+        height: 630,
+        alt: 'Hilman Zahrawa — Freelance Full-Stack Developer',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Hilman Zahrawa — Freelance Full-Stack Developer | Business & AI Solutions',
+    description: 'Full-stack web applications, enterprise systems, dashboards, and AI-powered tools built from concept to deployment.',
+    images: ['https://hilmanzahrawa.vercel.app/profilephoto_bust.png'],
+  },
 };
 
 export default function RootLayout({

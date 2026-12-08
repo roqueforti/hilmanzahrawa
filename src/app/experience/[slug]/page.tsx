@@ -1,7 +1,20 @@
 import { getExperienceBySlug } from "@/lib/supabase";
 import ContentRenderer from "@/components/ContentRenderer";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const exp = await getExperienceBySlug(slug);
+  if (!exp) {
+    return { title: 'Experience Not Found — Hilman Zahrawa' };
+  }
+  return {
+    title: `${exp.role} at ${exp.company} — Hilman Zahrawa`,
+    description: exp.description?.slice(0, 160) || `${exp.role} experience at ${exp.company}.`,
+  };
+}
 
 export default async function ExperienceDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
