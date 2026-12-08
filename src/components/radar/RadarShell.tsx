@@ -19,12 +19,24 @@ import {
   Radar,
 } from 'lucide-react';
 
+export function isBrowserSupabaseConfigured(): boolean {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+  const anon =
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    '';
+  return Boolean(url.startsWith('https://') && anon && !url.includes('your-project-ref'));
+}
+
 export function getBrowserSupabase() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
   const anon =
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
     '';
+  if (!url || !anon || url.includes('your-project-ref')) {
+    return null;
+  }
   return createBrowserClient(url, anon);
 }
 
@@ -167,7 +179,9 @@ export default function RadarShell({
 
   async function handleLogout() {
     const supabase = getBrowserSupabase();
-    await supabase.auth.signOut();
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
     router.push('/radar/login');
   }
 

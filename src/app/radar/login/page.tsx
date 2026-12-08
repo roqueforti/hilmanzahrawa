@@ -4,13 +4,14 @@ import React, { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Lock, Radar, AlertCircle, ArrowRight } from 'lucide-react';
-import { getBrowserSupabase } from '@/components/radar/RadarShell';
+import { getBrowserSupabase, isBrowserSupabaseConfigured } from '@/components/radar/RadarShell';
 
 function RadarLoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const nextPath = searchParams.get('next') || '/radar';
   const errCode = searchParams.get('error');
+  const configured = isBrowserSupabaseConfigured();
 
   const [email, setEmail] = useState('budiarto3788@gmail.com');
   const [password, setPassword] = useState('');
@@ -18,18 +19,25 @@ function RadarLoginForm() {
   const [error, setError] = useState(
     errCode === 'forbidden'
       ? 'This account is not authorized for Personal Job Radar.'
-      : errCode === 'unconfigured'
-      ? 'Supabase authentication environment variables are not configured yet.'
+      : errCode === 'unconfigured' || !configured
+      ? 'Supabase is not configured on Vercel yet. Add NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY in Vercel Project Settings > Environment Variables, then redeploy.'
       : ''
   );
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
+    const supabase = getBrowserSupabase();
+    if (!supabase) {
+      setError(
+        'Supabase is not configured on Vercel yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in Vercel Environment Variables and redeploy.'
+      );
+      return;
+    }
+
     setLoading(true);
     setError('');
 
     try {
-      const supabase = getBrowserSupabase();
       const { error: authErr } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
