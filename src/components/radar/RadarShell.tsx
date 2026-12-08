@@ -17,6 +17,7 @@ import {
   Menu,
   X,
   Radar,
+  Wallet,
 } from 'lucide-react';
 
 export function isBrowserSupabaseConfigured(): boolean {
@@ -120,6 +121,7 @@ const NAV_ITEMS = [
   { href: '/radar/explorer', label: 'Job Explorer', icon: Compass },
   { href: '/radar/saved', label: 'Saved Jobs', icon: Bookmark },
   { href: '/radar/tracker', label: 'Applications', icon: Kanban },
+  { href: '/radar/finance', label: 'Finance', icon: Wallet },
   { href: '/radar/profile', label: 'Profile Intel', icon: UserCheck },
   { href: '/radar/notifications', label: 'Notifications', icon: Bell },
   { href: '/radar/settings', label: 'Sources & Settings', icon: Settings },

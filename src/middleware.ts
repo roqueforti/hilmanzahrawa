@@ -12,11 +12,12 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Publicly accessible endpoints within /radar (login page, health check, cron endpoint with its own secret check)
+  // Publicly accessible endpoints within /radar (login page, health check, cron/webhook endpoints with own secret verification)
   if (
     pathname === '/radar/login' ||
     pathname === '/api/radar/health' ||
-    pathname.startsWith('/api/radar/cron/')
+    pathname.startsWith('/api/radar/cron/') ||
+    pathname === '/api/radar/telegram/webhook'
   ) {
     return NextResponse.next();
   }

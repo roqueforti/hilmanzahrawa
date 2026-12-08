@@ -19,6 +19,11 @@ import {
   isWithinQuietHours,
 } from '../../src/lib/radar/telegram';
 import {
+  parseFinanceCommandArgs,
+  parseMoneyAmount,
+} from '../../src/lib/radar/finance';
+import { buildTelegramHelpText } from '../../src/lib/radar/telegram-commands';
+import {
   DEFAULT_PREFERENCES,
   INITIAL_VERIFIED_EXPERIENCES,
   INITIAL_VERIFIED_PROJECTS,
@@ -269,4 +274,23 @@ test('9. Telegram formatter escapes HTML safely and respects quiet hours', () =>
     isWithinQuietHours('23:00', '07:00', 'Asia/Jakarta', new Date('2026-12-08T07:00:00Z')),
     false
   );
+});
+
+test('10. Personal finance parser handles IDR/USD shorthands and command help text', () => {
+  assert.deepEqual(parseMoneyAmount('35k'), { amount: 35000, currency: 'IDR' });
+  assert.deepEqual(parseMoneyAmount('1.5jt'), { amount: 1500000, currency: 'IDR' });
+  assert.deepEqual(parseMoneyAmount('50.000'), { amount: 50000, currency: 'IDR' });
+  assert.deepEqual(parseMoneyAmount('$400'), { amount: 400, currency: 'USD' });
+  assert.equal(parseMoneyAmount('-100'), null);
+
+  const parsed = parseFinanceCommandArgs('35k makan siang di warteg');
+  assert.ok(parsed);
+  assert.equal(parsed.parsedAmount.amount, 35000);
+  assert.equal(parsed.category, 'makan');
+  assert.equal(parsed.note, 'siang di warteg');
+
+  const help = buildTelegramHelpText();
+  assert.ok(help.includes('/radar'));
+  assert.ok(help.includes('/out'));
+  assert.ok(help.includes('/saldo'));
 });
