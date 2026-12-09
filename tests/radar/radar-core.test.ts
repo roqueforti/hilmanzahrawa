@@ -303,6 +303,7 @@ test('11. Morning motivation generator includes family & Afidah Ilhama Fikri and
   const day2 = getDailyMorningMotivation(new Date('2026-12-10T00:30:00Z'));
   assert.ok(day1.html.includes('Mom, Dad, Favian'));
   assert.ok(day1.html.includes('my future wife, <b>Afidah Ilhama Fikri</b>'));
+  assert.ok(day1.html.includes('<blockquote>'));
   assert.ok(day1.html.includes('07:30 WIB'));
   assert.notEqual(day1.entry.quote, day2.entry.quote);
 });

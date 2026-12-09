@@ -10,7 +10,7 @@ import {
   upsertFinanceBudget,
 } from './finance';
 import { loadRadarProfileById } from './profile';
-import { getDailyMorningMotivation } from './morning-motivation';
+import { buildMorningBriefingHtml } from './morning-motivation';
 import { syncAllSources } from './sync';
 import { escapeTelegramHtml } from './telegram';
 
@@ -153,7 +153,7 @@ export async function handleTelegramBotCommand(
   }
 
   if (cmd === '/motivasi') {
-    const m = getDailyMorningMotivation();
+    const m = await buildMorningBriefingHtml();
     return { text: m.html, replyMarkup: MAIN_HOME_KEYBOARD };
   }
 

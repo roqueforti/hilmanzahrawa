@@ -1,3 +1,6 @@
+import { getAuthorizedEmails, getRadarAdminClient } from './auth';
+import { escapeTelegramHtml } from './telegram';
+
 interface MotivationEntry {
   theme: string;
   quote: string;
@@ -186,12 +189,108 @@ export function getDailyMorningMotivation(now = new Date()): {
     `<i>${dateLabel} · 07:30 WIB</i>`,
     '',
     `<b>${entry.theme}</b>`,
-    `"${entry.quote}"`,
-    '',
+    `<blockquote>${entry.quote}</blockquote>`,
     `${entry.reminder}`,
     '',
     `Wishing you a calm, productive, and rewarding day—for <b>Mom, Dad, Favian</b>, and my future wife, <b>Afidah Ilhama Fikri</b>.`,
   ].join('\n');
 
   return { dateLabel, entry, html };
+}
+
+export async function buildMorningBriefingHtml(now = new Date()): Promise<{
+  dateLabel: string;
+  entry: MotivationEntry;
+  jobCount: number;
+  html: string;
+}> {
+  const base = getDailyMorningMotivation(now);
+  const appBaseUrl = (process.env.APP_URL || 'https://hilmanzahrawa.vercel.app').replace(/\/+$/, '');
+
+  let jobLines: string[] = [];
+  let jobCount = 0;
+
+  try {
+    const admin = getRadarAdminClient();
+    const allowed = getAuthorizedEmails();
+    const { data: profileRow } = await admin
+      .from('profiles')
+      .select('id')
+      .in('email', allowed)
+      .limit(1)
+      .maybeSingle();
+
+    if (profileRow?.id) {
+      const { data: topMatches } = await admin
+        .from('job_matches')
+        .select(
+          'match_score, jobs!inner(id, title, company_name, employment_type, location_restriction_status, compensation_type, salary_min, salary_max, salary_currency, budget_disclosed, job_status, is_duplicate, first_seen_at)'
+        )
+        .eq('profile_id', profileRow.id)
+        .eq('jobs.job_status', 'ACTIVE')
+        .eq('jobs.is_duplicate', false)
+        .neq('location_eligibility', 'INELIGIBLE')
+        .order('match_score', { ascending: false })
+        .limit(12);
+
+      const cutoffMs = now.getTime() - 48 * 60 * 60 * 1000;
+      const rows = (topMatches || []) as unknown as Array<{
+        match_score: number;
+        jobs: {
+          id: string;
+          title: string;
+          company_name: string;
+          employment_type: string;
+          location_restriction_status: string;
+          compensation_type: string;
+          salary_min: number | null;
+          salary_max: number | null;
+          salary_currency: string | null;
+          budget_disclosed: boolean;
+          first_seen_at: string;
+        };
+      }>;
+
+      const recentFirst = [
+        ...rows.filter((r) => new Date(r.jobs.first_seen_at).getTime() >= cutoffMs),
+        ...rows.filter((r) => new Date(r.jobs.first_seen_at).getTime() < cutoffMs),
+      ].slice(0, 3);
+
+      jobCount = recentFirst.length;
+      if (recentFirst.length > 0) {
+        jobLines.push('', '<b>Top Related Jobs Today</b>');
+        for (const row of recentFirst) {
+          const j = row.jobs;
+          const comp =
+            j.budget_disclosed && j.salary_min
+              ? ` · ${j.salary_currency || 'USD'} ${j.salary_min}${j.salary_max ? `–${j.salary_max}` : ''}`
+              : '';
+          jobLines.push(
+            `• <b>${row.match_score}%</b> <a href="${appBaseUrl}/radar/jobs/${j.id}">${escapeTelegramHtml(j.title)}</a>`
+          );
+          jobLines.push(
+            `  <i>${escapeTelegramHtml(j.company_name)} · ${escapeTelegramHtml(j.employment_type)} · ${escapeTelegramHtml(j.location_restriction_status)}${escapeTelegramHtml(comp)}</i>`
+          );
+        }
+      }
+    }
+  } catch {
+    // Non-fatal: still deliver morning motivation even if DB query is unavailable
+  }
+
+  if (jobLines.length === 0) {
+    jobLines = ['', '<i>No synced job matches yet—tap Sync Jobs when ready.</i>'];
+  }
+
+  const footer = [
+    '',
+    `<a href="${appBaseUrl}/radar">Open Job Radar</a> · <a href="${appBaseUrl}/radar/finance">Open Finance</a>`,
+  ];
+
+  return {
+    dateLabel: base.dateLabel,
+    entry: base.entry,
+    jobCount,
+    html: [base.html, ...jobLines, ...footer].join('\n'),
+  };
 }
