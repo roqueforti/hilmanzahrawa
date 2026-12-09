@@ -10,6 +10,7 @@ import { logRadar } from './logger';
 import { computeProfileFingerprint, loadRadarProfileById } from './profile';
 import { evaluateJobWithAI } from './scoring';
 import {
+  buildJobAlertInlineKeyboard,
   formatJobMatchTelegramMessage,
   isTelegramConfigured,
   isWithinQuietHours,
@@ -476,7 +477,8 @@ export async function syncSingleSource(params: {
                   matchScore: analysis.match_score,
                   matchCategory: analysis.match_category,
                   matchingSkills: analysis.matching_skills,
-                })
+                }),
+                buildJobAlertInlineKeyboard(insertedJob.id)
               );
               if (!tgResult.ok) {
                 logRadar('warn', 'Telegram notification failed', {

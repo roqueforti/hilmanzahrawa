@@ -1,4 +1,11 @@
 import { getAuthorizedEmails, getRadarAdminClient } from './auth';
+import {
+  formatMoney,
+  getFinanceSummary,
+  getJakartaDateParts,
+  listFinanceBills,
+} from './finance';
+import { formatDailyTasksMessage, listTodayTasks } from './superbot';
 import { escapeTelegramHtml } from './telegram';
 
 interface MotivationEntry {
@@ -270,6 +277,61 @@ export async function buildMorningBriefingHtml(now = new Date()): Promise<{
           );
           jobLines.push(
             `  <i>${escapeTelegramHtml(j.company_name)} · ${escapeTelegramHtml(j.employment_type)} · ${escapeTelegramHtml(j.location_restriction_status)}${escapeTelegramHtml(comp)}</i>`
+          );
+        }
+      }
+
+      // Application Follow-Ups / Interviews Due Soon
+      const in48h = new Date(now.getTime() + 48 * 60 * 60 * 1000).toISOString();
+      const { data: dueApps } = await admin
+        .from('applications')
+        .select('application_status, next_follow_up_at, interview_date, jobs!inner(id, title, company_name)')
+        .eq('profile_id', profileRow.id)
+        .in('application_status', ['PREPARING', 'APPLIED', 'INTERVIEW', 'OFFER'])
+        .or(`next_follow_up_at.lte.${in48h},interview_date.lte.${in48h}`)
+        .limit(4);
+
+      if (dueApps && dueApps.length > 0) {
+        jobLines.push('', '<b>Follow-Up &amp; Interview Reminders</b>');
+        for (const app of dueApps as unknown as Array<{
+          application_status: string;
+          jobs: { id: string; title: string; company_name: string };
+        }>) {
+          jobLines.push(
+            `• [<code>${escapeTelegramHtml(app.application_status)}</code>] <a href="${appBaseUrl}/radar/jobs/${app.jobs.id}">${escapeTelegramHtml(app.jobs.title)}</a> — ${escapeTelegramHtml(app.jobs.company_name)}`
+          );
+        }
+      }
+
+      // Recurring Bills Due Within 3 Days
+      const { ym, day, weekday } = getJakartaDateParts(now);
+      const bills = await listFinanceBills(profileRow.id);
+      const dueBills = bills.filter(
+        (b) => b.last_paid_ym !== ym && b.due_day >= day && b.due_day <= day + 3
+      );
+      if (dueBills.length > 0) {
+        jobLines.push('', '<b>Bills Due Soon</b>');
+        for (const b of dueBills) {
+          jobLines.push(
+            `• Tgl ${b.due_day}: <b>${escapeTelegramHtml(b.name)}</b> — ${formatMoney(b.amount, b.currency)}`
+          );
+        }
+      }
+
+      // Daily Priorities (if any)
+      const tasks = await listTodayTasks(profileRow.id);
+      if (tasks.length > 0) {
+        jobLines.push('', formatDailyTasksMessage(tasks).text);
+      }
+
+      // Sunday Weekly Finance Summary
+      if (weekday === 0) {
+        const weekFin = await getFinanceSummary(profileRow.id, 'week');
+        const idr = weekFin.byCurrency?.IDR;
+        if (idr) {
+          jobLines.push(
+            '',
+            `<b>Weekly Finance Recap</b>: In +${formatMoney(idr.income, 'IDR')} | Out -${formatMoney(idr.expense, 'IDR')} | Net <b>${formatMoney(idr.net, 'IDR')}</b>`
           );
         }
       }

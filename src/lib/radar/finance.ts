@@ -272,6 +272,328 @@ export async function deleteFinanceBudget(
   return Boolean(data && data.length > 0);
 }
 
+// ============================================================================
+// FINANCE GOALS (Savings / Wedding / Emergency Fund)
+// ============================================================================
+export interface FinanceGoal {
+  id: string;
+  profile_id: string;
+  name: string;
+  slug: string;
+  target_amount: number;
+  current_amount: number;
+  currency: string;
+  deadline: string | null;
+}
+
+function slugifyToken(raw: string): string {
+  return (
+    raw
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'goal'
+  );
+}
+
+export async function listFinanceGoals(profileId: string): Promise<FinanceGoal[]> {
+  const admin = getRadarAdminClient();
+  const { data } = await admin
+    .from('finance_goals')
+    .select('*')
+    .eq('profile_id', profileId)
+    .order('created_at', { ascending: true });
+  return (data || []) as FinanceGoal[];
+}
+
+export async function upsertFinanceGoal(params: {
+  profileId: string;
+  name: string;
+  targetAmount: number;
+  currency?: string;
+  deadline?: string | null;
+}): Promise<FinanceGoal> {
+  const admin = getRadarAdminClient();
+  const slug = slugifyToken(params.name);
+  const { data, error } = await admin
+    .from('finance_goals')
+    .upsert(
+      {
+        profile_id: params.profileId,
+        name: params.name.trim(),
+        slug,
+        target_amount: params.targetAmount,
+        currency: (params.currency || 'IDR').toUpperCase(),
+        deadline: params.deadline || null,
+      },
+      { onConflict: 'profile_id,slug' }
+    )
+    .select('*')
+    .single();
+  if (error || !data) {
+    throw new Error(`Failed to save goal: ${error?.message || 'unknown'}`);
+  }
+  return data as FinanceGoal;
+}
+
+export async function addFinanceGoalProgress(
+  profileId: string,
+  nameOrSlug: string,
+  deltaAmount: number
+): Promise<FinanceGoal | null> {
+  const admin = getRadarAdminClient();
+  const slug = slugifyToken(nameOrSlug);
+  const { data: existing } = await admin
+    .from('finance_goals')
+    .select('*')
+    .eq('profile_id', profileId)
+    .or(`slug.eq.${slug},name.ilike.%${nameOrSlug.replace(/[%_,]/g, '')}%`)
+    .limit(1)
+    .maybeSingle();
+
+  if (!existing) return null;
+  const nextAmount = Math.max(0, Number(existing.current_amount || 0) + deltaAmount);
+  const { data: updated, error } = await admin
+    .from('finance_goals')
+    .update({ current_amount: nextAmount })
+    .eq('id', existing.id)
+    .eq('profile_id', profileId)
+    .select('*')
+    .single();
+
+  if (error || !updated) return null;
+  return updated as FinanceGoal;
+}
+
+// ============================================================================
+// RECURRING BILLS & REMINDERS
+// ============================================================================
+export interface FinanceBill {
+  id: string;
+  profile_id: string;
+  name: string;
+  slug: string;
+  amount: number;
+  currency: string;
+  category: string;
+  due_day: number;
+  last_paid_ym: string | null;
+  is_active: boolean;
+}
+
+export function getJakartaDateParts(now = new Date()): {
+  ym: string;
+  ymd: string;
+  day: number;
+  weekday: number;
+} {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Jakarta',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(now);
+  const y = parts.find((p) => p.type === 'year')?.value || '2026';
+  const m = parts.find((p) => p.type === 'month')?.value || '01';
+  const d = parts.find((p) => p.type === 'day')?.value || '01';
+
+  const jakartaOffsetMs = 7 * 60 * 60 * 1000;
+  const local = new Date(now.getTime() + jakartaOffsetMs);
+  return {
+    ym: `${y}-${m}`,
+    ymd: `${y}-${m}-${d}`,
+    day: Number(d),
+    weekday: local.getUTCDay(),
+  };
+}
+
+export async function listFinanceBills(profileId: string): Promise<FinanceBill[]> {
+  const admin = getRadarAdminClient();
+  const { data } = await admin
+    .from('finance_bills')
+    .select('*')
+    .eq('profile_id', profileId)
+    .eq('is_active', true)
+    .order('due_day', { ascending: true });
+  return (data || []) as FinanceBill[];
+}
+
+export async function upsertFinanceBill(params: {
+  profileId: string;
+  name: string;
+  amount: number;
+  dueDay: number;
+  currency?: string;
+  category?: string;
+}): Promise<FinanceBill> {
+  const admin = getRadarAdminClient();
+  const slug = slugifyToken(params.name);
+  const safeDay = Math.min(31, Math.max(1, Math.round(params.dueDay)));
+  const { data, error } = await admin
+    .from('finance_bills')
+    .upsert(
+      {
+        profile_id: params.profileId,
+        name: params.name.trim(),
+        slug,
+        amount: params.amount,
+        currency: (params.currency || 'IDR').toUpperCase(),
+        category: (params.category || 'bills').toLowerCase(),
+        due_day: safeDay,
+        is_active: true,
+      },
+      { onConflict: 'profile_id,slug' }
+    )
+    .select('*')
+    .single();
+  if (error || !data) {
+    throw new Error(`Failed to save bill: ${error?.message || 'unknown'}`);
+  }
+  return data as FinanceBill;
+}
+
+export async function markFinanceBillPaid(
+  profileId: string,
+  billIdOrPrefix: string
+): Promise<{ bill: FinanceBill; transaction: FinanceTransaction } | null> {
+  const admin = getRadarAdminClient();
+  const { data: bills } = await admin
+    .from('finance_bills')
+    .select('*')
+    .eq('profile_id', profileId)
+    .eq('is_active', true);
+
+  const target = (bills || []).find(
+    (b: { id: string; slug: string }) =>
+      b.id === billIdOrPrefix ||
+      b.id.startsWith(billIdOrPrefix) ||
+      b.slug === slugifyToken(billIdOrPrefix)
+  ) as FinanceBill | undefined;
+
+  if (!target) return null;
+  const { ym } = getJakartaDateParts();
+
+  await admin
+    .from('finance_bills')
+    .update({ last_paid_ym: ym })
+    .eq('id', target.id)
+    .eq('profile_id', profileId);
+
+  const transaction = await recordFinanceTransaction({
+    profileId,
+    txType: 'expense',
+    amount: Number(target.amount),
+    currency: target.currency,
+    category: target.category || 'bills',
+    note: `Bill: ${target.name}`,
+    source: 'telegram',
+  });
+
+  return { bill: { ...target, last_paid_ym: ym }, transaction };
+}
+
+// ============================================================================
+// RECEIPT / TRANSFER OCR (Uses AI_API_KEY if configured)
+// ============================================================================
+export async function extractReceiptTransaction(
+  base64: string,
+  mimeType: string
+): Promise<{
+  tx_type: 'income' | 'expense';
+  amount: number;
+  currency: 'IDR' | 'USD';
+  category: string;
+  note: string;
+} | null> {
+  const apiKey = process.env.AI_API_KEY?.trim();
+  const provider = (process.env.AI_PROVIDER || 'gemini').toLowerCase();
+  const model = process.env.AI_MODEL || (provider === 'openai' ? 'gpt-4o-mini' : 'gemini-2.5-flash');
+  if (!apiKey || provider === 'none') return null;
+
+  const prompt =
+    'Extract transaction details from this receipt or transfer screenshot. Return ONLY valid JSON with keys: tx_type ("expense" or "income"), amount (number, total amount), currency ("IDR" or "USD"), category (single lowercase word like makan, transport, belanja, bills, freelance), note (short merchant/description).';
+
+  try {
+    let rawText = '';
+    if (provider === 'gemini') {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [
+              {
+                parts: [
+                  { text: prompt },
+                  { inline_data: { mime_type: mimeType, data: base64 } },
+                ],
+              },
+            ],
+            generationConfig: { responseMimeType: 'application/json' },
+          }),
+        }
+      );
+      if (!res.ok) return null;
+      const json = (await res.json()) as {
+        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      };
+      rawText = json.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    } else if (provider === 'openai' || provider === 'openai_compatible') {
+      const baseUrl = (process.env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
+      const res = await fetch(`${baseUrl}/chat/completions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model,
+          messages: [
+            {
+              role: 'user',
+              content: [
+                { type: 'text', text: prompt },
+                { type: 'image_url', image_url: { url: `data:${mimeType};base64,${base64}` } },
+              ],
+            },
+          ],
+          response_format: { type: 'json_object' },
+        }),
+      });
+      if (!res.ok) return null;
+      const json = (await res.json()) as {
+        choices?: Array<{ message?: { content?: string } }>;
+      };
+      rawText = json.choices?.[0]?.message?.content || '';
+    }
+
+    if (!rawText) return null;
+    const cleaned = rawText.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(cleaned) as {
+      tx_type?: string;
+      amount?: number | string;
+      currency?: string;
+      category?: string;
+      note?: string;
+    };
+    const num = Number(parsed.amount);
+    if (!Number.isFinite(num) || num <= 0) return null;
+
+    return {
+      tx_type: parsed.tx_type === 'income' ? 'income' : 'expense',
+      amount: num,
+      currency: String(parsed.currency || '').toUpperCase() === 'USD' ? 'USD' : 'IDR',
+      category: String(parsed.category || 'general')
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, '') || 'general',
+      note: String(parsed.note || '').slice(0, 200),
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function deleteFinanceTransaction(
   profileId: string,
   idOrPrefix: 'last' | string

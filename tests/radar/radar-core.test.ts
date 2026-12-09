@@ -26,6 +26,7 @@ import {
   buildTelegramHelpText,
 } from '../../src/lib/radar/telegram-commands';
 import { getDailyMorningMotivation } from '../../src/lib/radar/morning-motivation';
+import { formatDailyTasksMessage, parseQuickJobImport } from '../../src/lib/radar/superbot';
 import {
   DEFAULT_PREFERENCES,
   INITIAL_VERIFIED_EXPERIENCES,
@@ -306,4 +307,20 @@ test('11. Morning motivation generator includes family & Afidah Ilhama Fikri and
   assert.ok(day1.html.includes('<blockquote>'));
   assert.ok(day1.html.includes('07:30 WIB'));
   assert.notEqual(day1.entry.quote, day2.entry.quote);
+});
+
+test('12. Superbot quick job import parser and daily tasks formatter work cleanly', () => {
+  const imported = parseQuickJobImport(
+    'https://www.upwork.com/jobs/~0123 | Next.js Enterprise Dashboard | Acme Studio | Build SaaS dashboard'
+  );
+  assert.equal(imported.sourceSlug, 'upwork');
+  assert.equal(imported.title, 'Next.js Enterprise Dashboard');
+  assert.equal(imported.companyName, 'Acme Studio');
+
+  const taskView = formatDailyTasksMessage([
+    { id: '11111111-1111-1111-1111-111111111111', title: 'Apply 2 roles', is_done: false, task_date: '2026-12-09' },
+    { id: '22222222-2222-2222-2222-222222222222', title: 'Log expenses', is_done: true, task_date: '2026-12-09' },
+  ]);
+  assert.ok(taskView.text.includes('1/2 done'));
+  assert.ok(taskView.replyMarkup);
 });

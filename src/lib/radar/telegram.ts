@@ -91,6 +91,63 @@ export function formatJobMatchTelegramMessage(params: TelegramJobAlertParams): s
   return lines.join('\n');
 }
 
+export function buildJobAlertInlineKeyboard(jobId: string): Record<string, unknown> {
+  return {
+    inline_keyboard: [
+      [
+        { text: 'Save', callback_data: `job_save:${jobId}` },
+        { text: 'Buat Proposal', callback_data: `job_prop:${jobId}` },
+        { text: 'Skip', callback_data: `job_skip:${jobId}` },
+      ],
+    ],
+  };
+}
+
+export async function answerTelegramCallback(
+  callbackQueryId: string,
+  text?: string
+): Promise<void> {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  if (!token || !callbackQueryId) return;
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        callback_query_id: callbackQueryId,
+        text: text ? text.slice(0, 180) : undefined,
+      }),
+    });
+  } catch {
+    // Non-fatal
+  }
+}
+
+export async function getTelegramFileBase64(
+  fileId: string
+): Promise<{ base64: string; mimeType: string } | null> {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  if (!token || !fileId) return null;
+
+  try {
+    const infoRes = await fetch(
+      `https://api.telegram.org/bot${token}/getFile?file_id=${encodeURIComponent(fileId)}`
+    );
+    if (!infoRes.ok) return null;
+    const info = (await infoRes.json()) as { ok?: boolean; result?: { file_path?: string } };
+    const filePath = info.result?.file_path;
+    if (!filePath) return null;
+
+    const fileRes = await fetch(`https://api.telegram.org/file/bot${token}/${filePath}`);
+    if (!fileRes.ok) return null;
+    const buf = Buffer.from(await fileRes.arrayBuffer());
+    const mimeType = filePath.endsWith('.png') ? 'image/png' : 'image/jpeg';
+    return { base64: buf.toString('base64'), mimeType };
+  } catch {
+    return null;
+  }
+}
+
 export async function sendTelegramMessage(
   htmlText: string,
   replyMarkup?: Record<string, unknown>
