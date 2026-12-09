@@ -391,7 +391,7 @@ function JobExplorerContent() {
               </button>
             </div>
             <form onSubmit={handleManualImport} className="space-y-3 text-sm">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1 block text-xs font-semibold text-slate-600">Source</label>
                   <select
@@ -425,7 +425,7 @@ function JobExplorerContent() {
                 onChange={(e) => setImportForm({ ...importForm, title: e.target.value })}
                 className="w-full rounded-lg border border-slate-300 px-3 py-2"
               />
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <input
                   placeholder="Company / Client Name"
                   value={importForm.company_name}
@@ -447,7 +447,7 @@ function JobExplorerContent() {
                 onChange={(e) => setImportForm({ ...importForm, source_url: e.target.value })}
                 className="w-full rounded-lg border border-slate-300 px-3 py-2"
               />
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <input
                   type="number"
                   placeholder="Budget (opt.)"
