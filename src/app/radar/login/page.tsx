@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Lock, Radar, AlertCircle, ArrowRight } from 'lucide-react';
@@ -15,7 +15,39 @@ function RadarLoginForm() {
 
   const [email, setEmail] = useState('budiarto3788@gmail.com');
   const [password, setPassword] = useState('');
+  const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    try {
+      const savedPref = localStorage.getItem('radar_remember_login');
+      const savedEmail = localStorage.getItem('radar_remembered_email');
+      if (savedPref === 'false') {
+        setRememberMe(false);
+      } else {
+        setRememberMe(true);
+        if (savedEmail) setEmail(savedEmail);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+
+    const supabase = getBrowserSupabase();
+    if (!supabase) return;
+
+    // If user opted into Remember Login and still has a valid session, skip login form
+    supabase.auth.getUser().then(({ data }) => {
+      if (data?.user) {
+        const pref = localStorage.getItem('radar_remember_login');
+        const activeTab = sessionStorage.getItem('radar_session_active');
+        if (pref === 'false' && !activeTab) {
+          supabase.auth.signOut();
+          return;
+        }
+        router.replace(nextPath);
+      }
+    });
+  }, [nextPath, router]);
   const [error, setError] = useState(
     errCode === 'forbidden'
       ? 'This account is not authorized for Personal Job Radar.'
@@ -47,6 +79,18 @@ function RadarLoginForm() {
         setError(authErr.message);
         setLoading(false);
         return;
+      }
+
+      try {
+        localStorage.setItem('radar_remember_login', rememberMe ? 'true' : 'false');
+        if (rememberMe) {
+          localStorage.setItem('radar_remembered_email', email.trim());
+        } else {
+          localStorage.removeItem('radar_remembered_email');
+          sessionStorage.setItem('radar_session_active', '1');
+        }
+      } catch {
+        // Ignore storage access errors
       }
 
       router.push(nextPath);
@@ -114,6 +158,8 @@ function RadarLoginForm() {
             </label>
             <input
               type="email"
+              name="email"
+              autoComplete="username"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -127,6 +173,8 @@ function RadarLoginForm() {
             </label>
             <input
               type="password"
+              name="password"
+              autoComplete="current-password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -134,6 +182,16 @@ function RadarLoginForm() {
               className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white focus:ring-3 focus:ring-sky-500/15"
             />
           </div>
+
+          <label className="flex cursor-pointer items-center gap-2.5 pt-0.5 text-xs font-medium text-slate-600 select-none">
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+              className="h-4 w-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+            />
+            <span>Remember login on this browser</span>
+          </label>
 
           <button
             type="submit"
