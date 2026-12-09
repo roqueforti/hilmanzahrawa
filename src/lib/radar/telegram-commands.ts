@@ -1,5 +1,6 @@
 import { getAuthorizedEmails, getRadarAdminClient } from './auth';
 import {
+  deleteFinanceBudget,
   deleteFinanceTransaction,
   formatMoney,
   getFinanceSummary,
@@ -34,7 +35,7 @@ export const FINANCE_MENU_KEYBOARD = {
   keyboard: [
     [{ text: 'Saldo' }, { text: 'Rekap' }, { text: 'Riwayat' }],
     [{ text: 'Catat Keluar' }, { text: 'Catat Masuk' }, { text: 'Undo' }],
-    [{ text: 'Set Budget' }, { text: 'Pindah ke Job' }, { text: 'Menu Utama' }],
+    [{ text: 'Budget' }, { text: 'Pindah ke Job' }, { text: 'Menu Utama' }],
   ],
   resize_keyboard: true,
   is_persistent: true,
@@ -48,7 +49,7 @@ const BUTTON_TO_COMMAND: Record<string, string> = {
   'menu utama': '/menu',
   'top jobs': '/radar',
   'sync jobs': '/sync',
-  'cari job': '/search',
+  'cari job': '/prompt_search',
   'saved': '/saved',
   'applications': '/apps',
   'menu': '/menu',
@@ -56,9 +57,9 @@ const BUTTON_TO_COMMAND: Record<string, string> = {
   'rekap': '/rekap',
   'riwayat': '/riwayat',
   'undo': '/undo',
-  'catat keluar': '/out',
-  'catat masuk': '/in',
-  'set budget': '/budget',
+  'catat keluar': '/prompt_out',
+  'catat masuk': '/prompt_in',
+  'budget': '/budgets',
 };
 
 async function getPrimaryRadarProfileId(): Promise<string | null> {
@@ -114,7 +115,17 @@ export interface TelegramCommandReply {
   replyMarkup: Record<string, unknown>;
 }
 
-export async function handleTelegramBotCommand(rawText: string): Promise<TelegramCommandReply> {
+const REPLY_PROMPT_PREFIXES: Array<{ marker: string; cmd: string }> = [
+  { marker: '[INPUT_OUT]', cmd: '/out' },
+  { marker: '[INPUT_IN]', cmd: '/in' },
+  { marker: '[INPUT_SEARCH]', cmd: '/search' },
+  { marker: '[INPUT_BUDGET]', cmd: '/budget' },
+];
+
+export async function handleTelegramBotCommand(
+  rawText: string,
+  replyToText?: string
+): Promise<TelegramCommandReply> {
   const trimmed = (rawText || '').trim();
   if (!trimmed) {
     return { text: buildTelegramHelpText(), replyMarkup: MAIN_HOME_KEYBOARD };
@@ -122,7 +133,14 @@ export async function handleTelegramBotCommand(rawText: string): Promise<Telegra
 
   const cleanLabel = trimmed.replace(/^[^a-z0-9/]+/i, '').toLowerCase();
   const mapped = BUTTON_TO_COMMAND[cleanLabel];
-  const text = mapped || trimmed;
+
+  let text = mapped || trimmed;
+  if (!mapped && !trimmed.startsWith('/') && replyToText) {
+    const matchedPrompt = REPLY_PROMPT_PREFIXES.find((p) => replyToText.includes(p.marker));
+    if (matchedPrompt) {
+      text = `${matchedPrompt.cmd} ${trimmed}`;
+    }
+  }
 
   // Strip optional @botname suffix from slash command
   const parts = text.split(/\s+/);
@@ -131,6 +149,27 @@ export async function handleTelegramBotCommand(rawText: string): Promise<Telegra
 
   if (cmd === '/start' || cmd === '/help' || cmd === '/menu') {
     return { text: buildTelegramHelpText(), replyMarkup: MAIN_HOME_KEYBOARD };
+  }
+
+  if (cmd === '/prompt_out') {
+    return {
+      text: '[INPUT_OUT] Ketik &amp; balas pesan ini dengan format:\n<code>nominal kategori catatan</code>\nContoh: <code>35k makan warteg</code>',
+      replyMarkup: { force_reply: true, input_field_placeholder: '35k makan siang' },
+    };
+  }
+
+  if (cmd === '/prompt_in') {
+    return {
+      text: '[INPUT_IN] Ketik &amp; balas pesan ini dengan format:\n<code>nominal kategori catatan</code>\nContoh: <code>5jt freelance client</code>',
+      replyMarkup: { force_reply: true, input_field_placeholder: '5jt freelance client' },
+    };
+  }
+
+  if (cmd === '/prompt_search') {
+    return {
+      text: '[INPUT_SEARCH] Ketik &amp; balas kata kunci lowongan yang ingin dicari:\nContoh: <code>nextjs</code> atau <code>laravel</code>',
+      replyMarkup: { force_reply: true, input_field_placeholder: 'nextjs' },
+    };
   }
 
   if (cmd === '/menu_job') {
@@ -474,6 +513,39 @@ export async function handleTelegramBotCommand(rawText: string): Promise<Telegra
       }
     }
     return { text: lines.join('\n'), replyMarkup: FINANCE_MENU_KEYBOARD };
+  }
+
+  if (cmd === '/budgets') {
+    const summary = await getFinanceSummary(profileId, 'month');
+    if (summary.budgets.length === 0) {
+      return {
+        text: 'Belum ada budget bulanan yang diset.\nPasang dengan: <code>/budget &lt;kategori&gt; &lt;limit&gt;</code>',
+        replyMarkup: FINANCE_MENU_KEYBOARD,
+      };
+    }
+    const lines = ['<b>Budget Bulanan Aktif</b>'];
+    for (const b of summary.budgets) {
+      const spent = summary.expenseByCategory[`${b.category}:${b.currency}`]?.amount || 0;
+      const pct = Math.round((spent / Number(b.monthly_limit)) * 100);
+      lines.push(
+        `• <code>${escapeTelegramHtml(b.category)}</code>: ${formatMoney(spent, b.currency)} / <b>${formatMoney(b.monthly_limit, b.currency)}</b> (${pct}%)`
+      );
+    }
+    lines.push('', 'Set/ubah: <code>/budget kategori limit</code> · Hapus: <code>/delbudget kategori</code>');
+    return { text: lines.join('\n'), replyMarkup: FINANCE_MENU_KEYBOARD };
+  }
+
+  if (cmd === '/delbudget') {
+    if (!args) {
+      return { text: 'Format: <code>/delbudget &lt;kategori&gt;</code>', replyMarkup: FINANCE_MENU_KEYBOARD };
+    }
+    const ok = await deleteFinanceBudget(profileId, args);
+    return {
+      text: ok
+        ? `Budget <code>${escapeTelegramHtml(args.toLowerCase())}</code> dihapus.`
+        : `Budget <code>${escapeTelegramHtml(args.toLowerCase())}</code> tidak ditemukan.`,
+      replyMarkup: FINANCE_MENU_KEYBOARD,
+    };
   }
 
   if (cmd === '/budget') {

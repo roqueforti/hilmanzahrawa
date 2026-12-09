@@ -12,6 +12,7 @@ interface TelegramUpdate {
     text?: string;
     chat?: { id?: number | string };
     from?: { id?: number | string };
+    reply_to_message?: { text?: string };
   };
 }
 
@@ -49,7 +50,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const reply = await handleTelegramBotCommand(msg.text);
+    const reply = await handleTelegramBotCommand(msg.text, msg.reply_to_message?.text);
     await sendTelegramMessage(reply.text, reply.replyMarkup);
   } catch (err) {
     logRadar('error', 'Telegram webhook command error', {

@@ -256,6 +256,22 @@ export async function upsertFinanceBudget(
   return data as FinanceBudget;
 }
 
+export async function deleteFinanceBudget(
+  profileId: string,
+  category: string
+): Promise<boolean> {
+  const admin = getRadarAdminClient();
+  const cleanCat = category.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  if (!cleanCat) return false;
+  const { data } = await admin
+    .from('finance_budgets')
+    .delete()
+    .eq('profile_id', profileId)
+    .eq('category', cleanCat)
+    .select('id');
+  return Boolean(data && data.length > 0);
+}
+
 export async function deleteFinanceTransaction(
   profileId: string,
   idOrPrefix: 'last' | string
