@@ -589,6 +589,48 @@ export default function ClientPage({ initialData }: ClientPageProps) {
     });
   }, [trackFilteredWorks, galleryFilter, portfolioTrack]);
 
+  const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [inquiryName, setInquiryName] = useState('');
+  const [inquiryEmail, setInquiryEmail] = useState('');
+  const [inquiryBudget, setInquiryBudget] = useState('');
+  const [inquiryMessage, setInquiryMessage] = useState('');
+  const [inquiryHoneypot, setInquiryHoneypot] = useState('');
+  const [inquirySending, setInquirySending] = useState(false);
+  const [inquiryResult, setInquiryResult] = useState<{ ok?: boolean; error?: string } | null>(null);
+
+  async function handleInquirySubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setInquirySending(true);
+    setInquiryResult(null);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: inquiryName,
+          email: inquiryEmail,
+          budget: inquiryBudget || 'Not specified',
+          message: inquiryMessage,
+          website: inquiryHoneypot,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setInquiryResult({ ok: true });
+        setInquiryName('');
+        setInquiryEmail('');
+        setInquiryBudget('');
+        setInquiryMessage('');
+      } else {
+        setInquiryResult({ error: data.error || 'Unable to send brief.' });
+      }
+    } catch {
+      setInquiryResult({ error: 'Network error. Please try WhatsApp or Email.' });
+    } finally {
+      setInquirySending(false);
+    }
+  }
+
   // Authentic partner & organization affiliations
   const partnerLogos = [
     { name: "PT PAL Indonesia", icon: "⚓" },
@@ -4570,7 +4612,119 @@ export default function ClientPage({ initialData }: ClientPageProps) {
                 <Mail size={17} />
                 <span>Send an Email</span>
               </a>
+              <button
+                type="button"
+                onClick={() => setInquiryOpen((prev) => !prev)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  padding: '0.9rem 1.75rem',
+                  borderRadius: '9999px',
+                  background: 'rgba(255, 255, 255, 0.24)',
+                  border: '1px solid rgba(15, 23, 42, 0.18)',
+                  color: '#0f172a',
+                  fontSize: '0.9rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  backdropFilter: 'blur(8px)',
+                  transition: 'transform 0.2s'
+                }}
+              >
+                <Sparkles size={16} />
+                <span>{inquiryOpen ? 'Hide Brief Form' : 'Quick Project Brief'}</span>
+              </button>
             </div>
+
+            {inquiryOpen && (
+              <form
+                onSubmit={handleInquirySubmit}
+                style={{
+                  marginTop: '1.75rem',
+                  width: '100%',
+                  maxWidth: '560px',
+                  background: 'rgba(255, 255, 255, 0.95)',
+                  borderRadius: '20px',
+                  padding: '1.5rem',
+                  textAlign: 'left',
+                  boxShadow: '0 20px 40px rgba(15, 23, 42, 0.15)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '0.75rem',
+                }}
+              >
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={inquiryHoneypot}
+                  onChange={(e) => setInquiryHoneypot(e.target.value)}
+                  style={{ display: 'none' }}
+                  aria-hidden="true"
+                />
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
+                  <input
+                    required
+                    placeholder="Your Name"
+                    value={inquiryName}
+                    onChange={(e) => setInquiryName(e.target.value)}
+                    style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '0.88rem', color: '#0f172a', background: '#fff' }}
+                  />
+                  <input
+                    type="email"
+                    required
+                    placeholder="Your Email"
+                    value={inquiryEmail}
+                    onChange={(e) => setInquiryEmail(e.target.value)}
+                    style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '0.88rem', color: '#0f172a', background: '#fff' }}
+                  />
+                </div>
+                <input
+                  placeholder="Estimated Budget / Timeline (optional, e.g. $800 / 2 weeks)"
+                  value={inquiryBudget}
+                  onChange={(e) => setInquiryBudget(e.target.value)}
+                  style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '0.88rem', color: '#0f172a', background: '#fff' }}
+                />
+                <textarea
+                  required
+                  minLength={10}
+                  rows={3}
+                  placeholder="Briefly describe what you'd like to build..."
+                  value={inquiryMessage}
+                  onChange={(e) => setInquiryMessage(e.target.value)}
+                  style={{ width: '100%', padding: '0.7rem 0.9rem', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '0.88rem', color: '#0f172a', background: '#fff', resize: 'vertical' }}
+                />
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
+                  <button
+                    type="submit"
+                    disabled={inquirySending}
+                    style={{
+                      padding: '0.72rem 1.4rem',
+                      borderRadius: '9999px',
+                      background: '#0f172a',
+                      color: '#fff',
+                      fontSize: '0.85rem',
+                      fontWeight: 600,
+                      border: 'none',
+                      cursor: 'pointer',
+                      opacity: inquirySending ? 0.6 : 1,
+                    }}
+                  >
+                    {inquirySending ? 'Sending...' : 'Send Project Brief'}
+                  </button>
+                  {inquiryResult?.ok && (
+                    <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#047857' }}>
+                      Received! Hilman will reply shortly.
+                    </span>
+                  )}
+                  {inquiryResult?.error && (
+                    <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#be123c' }}>
+                      {inquiryResult.error}
+                    </span>
+                  )}
+                </div>
+              </form>
+            )}
           </div>
         </div>
       </section>

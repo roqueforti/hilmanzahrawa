@@ -141,7 +141,14 @@ export async function getTelegramFileBase64(
     const fileRes = await fetch(`https://api.telegram.org/file/bot${token}/${filePath}`);
     if (!fileRes.ok) return null;
     const buf = Buffer.from(await fileRes.arrayBuffer());
-    const mimeType = filePath.endsWith('.png') ? 'image/png' : 'image/jpeg';
+    const lower = filePath.toLowerCase();
+    const mimeType = lower.endsWith('.png')
+      ? 'image/png'
+      : lower.endsWith('.ogg') || lower.endsWith('.oga')
+      ? 'audio/ogg'
+      : lower.endsWith('.mp3')
+      ? 'audio/mpeg'
+      : 'image/jpeg';
     return { base64: buf.toString('base64'), mimeType };
   } catch {
     return null;

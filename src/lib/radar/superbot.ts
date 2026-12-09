@@ -3,7 +3,16 @@ import { getRadarAdminClient } from './auth';
 import { generateApplicationAssistance } from './assistant';
 import { normalizeTextToken } from './connectors/types';
 import { evaluateLocationEligibility } from './eligibility';
-import { formatMoney, getJakartaDateParts, markFinanceBillPaid } from './finance';
+import {
+  formatMoney,
+  getFinanceSummary,
+  getJakartaDateParts,
+  listFinanceBills,
+  listFinanceGoals,
+  markFinanceBillPaid,
+  parseMoneyAmount,
+  recordFinanceTransaction,
+} from './finance';
 import { computeProfileFingerprint, loadRadarProfileById } from './profile';
 import { evaluateJobWithAI } from './scoring';
 import { buildJobAlertInlineKeyboard, escapeTelegramHtml } from './telegram';
@@ -408,5 +417,242 @@ export async function handleTelegramCallback(
     };
   }
 
+  if (action === 'inv_paid') {
+    const parts = callbackData.split(':');
+    const amount = Number(parts[1]);
+    const currency = (parts[2] || 'USD').toUpperCase();
+    const client = parts.slice(3).join(':') || 'Client';
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return { toast: 'Invalid invoice amount' };
+    }
+    const tx = await recordFinanceTransaction({
+      profileId,
+      txType: 'income',
+      amount,
+      currency,
+      category: 'freelance',
+      note: `Invoice paid: ${client}`,
+      source: 'telegram',
+    });
+    return {
+      toast: 'Invoice recorded as income!',
+      messageText: `<b>Pembayaran Invoice Tercatat!</b> (ID: <code>${tx.id.slice(0, 6)}</code>)\n+<b>${formatMoney(tx.amount, tx.currency)}</b> dari <b>${escapeTelegramHtml(client)}</b>`,
+    };
+  }
+
   return { toast: 'Unsupported callback' };
+}
+
+// ============================================================================
+// 5. VOICE NOTE TO COMMAND TRANSCRIPTION (AI_API_KEY)
+// ============================================================================
+export async function transcribeVoiceNoteToCommand(
+  base64: string,
+  mimeType: string
+): Promise<string | null> {
+  const apiKey = process.env.AI_API_KEY?.trim();
+  const provider = (process.env.AI_PROVIDER || 'gemini').toLowerCase();
+  const model = process.env.AI_MODEL || 'gemini-2.5-flash';
+  if (!apiKey || provider === 'none') return null;
+
+  const instruction =
+    'Convert this Indonesian/English voice note into ONE exact bot command. Supported commands: `/out <amount> <category> <note>`, `/in <amount> <category> <note>`, `/todo <task>`, `/search <keyword>`, `/saldo`, `/rekap`, `/radar`. Return ONLY the single command line with no markdown or backticks.';
+
+  try {
+    if (provider === 'gemini') {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [
+              {
+                parts: [
+                  { text: instruction },
+                  { inline_data: { mime_type: mimeType || 'audio/ogg', data: base64 } },
+                ],
+              },
+            ],
+          }),
+        }
+      );
+      if (!res.ok) return null;
+      const json = (await res.json()) as {
+        candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      };
+      return json.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || null;
+    }
+
+    if (provider === 'openai' || provider === 'openai_compatible') {
+      const baseUrl = (process.env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '');
+      const bytes = Buffer.from(base64, 'base64');
+      const form = new FormData();
+      form.append('file', new Blob([bytes], { type: mimeType || 'audio/ogg' }), 'voice.ogg');
+      form.append('model', 'whisper-1');
+
+      const txRes = await fetch(`${baseUrl}/audio/transcriptions`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${apiKey}` },
+        body: form,
+      });
+      if (!txRes.ok) return null;
+      const txJson = (await txRes.json()) as { text?: string };
+      return txJson.text?.trim() || null;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+// ============================================================================
+// 6. FREELANCE RATE & LIVE USD/IDR CALCULATOR
+// ============================================================================
+export async function fetchUsdToIdrRate(): Promise<{ rate: number; isLive: boolean }> {
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/USD', {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return { rate: 16000, isLive: false };
+    const data = (await res.json()) as { rates?: { IDR?: number } };
+    const idr = Number(data?.rates?.IDR);
+    if (!Number.isFinite(idr) || idr <= 0) return { rate: 16000, isLive: false };
+    return { rate: Math.round(idr), isLive: true };
+  } catch {
+    return { rate: 16000, isLive: false };
+  }
+}
+
+export async function calculateFreelanceRateHtml(rawArgs: string): Promise<string> {
+  const token = (rawArgs || '$35').trim().replace(/\/(hr|hour|mo|month|project)$/i, '');
+  const parsed = parseMoneyAmount(token.startsWith('$') || token.toLowerCase().startsWith('usd') ? token : `$${token}`);
+  if (!parsed) {
+    return 'Format: <code>/rate $35/hr</code> atau <code>/rate $800</code>';
+  }
+
+  const usd = parsed.amount;
+  const { rate, isLive } = await fetchUsdToIdrRate();
+  const grossIdr = usd * rate;
+  const afterUpworkUsd = usd * 0.9; // 10% platform fee estimate
+  const afterWiseIdr = afterUpworkUsd * rate * 0.985; // ~1.5% transfer spread
+  const directWiseIdr = usd * rate * 0.985;
+
+  return [
+    `<b>Freelance Rate Calculator</b>`,
+    `Kurs USD/IDR: <b>Rp ${rate.toLocaleString('id-ID')}</b> <i>(${isLive ? 'live' : 'est.'})</i>`,
+    '',
+    `• Gross: <b>${formatMoney(usd, 'USD')}</b> ≈ <b>${formatMoney(grossIdr, 'IDR')}</b>`,
+    `• Direct Client (Wise ~1.5% fee): <b>${formatMoney(directWiseIdr, 'IDR')}</b>`,
+    `• Via Upwork (10% + 1.5%): <b>${formatMoney(afterUpworkUsd, 'USD')}</b> ≈ <b>${formatMoney(afterWiseIdr, 'IDR')}</b>`,
+  ].join('\n');
+}
+
+// ============================================================================
+// 7. EVENING WRAP-UP SUMMARY
+// ============================================================================
+export async function buildEveningWrapUp(profileId: string): Promise<string> {
+  const [{ ym, ymd, day }, todayFin, tasks, goals, bills] = await Promise.all([
+    Promise.resolve(getJakartaDateParts()),
+    getFinanceSummary(profileId, 'today'),
+    listTodayTasks(profileId),
+    listFinanceGoals(profileId),
+    listFinanceBills(profileId),
+  ]);
+
+  const idr = todayFin.byCurrency?.IDR || { income: 0, expense: 0, net: 0 };
+  const usd = todayFin.byCurrency?.USD;
+  const doneCount = tasks.filter((t) => t.is_done).length;
+  const pendingTasks = tasks.filter((t) => !t.is_done);
+  const unpaidSoon = bills.filter((b) => b.last_paid_ym !== ym && b.due_day <= day + 5);
+
+  const lines = [
+    `<b>Evening Wrap-Up (${ymd})</b>`,
+    '',
+    `<b>Cashflow Hari Ini:</b>`,
+    `• [IDR] Masuk +${formatMoney(idr.income, 'IDR')} | Keluar -${formatMoney(idr.expense, 'IDR')} | Net <b>${formatMoney(idr.net, 'IDR')}</b>`,
+  ];
+  if (usd) {
+    lines.push(
+      `• [USD] Masuk +${formatMoney(usd.income, 'USD')} | Keluar -${formatMoney(usd.expense, 'USD')} | Net <b>${formatMoney(usd.net, 'USD')}</b>`
+    );
+  }
+
+  lines.push('', `<b>Daily Priorities:</b> ${doneCount}/${tasks.length} selesai`);
+  for (const t of pendingTasks.slice(0, 4)) {
+    lines.push(`• [ ] ${escapeTelegramHtml(t.title)}`);
+  }
+
+  if (goals.length > 0) {
+    const topGoal = goals[0];
+    const pct = Math.min(100, Math.round((Number(topGoal.current_amount) / Number(topGoal.target_amount)) * 100));
+    lines.push(
+      '',
+      `<b>Target Utama (${escapeTelegramHtml(topGoal.name)}):</b> ${formatMoney(topGoal.current_amount, topGoal.currency)} / ${formatMoney(topGoal.target_amount, topGoal.currency)} (${pct}%)`
+    );
+  }
+
+  if (unpaidSoon.length > 0) {
+    lines.push('', `<b>Tagihan Belum Lunas:</b> ${unpaidSoon.map((b) => escapeTelegramHtml(b.name)).join(', ')}`);
+  }
+
+  lines.push('', 'Rest well tonight—tomorrow is another step forward.');
+  return lines.join('\n');
+}
+
+// ============================================================================
+// 8. QUICK INVOICE GENERATOR
+// ============================================================================
+export function generateQuickInvoice(rawArgs: string): {
+  text: string;
+  replyMarkup?: Record<string, unknown>;
+} {
+  const tokens = rawArgs.trim().split(/\s+/).filter(Boolean);
+  if (tokens.length < 2) {
+    return {
+      text: 'Format: <code>/invoice &lt;Client&gt; &lt;nominal&gt; [deskripsi]</code>\nContoh: <code>/invoice AcmeStudio $450 Next.js Dashboard Sprint 1</code>',
+    };
+  }
+
+  const client = tokens[0];
+  const parsedAmt = parseMoneyAmount(tokens[1]);
+  if (!parsedAmt) {
+    return {
+      text: 'Nominal invoice tidak valid. Contoh: <code>/invoice AcmeStudio $450 Sprint 1</code>',
+    };
+  }
+
+  const scope = tokens.slice(2).join(' ') || 'Full-Stack Web Development Services';
+  const { ymd } = getJakartaDateParts();
+  const invNum = `INV-${ymd.replace(/-/g, '')}-${String(Math.floor(100 + Math.random() * 900))}`;
+  const formattedAmt = formatMoney(parsedAmt.amount, parsedAmt.currency);
+
+  const invoiceDraft = [
+    `INVOICE ${invNum}`,
+    `Date: ${ymd}`,
+    `From: Hilman Zahrawa (https://hilmanzahrawa.vercel.app)`,
+    `Bill To: ${client}`,
+    `Scope: ${scope}`,
+    `Amount Due: ${formattedAmt} (${parsedAmt.currency})`,
+    `Payment Terms: Due upon receipt`,
+    ``,
+    `Thank you for working together! Please let me know once the transfer has been initiated.`,
+  ].join('\n');
+
+  return {
+    text: [
+      `<b>Quick Invoice Ready</b>`,
+      `<pre>${escapeTelegramHtml(invoiceDraft)}</pre>`,
+    ].join('\n'),
+    replyMarkup: {
+      inline_keyboard: [
+        [
+          {
+            text: `Tandai Sudah Dibayar (+${formattedAmt})`,
+            callback_data: `inv_paid:${parsedAmt.amount}:${parsedAmt.currency}:${client.slice(0, 24)}`,
+          },
+        ],
+      ],
+    },
+  };
 }

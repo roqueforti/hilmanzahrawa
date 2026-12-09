@@ -26,7 +26,11 @@ import {
   buildTelegramHelpText,
 } from '../../src/lib/radar/telegram-commands';
 import { getDailyMorningMotivation } from '../../src/lib/radar/morning-motivation';
-import { formatDailyTasksMessage, parseQuickJobImport } from '../../src/lib/radar/superbot';
+import {
+  formatDailyTasksMessage,
+  generateQuickInvoice,
+  parseQuickJobImport,
+} from '../../src/lib/radar/superbot';
 import {
   DEFAULT_PREFERENCES,
   INITIAL_VERIFIED_EXPERIENCES,
@@ -323,4 +327,12 @@ test('12. Superbot quick job import parser and daily tasks formatter work cleanl
   ]);
   assert.ok(taskView.text.includes('1/2 done'));
   assert.ok(taskView.replyMarkup);
+});
+
+test('13. Quick invoice generator formats invoice and paid callback button', () => {
+  const inv = generateQuickInvoice('AcmeStudio $450 Next.js Dashboard');
+  assert.ok(inv.text.includes('AcmeStudio'));
+  assert.ok(inv.text.includes('$450'));
+  assert.ok(inv.text.includes('INV-'));
+  assert.ok(inv.replyMarkup);
 });

@@ -6,7 +6,10 @@ import {
   recordFinanceTransaction,
 } from '@/lib/radar/finance';
 import { logRadar } from '@/lib/radar/logger';
-import { handleTelegramCallback } from '@/lib/radar/superbot';
+import {
+  handleTelegramCallback,
+  transcribeVoiceNoteToCommand,
+} from '@/lib/radar/superbot';
 import {
   answerTelegramCallback,
   escapeTelegramHtml,
@@ -43,6 +46,7 @@ interface TelegramUpdate {
     text?: string;
     caption?: string;
     photo?: TelegramPhotoSize[];
+    voice?: { file_id: string; duration?: number };
     chat?: { id?: number | string };
     from?: { id?: number | string };
     reply_to_message?: { text?: string };
@@ -171,7 +175,33 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  // 3. Handle Text & Reply Commands
+  // 3. Handle Voice Notes (Voice -> Command transcription)
+  if (msg.voice?.file_id) {
+    const fileData = await getTelegramFileBase64(msg.voice.file_id);
+    const transcribed = fileData
+      ? await transcribeVoiceNoteToCommand(fileData.base64, 'audio/ogg')
+      : null;
+
+    if (!transcribed) {
+      await sendTelegramMessage(
+        'Voice note diterima, namun transkripsi suara otomatis butuh <code>AI_API_KEY</code> di Vercel Environment Variables.'
+      );
+      return NextResponse.json({ ok: true });
+    }
+
+    try {
+      const reply = await handleTelegramBotCommand(transcribed);
+      await sendTelegramMessage(
+        `<i>Voice: "${escapeTelegramHtml(transcribed)}"</i>\n\n${reply.text}`,
+        reply.replyMarkup
+      );
+    } catch {
+      await sendTelegramMessage('Gagal mengeksekusi perintah dari voice note.');
+    }
+    return NextResponse.json({ ok: true });
+  }
+
+  // 4. Handle Text & Reply Commands
   if (!msg.text) {
     return NextResponse.json({ ok: true });
   }

@@ -19,7 +19,10 @@ import { loadRadarProfileById } from './profile';
 import { buildMorningBriefingHtml } from './morning-motivation';
 import {
   addDailyTask,
+  buildEveningWrapUp,
+  calculateFreelanceRateHtml,
   formatDailyTasksMessage,
+  generateQuickInvoice,
   getStravaSummaryHtml,
   importJobFromTelegram,
   listTodayTasks,
@@ -33,7 +36,8 @@ const APP_BASE_URL = (process.env.APP_URL || 'https://hilmanzahrawa.vercel.app')
 export const MAIN_HOME_KEYBOARD = {
   keyboard: [
     [{ text: 'Job Finding' }, { text: 'Finance' }],
-    [{ text: 'Daily To-Do' }, { text: 'Strava' }, { text: 'Menu Utama' }],
+    [{ text: 'Daily To-Do' }, { text: 'Rekap Malam' }, { text: 'Strava' }],
+    [{ text: 'Rate USD' }, { text: 'Menu Utama' }],
   ],
   resize_keyboard: true,
   is_persistent: true,
@@ -73,6 +77,8 @@ const BUTTON_TO_COMMAND: Record<string, string> = {
   'saved': '/saved',
   'applications': '/apps',
   'daily to-do': '/todo',
+  'rekap malam': '/rekapmalam',
+  'rate usd': '/prompt_rate',
   'strava': '/strava',
   'menu': '/menu',
   'saldo': '/saldo',
@@ -127,10 +133,11 @@ export function buildTelegramHelpText(): string {
     '<code>/budgets</code> · <code>/budget makan 1.5jt</code> · <code>/delbudget</code>',
     '<code>/goals</code> · <code>/goal nikah 50jt</code> · <code>/nabung nikah 2jt</code>',
     '<code>/bills</code> · <code>/bill internet 350k 15</code>',
+    '<code>/invoice Acme $450 Sprint</code> · <code>/rate $35</code>',
     '<code>/riwayat [10]</code> · <code>/undo</code> · <code>/hapus a1b2c3</code>',
     '',
     '<b>Productivity &amp; Morning</b>',
-    '<code>/todo [tugas]</code> · <code>/done 1</code> · <code>/strava</code> · <code>/motivasi</code>',
+    '<code>/todo [tugas]</code> · <code>/done 1</code> · <code>/rekapmalam</code> · <code>/strava</code> · <code>/motivasi</code>',
     '',
     `<a href="${APP_BASE_URL}/radar">Dashboard Radar</a> · <a href="${APP_BASE_URL}/radar/finance">Dashboard Finance</a>`,
   ].join('\n');
@@ -147,6 +154,7 @@ const REPLY_PROMPT_PREFIXES: Array<{ marker: string; cmd: string }> = [
   { marker: '[INPUT_SEARCH]', cmd: '/search' },
   { marker: '[INPUT_BUDGET]', cmd: '/budget' },
   { marker: '[INPUT_IMPORT]', cmd: '/import' },
+  { marker: '[INPUT_RATE]', cmd: '/rate' },
 ];
 
 export async function handleTelegramBotCommand(
@@ -208,6 +216,13 @@ export async function handleTelegramBotCommand(
     return {
       text: '[INPUT_IMPORT] Paste link / teks lowongan Upwork atau LinkedIn.\nFormat opsional: <code>https://... | Judul | Perusahaan | Deskripsi</code>',
       replyMarkup: { force_reply: true, input_field_placeholder: 'https://www.upwork.com/jobs/... | Next.js Dev' },
+    };
+  }
+
+  if (cmd === '/prompt_rate') {
+    return {
+      text: '[INPUT_RATE] Ketik &amp; balas nominal USD yang ingin dihitung ke IDR:\nContoh: <code>$35/hr</code> atau <code>$800</code>',
+      replyMarkup: { force_reply: true, input_field_placeholder: '$35/hr' },
     };
   }
 
@@ -843,6 +858,21 @@ export async function handleTelegramBotCommand(
   if (cmd === '/strava') {
     const html = await getStravaSummaryHtml();
     return { text: html, replyMarkup: MAIN_HOME_KEYBOARD };
+  }
+
+  if (cmd === '/rate' || cmd === '/kurs') {
+    const html = await calculateFreelanceRateHtml(args);
+    return { text: html, replyMarkup: FINANCE_MENU_KEYBOARD };
+  }
+
+  if (cmd === '/rekapmalam' || cmd === '/evening') {
+    const html = await buildEveningWrapUp(profileId);
+    return { text: html, replyMarkup: MAIN_HOME_KEYBOARD };
+  }
+
+  if (cmd === '/invoice') {
+    const inv = generateQuickInvoice(args);
+    return { text: inv.text, replyMarkup: inv.replyMarkup || FINANCE_MENU_KEYBOARD };
   }
 
   return {
