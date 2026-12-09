@@ -7,6 +7,10 @@ import {
   evaluateLocationEligibility,
 } from '@/lib/radar/eligibility';
 import { computeProfileFingerprint, ensureAndLoadRadarProfile } from '@/lib/radar/profile';
+import {
+  classifyOrganizationCategory,
+  parseOrgCategoryFilter,
+} from '@/lib/radar/org-classifier';
 import { manualJobImportSchema } from '@/lib/radar/schemas';
 import { evaluateJobWithAI } from '@/lib/radar/scoring';
 
@@ -20,6 +24,7 @@ export async function GET(request: Request) {
 
   const q = (searchParams.get('q') || '').trim().toLowerCase();
   const employmentType = searchParams.get('employment_type') || 'all';
+  const orgCategoryFilter = parseOrgCategoryFilter(searchParams.get('org_category'));
   const sourceSlug = searchParams.get('source') || 'all';
   const locationStatus = searchParams.get('location_status') || 'all';
   const minScore = Number(searchParams.get('min_score') || '0');
@@ -104,6 +109,23 @@ export async function GET(request: Request) {
     const rank = { ELIGIBLE: 3, UNCLEAR: 2, INELIGIBLE: 1 };
     return (rank[b.location_restriction_status as keyof typeof rank] || 0) - (rank[a.location_restriction_status as keyof typeof rank] || 0);
   });
+
+    // Attach deterministic org_category cleanly
+    rows = rows.map((r) => ({
+      ...r,
+      org_category: classifyOrganizationCategory({
+        companyName: r.company_name,
+        title: r.title,
+        description: r.description,
+        sourceUrl: r.source_url,
+      }),
+    }));
+
+    if (orgCategoryFilter) {
+      rows = rows.filter(
+        (r) => (r as unknown as { org_category?: string }).org_category === orgCategoryFilter
+      );
+    }
 
   const total = rows.length;
   const start = (page - 1) * pageSize;

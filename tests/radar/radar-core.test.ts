@@ -32,6 +32,10 @@ import {
   parseQuickJobImport,
 } from '../../src/lib/radar/superbot';
 import {
+  classifyOrganizationCategory,
+  parseOrgCategoryFilter,
+} from '../../src/lib/radar/org-classifier';
+import {
   DEFAULT_PREFERENCES,
   INITIAL_VERIFIED_EXPERIENCES,
   INITIAL_VERIFIED_PROJECTS,
@@ -335,4 +339,33 @@ test('13. Quick invoice generator formats invoice and paid callback button', () 
   assert.ok(inv.text.includes('$450'));
   assert.ok(inv.text.includes('INV-'));
   assert.ok(inv.replyMarkup);
+});
+
+test('14. Organization classifier categorizes BUMN, BUMD/BUMC/BUMJ, Gov, Software House, Startup, Swasta', () => {
+  assert.equal(
+    classifyOrganizationCategory({ companyName: 'PT PAL Indonesia (Persero)', title: 'Software Engineer' }),
+    'BUMN'
+  );
+  assert.equal(
+    classifyOrganizationCategory({ companyName: 'PT Bank Jatim (BUMD)', title: 'IT Developer' }),
+    'BUMD'
+  );
+  assert.equal(
+    classifyOrganizationCategory({ companyName: 'Kementerian Komdigi', sourceUrl: 'https://komdigi.go.id/karir' }),
+    'PEMERINTAHAN'
+  );
+  assert.equal(
+    classifyOrganizationCategory({ companyName: 'BairesDev', description: 'Remote software consultancy and IT agency' }),
+    'SOFTWARE_HOUSE'
+  );
+  assert.equal(
+    classifyOrganizationCategory({ companyName: 'FinPay AI', description: 'Seed stage fintech startup building SaaS' }),
+    'STARTUP'
+  );
+  assert.equal(
+    classifyOrganizationCategory({ companyName: 'PT Maju Jaya Mandiri Group', title: 'Fullstack Developer' }),
+    'SWASTA'
+  );
+  assert.equal(parseOrgCategoryFilter('bumj'), 'BUMD');
+  assert.equal(parseOrgCategoryFilter('softwarehouse'), 'SOFTWARE_HOUSE');
 });

@@ -25,6 +25,7 @@ function JobExplorerContent() {
 
   const [q, setQ] = useState(searchParams.get('q') || '');
   const [employmentType, setEmploymentType] = useState(searchParams.get('employment_type') || 'all');
+  const [orgCategory, setOrgCategory] = useState(searchParams.get('org_category') || 'all');
   const [locationStatus, setLocationStatus] = useState(searchParams.get('location_status') || 'all');
   const [sourceSlug, setSourceSlug] = useState(searchParams.get('source') || 'all');
   const [minScore, setMinScore] = useState(searchParams.get('min_score') || '0');
@@ -59,6 +60,7 @@ function JobExplorerContent() {
     const params = new URLSearchParams();
     if (q) params.set('q', q);
     if (employmentType !== 'all') params.set('employment_type', employmentType);
+    if (orgCategory !== 'all') params.set('org_category', orgCategory);
     if (locationStatus !== 'all') params.set('location_status', locationStatus);
     if (sourceSlug !== 'all') params.set('source', sourceSlug);
     if (minScore !== '0') params.set('min_score', minScore);
@@ -80,7 +82,7 @@ function JobExplorerContent() {
     } finally {
       setLoading(false);
     }
-  }, [q, employmentType, locationStatus, sourceSlug, minScore, skill, budgetMin, sort, page, router]);
+  }, [q, employmentType, orgCategory, locationStatus, sourceSlug, minScore, skill, budgetMin, sort, page, router]);
 
   useEffect(() => {
     fetchJobs();
@@ -220,6 +222,23 @@ function JobExplorerContent() {
           </select>
 
           <select
+            value={orgCategory}
+            onChange={(e) => {
+              setOrgCategory(e.target.value);
+              setPage(1);
+            }}
+            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          >
+            <option value="all">All Org Categories</option>
+            <option value="BUMN">BUMN</option>
+            <option value="BUMD">BUMD / BUMC / BUMJ</option>
+            <option value="PEMERINTAHAN">Pemerintahan / ASN</option>
+            <option value="SOFTWARE_HOUSE">Software House / Agency</option>
+            <option value="STARTUP">Startup / SaaS</option>
+            <option value="SWASTA">Swasta / Corporate</option>
+          </select>
+
+          <select
             value={minScore}
             onChange={(e) => {
               setMinScore(e.target.value);
@@ -296,6 +315,11 @@ function JobExplorerContent() {
                       <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
                         {job.employment_type}
                       </span>
+                      {(job as unknown as { org_category?: string }).org_category && (
+                        <span className="rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
+                          {(job as unknown as { org_category?: string }).org_category}
+                        </span>
+                      )}
                       <span className="text-xs text-slate-400">
                         {job.job_sources?.name} · {job.freshness_status}
                       </span>

@@ -18,6 +18,10 @@ import {
 import { loadRadarProfileById } from './profile';
 import { buildMorningBriefingHtml } from './morning-motivation';
 import {
+  classifyOrganizationCategory,
+  parseOrgCategoryFilter,
+} from './org-classifier';
+import {
   addDailyTask,
   buildEveningWrapUp,
   calculateFreelanceRateHtml,
@@ -266,6 +270,7 @@ export async function handleTelegramBotCommand(
   // JOB RADAR COMMANDS
   // =========================================================================
   if (cmd === '/radar' || cmd === '/jobs') {
+    const categoryFilter = parseOrgCategoryFilter(args);
     const admin = getRadarAdminClient();
     const [{ count: activeCount }, { data: topMatches }] = await Promise.all([
       admin
@@ -276,40 +281,71 @@ export async function handleTelegramBotCommand(
       admin
         .from('job_matches')
         .select(
-          'match_score, match_category, jobs!inner(id, title, company_name, employment_type, location_restriction_status, compensation_type, salary_min, salary_currency, job_status, is_duplicate)'
+          'match_score, match_category, jobs!inner(id, title, company_name, description, source_url, employment_type, location_restriction_status, compensation_type, salary_min, salary_currency, job_status, is_duplicate)'
         )
         .eq('profile_id', profileId)
         .eq('jobs.job_status', 'ACTIVE')
         .eq('jobs.is_duplicate', false)
         .neq('location_eligibility', 'INELIGIBLE')
         .order('match_score', { ascending: false })
-        .limit(5),
+        .limit(categoryFilter ? 80 : 5),
     ]);
 
-    const lines = [`<b>Job Radar Summary</b> (${activeCount ?? 0} active jobs)`];
-    if (!topMatches || topMatches.length === 0) {
-      lines.push('', 'Belum ada lowongan ter-score. Jalankan <code>/sync</code> untuk menarik lowongan.');
-      return { text: lines.join('\n'), replyMarkup: JOB_MENU_KEYBOARD };
-    }
-
-    lines.push('', '<b>Top 5 Eligible / Unclear Matches:</b>');
-    for (const row of topMatches as unknown as Array<{
+    const typedMatches = (topMatches || []) as unknown as Array<{
       match_score: number;
       match_category: string;
       jobs: {
         id: string;
         title: string;
         company_name: string;
+        description: string;
+        source_url: string;
         employment_type: string;
         location_restriction_status: string;
       };
-    }>) {
-      const j = row.jobs;
+    }>;
+
+    const filteredMatches = categoryFilter
+      ? typedMatches
+          .filter(
+            (m) =>
+              classifyOrganizationCategory({
+                companyName: m.jobs.company_name,
+                title: m.jobs.title,
+                description: m.jobs.description,
+                sourceUrl: m.jobs.source_url,
+              }) === categoryFilter
+          )
+          .slice(0, 5)
+      : typedMatches.slice(0, 5);
+
+    const lines = [
+      `<b>Job Radar Summary${categoryFilter ? ` (${categoryFilter})` : ''}</b> (${activeCount ?? 0} active jobs)`,
+    ];
+    if (filteredMatches.length === 0) {
       lines.push(
-        `• <b>${row.match_score}%</b> <a href="${APP_BASE_URL}/radar/jobs/${j.id}">${escapeTelegramHtml(j.title)}</a> — ${escapeTelegramHtml(j.company_name)} (<code>${escapeTelegramHtml(j.employment_type)}</code> · ${escapeTelegramHtml(j.location_restriction_status)})`
+        '',
+        categoryFilter
+          ? `Belum ada lowongan kategori <code>${categoryFilter}</code>. Coba <code>/import</code> untuk tambah manual atau <code>/radar</code> untuk semua kategori.`
+          : 'Belum ada lowongan ter-score. Jalankan <code>/sync</code> untuk menarik lowongan.'
+      );
+      return { text: lines.join('\n'), replyMarkup: JOB_MENU_KEYBOARD };
+    }
+
+    lines.push('', `<b>Top ${filteredMatches.length} Eligible / Unclear Matches:</b>`);
+    for (const row of filteredMatches) {
+      const j = row.jobs;
+      const orgCat = classifyOrganizationCategory({
+        companyName: j.company_name,
+        title: j.title,
+        description: j.description,
+        sourceUrl: j.source_url,
+      });
+      lines.push(
+        `• <b>${row.match_score}%</b> [${orgCat}] <a href="${APP_BASE_URL}/radar/jobs/${j.id}">${escapeTelegramHtml(j.title)}</a> — ${escapeTelegramHtml(j.company_name)} (<code>${escapeTelegramHtml(j.employment_type)}</code>)`
       );
     }
-    const topId = (topMatches[0] as unknown as { jobs: { id: string } })?.jobs?.id;
+    const topId = filteredMatches[0]?.jobs?.id;
     return {
       text: lines.join('\n'),
       replyMarkup: topId
