@@ -195,20 +195,20 @@ function JobDetailContent() {
       ) : (
         <div className="space-y-5">
           {/* Tabs */}
-          <div className="flex gap-2 border-b border-slate-200">
+          <div className="flex gap-2 overflow-x-auto border-b border-slate-200">
             <button
               onClick={() => setActiveTab('intelligence')}
-              className={`border-b-2 px-4 py-2 text-sm font-semibold ${
+              className={`shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-xs font-semibold sm:px-4 sm:text-sm ${
                 activeTab === 'intelligence'
                   ? 'border-slate-900 text-slate-900'
                   : 'border-transparent text-slate-500'
               }`}
             >
-              Job & AI Intelligence
+              Job &amp; AI Intelligence
             </button>
             <button
               onClick={() => setActiveTab('assistant')}
-              className={`inline-flex items-center gap-1.5 border-b-2 px-4 py-2 text-sm font-semibold ${
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2 text-xs font-semibold sm:px-4 sm:text-sm ${
                 activeTab === 'assistant'
                   ? 'border-slate-900 text-slate-900'
                   : 'border-transparent text-slate-500'
@@ -221,9 +221,9 @@ function JobDetailContent() {
           {activeTab === 'intelligence' ? (
             <div className="grid gap-5 lg:grid-cols-3">
               {/* Left 2 Columns: Original Source Information + Description */}
-              <div className="space-y-5 lg:col-span-2">
+              <div className="min-w-0 space-y-5 lg:col-span-2">
                 {/* 1. Job Overview & 2. Company Info & 4-6 Parsed Metadata */}
-                <section className="rounded-xl border border-slate-200 bg-white p-5">
+                <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
                   <div className="flex flex-wrap items-center gap-2">
                     <MatchBadge score={match?.match_score} />
                     <EligibilityBadge status={job.location_restriction_status} />
@@ -294,8 +294,8 @@ function JobDetailContent() {
                 </section>
 
                 {/* 3. Original Job Description */}
-                <section className="rounded-xl border border-slate-200 bg-white p-5">
-                  <div className="mb-3 flex items-center justify-between">
+                <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <h3 className="text-sm font-semibold text-slate-900">
                       Original Job Description (Untrusted Source Text)
                     </h3>
@@ -306,7 +306,7 @@ function JobDetailContent() {
                         : 'Unknown'}
                     </span>
                   </div>
-                  <div className="whitespace-pre-line text-sm leading-relaxed text-slate-700">
+                  <div className="overflow-hidden break-words [overflow-wrap:anywhere] whitespace-pre-line text-sm leading-relaxed text-slate-700">
                     {job.description}
                   </div>
                 </section>
