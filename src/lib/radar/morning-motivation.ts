@@ -6,74 +6,159 @@ interface MotivationEntry {
 
 const MORNING_MOTIVATIONS: MotivationEntry[] = [
   {
-    theme: 'Rezeki & Ikhtiar',
-    quote: 'Rezeki tidak pernah salah alamat, ia selalu mencari orang yang tekun menjemputnya dengan niat baik dan kerja nyata.',
-    reminder: 'Setiap langkah hari ini adalah tabungan masa depan untuk keluarga dan Afidah Ilhama Fikri.',
+    theme: 'Steady Work',
+    quote: 'Quiet, consistent execution beats bursts of motivation every single time.',
+    reminder: 'Build something solid today—one step closer to the life you are creating for your family and Afidah Ilhama Fikri.',
   },
   {
-    theme: 'Bahagia dalam Proses',
-    quote: 'Ketenangan hati membuat pikiran lebih jernih dalam bekerja; jangan lupa tersenyum sebelum membuka pekerjaan pertama hari ini.',
-    reminder: 'Bahagia bukan menunggu semuanya sempurna, tapi mensyukuri progres kecil sambil terus melangkah bersama orang tercinta.',
+    theme: 'Value & Income',
+    quote: 'Income follows the real problems you solve for people who trust your work.',
+    reminder: 'Focus on delivering clear, reliable outcomes today. Good work compounds faster than luck.',
   },
   {
-    theme: 'Konsistensi & Kualitas',
-    quote: 'Skill yang diasah setiap hari dan tanggung jawab yang dijaga penuh akan membuka pintu rezeki yang lebih luas dari yang kita duga.',
-    reminder: 'Niatkan setiap baris kode dan usaha hari ini sebagai bekal membangun rumah tangga yang hangat dan berkecukupan.',
+    theme: 'Calm Progress',
+    quote: 'You do not need to rush to build something lasting; you just need to keep showing up.',
+    reminder: 'Take a breath, stay grounded, and protect your peace of mind for the people you love.',
   },
   {
-    theme: 'Keluarga & Tujuan',
-    quote: 'Lelah bekerja terasa ringan ketika kita ingat siapa yang ingin kita bahagiakan sepulang kerja nanti.',
-    reminder: 'Doa keluarga dan senyum Afidah Ilhama Fikri adalah alasan terkuat untuk tetap fokus dan pantang menyerah.',
+    theme: 'Purpose',
+    quote: 'Hard work feels lighter when you know who you are building a future for.',
+    reminder: 'Keep your focus sharp today—every effort is an investment in your family and Afidah Ilhama Fikri.',
   },
   {
-    theme: 'Fokus & Nilai Tambah',
-    quote: 'Uang adalah hasil sampingan dari seberapa nyata masalah orang lain yang berhasil kita selesaikan dengan tulus.',
-    reminder: 'Berikan karya terbaik hari ini; rezeki halal yang berkah akan mengikuti kualitas dan amanah yang kita jaga.',
+    theme: 'Craftsmanship',
+    quote: 'Small details done well today become your reputation tomorrow.',
+    reminder: 'Ship clean work, honor your commitments, and let reliability open bigger doors.',
   },
   {
-    theme: 'Sabar & Bertumbuh',
-    quote: 'Peluang besar sering datang kepada mereka yang tetap tenang, sabar memperbaiki diri, dan siap saat kesempatan tiba.',
-    reminder: 'Tetap jaga kesehatan, jaga hati, dan terus bergerak maju demi masa depan bersama keluarga dan Afidah Ilhama Fikri.',
+    theme: 'Financial Clarity',
+    quote: 'Earning well matters, and managing what you earn with discipline is what builds freedom.',
+    reminder: 'Make thoughtful decisions with your time and money today—your future household will thank you.',
   },
   {
-    theme: 'Keberkahan Harta',
-    quote: 'Bukan hanya seberapa banyak yang masuk hari ini, tetapi seberapa tenang, halal, dan bermanfaat rezeki itu untuk orang-orang tersayang.',
-    reminder: 'Semoga setiap rupiah yang dijemput hari ini membawa keberkahan, kelapangan, dan kebahagiaan.',
+    theme: 'Momentum',
+    quote: 'One focused hour before noon is worth more than three distracted hours later.',
+    reminder: 'Start with the task that moves the needle most, then enjoy your day without guilt.',
   },
   {
-    theme: 'Keberanian Melangkah',
-    quote: 'Satu proposal yang dikirim hari ini atau satu masalah yang diselesaikan tuntas jauh lebih berharga daripada seribu rencana yang ditunda.',
-    reminder: 'Maju selangkah lagi hari ini untuk cita-cita hidup yang mapan dan penuh syukur bersama Afidah Ilhama Fikri.',
+    theme: 'Resilience',
+    quote: 'Slow days are not wasted days as long as you stay in the game and keep learning.',
+    reminder: 'Be patient with the timeline. Stability for your family and Afidah Ilhama Fikri is built brick by brick.',
   },
   {
-    theme: 'Ketekunan',
-    quote: 'Hasil besar jarang datang dalam semalam, tetapi selalu lahir dari kebiasaan disiplin yang dijaga setiap pagi.',
-    reminder: 'Mulai pagi ini dengan tenang; keluarga selalu mendoakan kelancaran setiap urusanmu.',
+    theme: 'Opportunity',
+    quote: 'Prepared people do not wait for luck; they recognize good opportunities the moment they appear.',
+    reminder: 'Stay sharp, keep improving your skills, and put your best work forward today.',
   },
   {
-    theme: 'Syukur & Cukup',
-    quote: 'Hati yang bersyukur membuat rezeki terasa luas, sementara usaha yang konsisten membuat masa depan semakin kokoh.',
-    reminder: 'Jaga keseimbangan antara mengejar target finansial dan menikmati waktu bersama orang-orang tersayang.',
+    theme: 'Balance',
+    quote: 'Ambition without peace burns you out; steady focus lets you win and still enjoy life.',
+    reminder: 'Work hard during work hours, then be fully present for your family and Afidah Ilhama Fikri.',
   },
   {
-    theme: 'Kemandirian Finansial',
-    quote: 'Mengelola keuangan dengan rapi sama pentingnya dengan mencari pemasukan baru; keduanya menjaga ketenangan hidup jangka panjang.',
-    reminder: 'Setiap keputusan bijak hari ini mendekatkan kita pada kehidupan keluarga yang stabil dan tenteram.',
+    theme: 'Ownership',
+    quote: 'Take full ownership of your output, and you never have to worry about your worth.',
+    reminder: 'Solve the hardest problem on your plate first—everything else gets easier after that.',
   },
   {
-    theme: 'Amanah & Profesional',
-    quote: 'Kepercayaan adalah aset paling mahal. Jaga komunikasi, tepati janji, dan selesaikan pekerjaan dengan hati.',
-    reminder: 'Dari kepercayaan itulah rezeki jangka panjang mengalir untuk membahagiakan keluarga dan Afidah Ilhama Fikri.',
+    theme: 'Long-Term Thinking',
+    quote: 'Real wealth is built by stacking good habits, honest income, and calm decisions over time.',
+    reminder: 'Stay disciplined today. You are laying a foundation that lasts.',
   },
   {
-    theme: 'Energi Pagi',
-    quote: 'Pagi adalah kesempatan baru untuk memperbaiki kemarin, menjemput peluang baru, dan menjaga semangat tetap menyala.',
-    reminder: 'Tarik napas, niatkan karena kebaikan, dan hadapi hari ini dengan percaya diri.',
+    theme: 'Gratitude & Drive',
+    quote: 'Appreciate how far you have come, while staying hungry enough to keep growing.',
+    reminder: 'Do work today that makes your family and Afidah Ilhama Fikri proud.',
   },
   {
-    theme: 'Bahagia Bersama',
-    quote: 'Kesuksesan sejati terasa lengkap ketika bisa berbagi tawa, ketenangan, dan rasa aman bersama keluarga serta pasangan tercinta.',
-    reminder: 'Semangat terus berkarya dan menjemput rezeki terbaik untuk masa depan bersama Afidah Ilhama Fikri.',
+    theme: 'Simplicity',
+    quote: 'Do fewer things, do them better, and finish what you start.',
+    reminder: 'Clarity creates speed. Keep today simple and intentional.',
+  },
+  {
+    theme: 'Trust',
+    quote: 'Being easy to work with and dependable under pressure is a rare competitive edge.',
+    reminder: 'Communicate clearly, deliver on time, and let your work speak for itself.',
+  },
+  {
+    theme: 'Health & Energy',
+    quote: 'Your energy is the engine behind everything you earn and everyone you care for.',
+    reminder: 'Drink water, take breaks when needed, and take care of yourself for your family and Afidah Ilhama Fikri.',
+  },
+  {
+    theme: 'Courage',
+    quote: 'Send the pitch, ship the feature, and ask for what your work is worth.',
+    reminder: 'Growth lives right outside hesitation. Take one bold, practical step today.',
+  },
+  {
+    theme: 'Consistency',
+    quote: 'Success rarely looks dramatic from the inside—it mostly looks like doing the basics well every day.',
+    reminder: 'Keep stacking small wins today. They add up faster than you think.',
+  },
+  {
+    theme: 'Perspective',
+    quote: 'A good career supports a good life; never forget which one serves which.',
+    reminder: 'Chase meaningful work, build financial peace, and keep happiness at home at the center.',
+  },
+  {
+    theme: 'Integrity',
+    quote: 'Clean income and clear sleep go hand in hand.',
+    reminder: 'Keep your standards high today—for yourself, your family, and Afidah Ilhama Fikri.',
+  },
+  {
+    theme: 'Adaptability',
+    quote: 'Tools change fast, but clear thinking and problem-solving never go out of style.',
+    reminder: 'Stay curious today. Every problem you figure out raises your value.',
+  },
+  {
+    theme: 'Stewardship',
+    quote: 'Financial peace starts long before you hit your target number—it starts with how you handle today.',
+    reminder: 'Track what matters, spend intentionally, and keep building.',
+  },
+  {
+    theme: 'Presence',
+    quote: 'Give your full attention to whatever is in front of you right now.',
+    reminder: 'Finish your deep work cleanly so your evenings belong to rest, family, and Afidah Ilhama Fikri.',
+  },
+  {
+    theme: 'Execution',
+    quote: 'Plans only turn into income when they meet consistent execution.',
+    reminder: 'Pick one concrete goal for today and see it all the way through.',
+  },
+  {
+    theme: 'Calm Confidence',
+    quote: 'You do not have to prove anything loudly—just keep building real results quietly.',
+    reminder: 'Let patience and skill carry you forward today.',
+  },
+  {
+    theme: 'Patience',
+    quote: 'Good seeds take time underground before anything shows above the surface.',
+    reminder: 'Keep putting in honest effort. Your family and Afidah Ilhama Fikri are worth every bit of patience.',
+  },
+  {
+    theme: 'Initiative',
+    quote: 'Look for what needs fixing before anyone asks, and you become indispensable.',
+    reminder: 'Bring thoughtful solutions to the table today.',
+  },
+  {
+    theme: 'Joy in Work',
+    quote: 'Satisfaction comes from doing difficult work well and knowing why it matters.',
+    reminder: 'Stay light-hearted, stay focused, and enjoy the process today.',
+  },
+  {
+    theme: 'Forward Motion',
+    quote: 'Yesterday is done; today is a clean slate to earn, learn, and live well.',
+    reminder: 'Make today count for your future with your family and Afidah Ilhama Fikri.',
+  },
+  {
+    theme: 'Finish Strong',
+    quote: 'Closing loops and finishing small commitments builds unstoppable confidence.',
+    reminder: 'Clear one lingering task today and keep your momentum clean.',
+  },
+  {
+    theme: 'Grateful Heart',
+    quote: 'A calm mind, honest work, and people who love you are already a strong foundation for wealth.',
+    reminder: 'Step into the day with gratitude and steady effort for your family and Afidah Ilhama Fikri.',
   },
 ];
 
@@ -82,7 +167,7 @@ export function getDailyMorningMotivation(now = new Date()): {
   entry: MotivationEntry;
   html: string;
 } {
-  const jakartaFormatter = new Intl.DateTimeFormat('id-ID', {
+  const jakartaFormatter = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Jakarta',
     weekday: 'long',
     day: 'numeric',
@@ -91,21 +176,21 @@ export function getDailyMorningMotivation(now = new Date()): {
   });
   const dateLabel = jakartaFormatter.format(now);
 
-  // Compute deterministic Jakarta day number so quote rotates daily
+  // Rotate deterministically by Asia/Jakarta calendar day so each day is distinct
   const jakartaOffsetMs = 7 * 60 * 60 * 1000;
   const dayIndex = Math.floor((now.getTime() + jakartaOffsetMs) / (24 * 60 * 60 * 1000));
   const entry = MORNING_MOTIVATIONS[Math.abs(dayIndex) % MORNING_MOTIVATIONS.length];
 
   const html = [
-    `<b>Selamat Pagi, Hilman</b>`,
+    `<b>Good Morning, Hilman</b>`,
     `<i>${dateLabel} · 07:30 WIB</i>`,
     '',
-    `<b>[${entry.theme}]</b>`,
+    `<b>${entry.theme}</b>`,
     `"${entry.quote}"`,
     '',
     `${entry.reminder}`,
     '',
-    `Bismillah — semangat menjemput rezeki halal, tetap bahagia, dan jaga kesehatan untuk keluarga &amp; <b>Afidah Ilhama Fikri</b>.`,
+    `Wishing you a calm, productive, and rewarding day—for your family and <b>Afidah Ilhama Fikri</b>.`,
   ].join('\n');
 
   return { dateLabel, entry, html };

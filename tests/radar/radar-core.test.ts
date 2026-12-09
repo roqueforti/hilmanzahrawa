@@ -298,8 +298,10 @@ test('10. Personal finance parser handles IDR/USD shorthands and command help te
   assert.ok(help.includes('/saldo'));
 });
 
-test('11. Morning motivation generator includes family & Afidah Ilhama Fikri', () => {
-  const m = getDailyMorningMotivation(new Date('2026-12-09T00:30:00Z'));
-  assert.ok(m.html.includes('Afidah Ilhama Fikri'));
-  assert.ok(m.html.includes('07:30 WIB'));
+test('11. Morning motivation generator includes family & Afidah Ilhama Fikri and rotates daily', () => {
+  const day1 = getDailyMorningMotivation(new Date('2026-12-09T00:30:00Z'));
+  const day2 = getDailyMorningMotivation(new Date('2026-12-10T00:30:00Z'));
+  assert.ok(day1.html.includes('Afidah Ilhama Fikri'));
+  assert.ok(day1.html.includes('07:30 WIB'));
+  assert.notEqual(day1.entry.quote, day2.entry.quote);
 });
