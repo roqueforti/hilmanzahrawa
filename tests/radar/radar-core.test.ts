@@ -22,7 +22,10 @@ import {
   parseFinanceCommandArgs,
   parseMoneyAmount,
 } from '../../src/lib/radar/finance';
-import { buildTelegramHelpText } from '../../src/lib/radar/telegram-commands';
+import {
+  buildTelegramHelpText,
+} from '../../src/lib/radar/telegram-commands';
+import { getDailyMorningMotivation } from '../../src/lib/radar/morning-motivation';
 import {
   DEFAULT_PREFERENCES,
   INITIAL_VERIFIED_EXPERIENCES,
@@ -293,4 +296,10 @@ test('10. Personal finance parser handles IDR/USD shorthands and command help te
   assert.ok(help.includes('/radar'));
   assert.ok(help.includes('/out'));
   assert.ok(help.includes('/saldo'));
+});
+
+test('11. Morning motivation generator includes family & Afidah Ilhama Fikri', () => {
+  const m = getDailyMorningMotivation(new Date('2026-12-09T00:30:00Z'));
+  assert.ok(m.html.includes('Afidah Ilhama Fikri'));
+  assert.ok(m.html.includes('07:30 WIB'));
 });
