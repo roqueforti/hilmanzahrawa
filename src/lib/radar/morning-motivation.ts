@@ -8,7 +8,7 @@ const MORNING_MOTIVATIONS: MotivationEntry[] = [
   {
     theme: 'Steady Work',
     quote: 'Quiet, consistent execution beats bursts of motivation every single time.',
-    reminder: 'Build something solid today—one step closer to the life you are creating for your family and Afidah Ilhama Fikri.',
+    reminder: 'Build something solid today—one step closer to the life you are creating for Mom, Dad, Favian, and Afidah Ilhama Fikri (my beloved gf).',
   },
   {
     theme: 'Value & Income',
@@ -23,7 +23,7 @@ const MORNING_MOTIVATIONS: MotivationEntry[] = [
   {
     theme: 'Purpose',
     quote: 'Hard work feels lighter when you know who you are building a future for.',
-    reminder: 'Keep your focus sharp today—every effort is an investment in your family and Afidah Ilhama Fikri.',
+    reminder: 'Keep your focus sharp today—every effort is an investment in Mom, Dad, Favian, and Afidah Ilhama Fikri.',
   },
   {
     theme: 'Craftsmanship',
@@ -43,7 +43,7 @@ const MORNING_MOTIVATIONS: MotivationEntry[] = [
   {
     theme: 'Resilience',
     quote: 'Slow days are not wasted days as long as you stay in the game and keep learning.',
-    reminder: 'Be patient with the timeline. Stability for your family and Afidah Ilhama Fikri is built brick by brick.',
+    reminder: 'Be patient with the timeline. Stability for Mom, Dad, Favian, and Afidah Ilhama Fikri is built brick by brick.',
   },
   {
     theme: 'Opportunity',
@@ -53,7 +53,7 @@ const MORNING_MOTIVATIONS: MotivationEntry[] = [
   {
     theme: 'Balance',
     quote: 'Ambition without peace burns you out; steady focus lets you win and still enjoy life.',
-    reminder: 'Work hard during work hours, then be fully present for your family and Afidah Ilhama Fikri.',
+    reminder: 'Work hard during work hours, then be fully present for Mom, Dad, Favian, and Afidah Ilhama Fikri.',
   },
   {
     theme: 'Ownership',
@@ -68,7 +68,7 @@ const MORNING_MOTIVATIONS: MotivationEntry[] = [
   {
     theme: 'Gratitude & Drive',
     quote: 'Appreciate how far you have come, while staying hungry enough to keep growing.',
-    reminder: 'Do work today that makes your family and Afidah Ilhama Fikri proud.',
+    reminder: 'Do work today that makes Mom, Dad, Favian, and Afidah Ilhama Fikri proud.',
   },
   {
     theme: 'Simplicity',
@@ -83,7 +83,7 @@ const MORNING_MOTIVATIONS: MotivationEntry[] = [
   {
     theme: 'Health & Energy',
     quote: 'Your energy is the engine behind everything you earn and everyone you care for.',
-    reminder: 'Drink water, take breaks when needed, and take care of yourself for your family and Afidah Ilhama Fikri.',
+    reminder: 'Drink water, take breaks when needed, and take care of yourself for Mom, Dad, Favian, and Afidah Ilhama Fikri.',
   },
   {
     theme: 'Courage',
@@ -103,7 +103,7 @@ const MORNING_MOTIVATIONS: MotivationEntry[] = [
   {
     theme: 'Integrity',
     quote: 'Clean income and clear sleep go hand in hand.',
-    reminder: 'Keep your standards high today—for yourself, your family, and Afidah Ilhama Fikri.',
+    reminder: 'Keep your standards high today—for yourself, Mom, Dad, Favian, and Afidah Ilhama Fikri.',
   },
   {
     theme: 'Adaptability',
@@ -118,7 +118,7 @@ const MORNING_MOTIVATIONS: MotivationEntry[] = [
   {
     theme: 'Presence',
     quote: 'Give your full attention to whatever is in front of you right now.',
-    reminder: 'Finish your deep work cleanly so your evenings belong to rest, family, and Afidah Ilhama Fikri.',
+    reminder: 'Finish your deep work cleanly so your evenings belong to rest, Mom, Dad, Favian, and Afidah Ilhama Fikri.',
   },
   {
     theme: 'Execution',
@@ -133,7 +133,7 @@ const MORNING_MOTIVATIONS: MotivationEntry[] = [
   {
     theme: 'Patience',
     quote: 'Good seeds take time underground before anything shows above the surface.',
-    reminder: 'Keep putting in honest effort. Your family and Afidah Ilhama Fikri are worth every bit of patience.',
+    reminder: 'Keep putting in honest effort. Mom, Dad, Favian, and Afidah Ilhama Fikri are worth every bit of patience.',
   },
   {
     theme: 'Initiative',
@@ -148,7 +148,7 @@ const MORNING_MOTIVATIONS: MotivationEntry[] = [
   {
     theme: 'Forward Motion',
     quote: 'Yesterday is done; today is a clean slate to earn, learn, and live well.',
-    reminder: 'Make today count for your future with your family and Afidah Ilhama Fikri.',
+    reminder: 'Make today count for your future with Mom, Dad, Favian, and Afidah Ilhama Fikri.',
   },
   {
     theme: 'Finish Strong',
@@ -158,7 +158,7 @@ const MORNING_MOTIVATIONS: MotivationEntry[] = [
   {
     theme: 'Grateful Heart',
     quote: 'A calm mind, honest work, and people who love you are already a strong foundation for wealth.',
-    reminder: 'Step into the day with gratitude and steady effort for your family and Afidah Ilhama Fikri.',
+    reminder: 'Step into the day with gratitude and steady effort for Mom, Dad, Favian, and Afidah Ilhama Fikri.',
   },
 ];
 
@@ -190,7 +190,7 @@ export function getDailyMorningMotivation(now = new Date()): {
     '',
     `${entry.reminder}`,
     '',
-    `Wishing you a calm, productive, and rewarding day—for your family and <b>Afidah Ilhama Fikri</b>.`,
+    `Wishing you a calm, productive, and rewarding day—for <b>Mom, Dad, Favian</b>, and <b>Afidah Ilhama Fikri</b> (my beloved gf).`,
   ].join('\n');
 
   return { dateLabel, entry, html };
