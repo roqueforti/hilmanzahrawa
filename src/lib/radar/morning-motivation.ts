@@ -8,7 +8,7 @@ const MORNING_MOTIVATIONS: MotivationEntry[] = [
   {
     theme: 'Steady Work',
     quote: 'Quiet, consistent execution beats bursts of motivation every single time.',
-    reminder: 'Build something solid today—one step closer to the life you are creating for Mom, Dad, Favian, and Afidah Ilhama Fikri (my beloved gf).',
+    reminder: 'Build something solid today—one step closer to the life you are creating for Mom, Dad, Favian, and my future wife, Afidah Ilhama Fikri.',
   },
   {
     theme: 'Value & Income',
@@ -190,7 +190,7 @@ export function getDailyMorningMotivation(now = new Date()): {
     '',
     `${entry.reminder}`,
     '',
-    `Wishing you a calm, productive, and rewarding day—for <b>Mom, Dad, Favian</b>, and <b>Afidah Ilhama Fikri</b> (my beloved gf).`,
+    `Wishing you a calm, productive, and rewarding day—for <b>Mom, Dad, Favian</b>, and my future wife, <b>Afidah Ilhama Fikri</b>.`,
   ].join('\n');
 
   return { dateLabel, entry, html };
