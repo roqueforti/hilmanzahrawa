@@ -16,6 +16,11 @@ import {
   upsertFinanceGoal,
 } from './finance';
 import { loadRadarProfileById } from './profile';
+import {
+  addRoutineHabit,
+  formatRoutineTelegramMessage,
+  getRoutineDashboardData,
+} from './routine';
 import { buildMorningBriefingHtml } from './morning-motivation';
 import {
   classifyOrganizationCategory,
@@ -40,8 +45,8 @@ const APP_BASE_URL = (process.env.APP_URL || 'https://hilmanzahrawa.vercel.app')
 export const MAIN_HOME_KEYBOARD = {
   keyboard: [
     [{ text: 'Job Finding' }, { text: 'Finance' }],
-    [{ text: 'Daily To-Do' }, { text: 'Rekap Malam' }, { text: 'Strava' }],
-    [{ text: 'Rate USD' }, { text: 'Menu Utama' }],
+    [{ text: 'Routine 2027' }, { text: 'Daily To-Do' }, { text: 'Rekap Malam' }],
+    [{ text: 'Strava' }, { text: 'Rate USD' }, { text: 'Menu Utama' }],
   ],
   resize_keyboard: true,
   is_persistent: true,
@@ -81,6 +86,9 @@ const BUTTON_TO_COMMAND: Record<string, string> = {
   'saved': '/saved',
   'applications': '/apps',
   'daily to-do': '/todo',
+  'routine 2027': '/routine',
+  'routine': '/routine',
+  'streak 2027': '/streak',
   'rekap malam': '/rekapmalam',
   'rate usd': '/prompt_rate',
   'strava': '/strava',
@@ -860,6 +868,47 @@ export async function handleTelegramBotCommand(
     return {
       text: `Tagihan bulanan <b>${escapeTelegramHtml(saved.name)}</b> (${formatMoney(saved.amount, saved.currency)}) dicatat jatuh tempo tiap tanggal <b>${saved.due_day}</b>.`,
       replyMarkup: FINANCE_MENU_KEYBOARD,
+    };
+  }
+
+  if (cmd === '/routine' || cmd === '/checklist') {
+    const dateArg = /^\d{4}-\d{2}-\d{2}$/.test(args) ? args : undefined;
+    const data = await getRoutineDashboardData(profileId, dateArg);
+    const formatted = formatRoutineTelegramMessage(data);
+    return {
+      text: formatted.text,
+      replyMarkup: formatted.replyMarkup,
+    };
+  }
+
+  if (cmd === '/streak') {
+    const data = await getRoutineDashboardData(profileId);
+    return {
+      text: [
+        `<b>2027 Routine Challenge — Streak Report</b>`,
+        `Hari ke-<b>${data.dayOfYear}</b> dari ${data.totalDaysInYear}`,
+        `Current Streak (&ge;70%): <b>${data.currentStreak} hari</b>`,
+        `Best Streak: <b>${data.bestStreak} hari</b>`,
+        `Hari Konsisten 2027: <b>${data.consistentDaysInYear} hari</b>`,
+        `Hari ini: <b>${data.completedCount}/${data.totalActiveCount} (${data.completionPct}%)</b>`,
+        '',
+        'Ketik /routine untuk langsung centang checklist hari ini.',
+      ].join('\n'),
+      replyMarkup: MAIN_HOME_KEYBOARD,
+    };
+  }
+
+  if (cmd === '/addhabit') {
+    if (!args) {
+      return {
+        text: 'Format: <code>/addhabit &lt;nama kebiasaan&gt;</code>\nContoh: <code>/addhabit Baca Al-Quran 1 halaman</code>',
+        replyMarkup: MAIN_HOME_KEYBOARD,
+      };
+    }
+    const habit = await addRoutineHabit(profileId, { title: args, category: 'health' });
+    return {
+      text: `Habit baru ditambahkan ke Routine 2027: <b>${escapeTelegramHtml(habit.title)}</b>\nKetik /routine untuk langsung centang.`,
+      replyMarkup: MAIN_HOME_KEYBOARD,
     };
   }
 

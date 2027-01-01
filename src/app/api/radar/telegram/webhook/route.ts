@@ -12,6 +12,7 @@ import {
 } from '@/lib/radar/superbot';
 import {
   answerTelegramCallback,
+  editTelegramMessage,
   escapeTelegramHtml,
   getTelegramFileBase64,
   sendTelegramMessage,
@@ -91,7 +92,11 @@ export async function POST(request: Request) {
       const res = await handleTelegramCallback(profileId, cq.data);
       await answerTelegramCallback(cq.id, res.toast);
       if (res.messageText) {
-        await sendTelegramMessage(res.messageText, res.replyMarkup);
+        if (res.editInPlace && cq.message?.message_id) {
+          await editTelegramMessage(chatId, cq.message.message_id, res.messageText, res.replyMarkup);
+        } else {
+          await sendTelegramMessage(res.messageText, res.replyMarkup);
+        }
       }
     } catch (err) {
       await answerTelegramCallback(cq.id, 'Action failed');

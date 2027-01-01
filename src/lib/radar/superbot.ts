@@ -14,6 +14,11 @@ import {
   recordFinanceTransaction,
 } from './finance';
 import { computeProfileFingerprint, loadRadarProfileById } from './profile';
+import {
+  formatRoutineTelegramMessage,
+  getRoutineDashboardData,
+  toggleRoutineLog,
+} from './routine';
 import { evaluateJobWithAI } from './scoring';
 import { buildJobAlertInlineKeyboard, escapeTelegramHtml } from './telegram';
 import type { JobWithMatch } from './types';
@@ -347,6 +352,7 @@ export async function handleTelegramCallback(
   toast: string;
   messageText?: string;
   replyMarkup?: Record<string, unknown>;
+  editInPlace?: boolean;
 }> {
   const [action, targetId] = callbackData.split(':');
   if (!action || !targetId) {
@@ -414,6 +420,23 @@ export async function handleTelegramCallback(
       toast: updated.is_done ? 'Marked done!' : 'Marked pending',
       messageText: formatted.text,
       replyMarkup: formatted.replyMarkup,
+    };
+  }
+
+  if (action === 'routine_toggle') {
+    const parts = callbackData.split(':');
+    const habitId = parts[1];
+    const logDate = parts[2];
+    if (!habitId) return { toast: 'Habit tidak ditemukan' };
+
+    const toggled = await toggleRoutineLog(profileId, habitId, logDate);
+    const data = await getRoutineDashboardData(profileId, toggled.logDate);
+    const formatted = formatRoutineTelegramMessage(data);
+    return {
+      toast: toggled.isDone ? 'Selesai! Mantap!' : 'Dibatalkan',
+      messageText: formatted.text,
+      replyMarkup: formatted.replyMarkup,
+      editInPlace: true,
     };
   }
 
@@ -552,12 +575,13 @@ export async function calculateFreelanceRateHtml(rawArgs: string): Promise<strin
 // 7. EVENING WRAP-UP SUMMARY
 // ============================================================================
 export async function buildEveningWrapUp(profileId: string): Promise<string> {
-  const [{ ym, ymd, day }, todayFin, tasks, goals, bills] = await Promise.all([
+  const [{ ym, ymd, day }, todayFin, tasks, goals, bills, routine] = await Promise.all([
     Promise.resolve(getJakartaDateParts()),
     getFinanceSummary(profileId, 'today'),
     listTodayTasks(profileId),
     listFinanceGoals(profileId),
     listFinanceBills(profileId),
+    getRoutineDashboardData(profileId),
   ]);
 
   const idr = todayFin.byCurrency?.IDR || { income: 0, expense: 0, net: 0 };
@@ -565,13 +589,27 @@ export async function buildEveningWrapUp(profileId: string): Promise<string> {
   const doneCount = tasks.filter((t) => t.is_done).length;
   const pendingTasks = tasks.filter((t) => !t.is_done);
   const unpaidSoon = bills.filter((b) => b.last_paid_ym !== ym && b.due_day <= day + 5);
+  const pendingHabits = routine.habits.filter((h) => !h.doneOnDate);
 
   const lines = [
     `<b>Evening Wrap-Up (${ymd})</b>`,
     '',
-    `<b>Cashflow Hari Ini:</b>`,
-    `• [IDR] Masuk +${formatMoney(idr.income, 'IDR')} | Keluar -${formatMoney(idr.expense, 'IDR')} | Net <b>${formatMoney(idr.net, 'IDR')}</b>`,
+    `<b>Routine 2027 (Hari ke-${routine.dayOfYear}/${routine.totalDaysInYear}):</b> ${routine.completedCount}/${routine.totalActiveCount} (${routine.completionPct}%) | Sholat: ${routine.prayerDoneCount}/${routine.prayerTotalCount} | Streak: <b>${routine.currentStreak} hari</b>`,
   ];
+
+  if (pendingHabits.length > 0) {
+    lines.push(
+      `Belum dicentang: ${pendingHabits.map((h) => escapeTelegramHtml(h.title)).join(', ')} — ketik /routine untuk selesaikan.`
+    );
+  } else {
+    lines.push('Semua checklist routine hari ini tuntas. Alhamdulillah!');
+  }
+
+  lines.push(
+    '',
+    `<b>Cashflow Hari Ini:</b>`,
+    `• [IDR] Masuk +${formatMoney(idr.income, 'IDR')} | Keluar -${formatMoney(idr.expense, 'IDR')} | Net <b>${formatMoney(idr.net, 'IDR')}</b>`
+  );
   if (usd) {
     lines.push(
       `• [USD] Masuk +${formatMoney(usd.income, 'USD')} | Keluar -${formatMoney(usd.expense, 'USD')} | Net <b>${formatMoney(usd.net, 'USD')}</b>`

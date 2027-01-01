@@ -194,3 +194,45 @@ export async function sendTelegramMessage(
     };
   }
 }
+
+export async function editTelegramMessage(
+  chatId: string | number,
+  messageId: number,
+  htmlText: string,
+  replyMarkup?: Record<string, unknown>
+): Promise<{ ok: boolean; error?: string }> {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  if (!token) {
+    return { ok: false, error: 'TELEGRAM_BOT_TOKEN is not configured' };
+  }
+
+  try {
+    const payload: Record<string, unknown> = {
+      chat_id: chatId,
+      message_id: messageId,
+      text: htmlText,
+      parse_mode: 'HTML',
+      disable_web_page_preview: true,
+    };
+    if (replyMarkup) {
+      payload.reply_markup = replyMarkup;
+    }
+
+    const res = await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => '');
+      return { ok: false, error: `Telegram API ${res.status}: ${errBody.slice(0, 200)}` };
+    }
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : 'Telegram editMessageText failed',
+    };
+  }
+}

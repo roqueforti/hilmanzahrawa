@@ -27,6 +27,11 @@ import {
 } from '../../src/lib/radar/telegram-commands';
 import { getDailyMorningMotivation } from '../../src/lib/radar/morning-motivation';
 import {
+  computeRoutineStreaks,
+  getAllDatesInYear,
+  getDayOfYearFromDateStr,
+} from '../../src/lib/radar/routine';
+import {
   formatDailyTasksMessage,
   generateQuickInvoice,
   parseQuickJobImport,
@@ -368,4 +373,27 @@ test('14. Organization classifier categorizes BUMN, BUMD/BUMC/BUMJ, Gov, Softwar
   );
   assert.equal(parseOrgCategoryFilter('bumj'), 'BUMD');
   assert.equal(parseOrgCategoryFilter('softwarehouse'), 'SOFTWARE_HOUSE');
+});
+
+test('14. 2027 Daily Routine helpers compute 365 days, day-of-year, and streaks accurately', () => {
+  const dates2027 = getAllDatesInYear(2027);
+  assert.equal(dates2027.length, 365);
+  assert.equal(dates2027[0], '2027-01-01');
+  assert.equal(dates2027[364], '2027-12-31');
+
+  assert.equal(getDayOfYearFromDateStr('2027-01-01'), 1);
+  assert.equal(getDayOfYearFromDateStr('2027-02-01'), 32);
+
+  const pctMap = new Map<string, number>([
+    ['2027-01-01', 80],
+    ['2027-01-02', 90],
+    ['2027-01-03', 40],
+    ['2027-01-04', 100],
+    ['2027-01-05', 80],
+    ['2027-01-06', 70],
+  ]);
+  const streaks = computeRoutineStreaks(pctMap, dates2027, '2027-01-06', 70);
+  assert.equal(streaks.currentStreak, 3);
+  assert.equal(streaks.bestStreak, 3);
+  assert.equal(streaks.consistentDays, 5);
 });
