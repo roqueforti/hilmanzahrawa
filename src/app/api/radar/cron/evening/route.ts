@@ -3,6 +3,7 @@ import { verifyCronSecret } from '@/lib/radar/auth';
 import { buildEveningWrapUp } from '@/lib/radar/superbot';
 import { isTelegramConfigured, sendTelegramMessage } from '@/lib/radar/telegram';
 import { getPrimaryRadarProfileId, MAIN_HOME_KEYBOARD } from '@/lib/radar/telegram-commands';
+import { isWhatsAppConfigured, sendWhatsAppMessage } from '@/lib/radar/whatsapp';
 
 async function handleEveningCron(request: Request) {
   if (!verifyCronSecret(request)) {
@@ -21,7 +22,12 @@ async function handleEveningCron(request: Request) {
   if (!res.ok) {
     return NextResponse.json({ error: res.error || 'Telegram send failed' }, { status: 502 });
   }
-  return NextResponse.json({ status: 'ok', sent_at: new Date().toISOString() });
+  let whatsappSent = false;
+  if (isWhatsAppConfigured()) {
+    const waRes = await sendWhatsAppMessage(html);
+    whatsappSent = waRes.ok;
+  }
+  return NextResponse.json({ status: 'ok', whatsapp_sent: whatsappSent, sent_at: new Date().toISOString() });
 }
 
 export async function GET(request: Request) {

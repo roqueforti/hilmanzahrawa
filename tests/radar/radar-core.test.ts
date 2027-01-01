@@ -31,6 +31,7 @@ import {
   getAllDatesInYear,
   getDayOfYearFromDateStr,
 } from '../../src/lib/radar/routine';
+import { formatHtmlToWhatsAppText } from '../../src/lib/radar/whatsapp';
 import {
   formatDailyTasksMessage,
   generateQuickInvoice,
@@ -396,4 +397,9 @@ test('14. 2027 Daily Routine helpers compute 365 days, day-of-year, and streaks 
   assert.equal(streaks.currentStreak, 3);
   assert.equal(streaks.bestStreak, 3);
   assert.equal(streaks.consistentDays, 5);
+});
+
+test('15. WhatsApp formatter converts Telegram HTML tags cleanly', () => {
+  const wa = formatHtmlToWhatsAppText('<b>Morning</b> <i>Quote</i> &amp; <code>/routine</code>');
+  assert.equal(wa, '*Morning* _Quote_ & `/routine`');
 });
