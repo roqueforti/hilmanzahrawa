@@ -1,4 +1,5 @@
-import { getRadarAdminClient } from './auth';
+import crypto from 'node:crypto';
+import { Redis } from '@upstash/redis';
 import { getJakartaDateParts } from './finance';
 
 export type RoutineCategory = 'worship' | 'fitness' | 'health' | 'growth' | 'mindfulness';
@@ -62,6 +63,34 @@ export const DEFAULT_2027_HABITS: Array<{
   { slug: 'baca-refleksi', title: 'Baca / Dzikir & Refleksi', category: 'mindfulness', target_label: '15 menit', sort_order: 90 },
   { slug: 'tidur-cukup', title: 'Tidur Cukup (< 23:00)', category: 'health', target_label: '7-8 jam', sort_order: 100 },
 ];
+
+function getRoutineRedis(): Redis {
+  const url =
+    process.env.UPSTASH_REDIS_REST_URL?.trim() ||
+    process.env.KV_REST_API_URL?.trim();
+  const token =
+    process.env.UPSTASH_REDIS_REST_TOKEN?.trim() ||
+    process.env.KV_REST_API_TOKEN?.trim();
+
+  if (!url || !token) {
+    throw new Error(
+      'Vercel Upstash Redis is not configured yet (missing UPSTASH_REDIS_REST_URL / KV_REST_API_URL).'
+    );
+  }
+  return new Redis({ url, token });
+}
+
+function habitsKey(profileId: string): string {
+  return `routine:v1:${profileId}:habits`;
+}
+
+function dayLogsKey(profileId: string, dateStr: string): string {
+  return `routine:v1:${profileId}:day:${dateStr}`;
+}
+
+function yearLogsKey(profileId: string, year: number): string {
+  return `routine:v1:${profileId}:year:${year}`;
+}
 
 export function isLeapYear(year: number): boolean {
   return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
@@ -132,19 +161,22 @@ function slugifyHabit(input: string): string {
   );
 }
 
-export async function ensureDefaultRoutineHabits(profileId: string): Promise<RoutineHabit[]> {
-  const admin = getRadarAdminClient();
-  const { data: existing } = await admin
-    .from('routine_habits')
-    .select('*')
-    .eq('profile_id', profileId)
-    .order('sort_order', { ascending: true });
+function stableHabitId(profileId: string, slug: string): string {
+  const hex = crypto.createHash('sha1').update(`${profileId}:${slug}`).digest('hex');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+}
 
-  if (existing && existing.length > 0) {
-    return existing as RoutineHabit[];
+export async function ensureDefaultRoutineHabits(profileId: string): Promise<RoutineHabit[]> {
+  const redis = getRoutineRedis();
+  const key = habitsKey(profileId);
+  const existing = await redis.get<RoutineHabit[]>(key);
+
+  if (Array.isArray(existing) && existing.length > 0) {
+    return existing.sort((a, b) => a.sort_order - b.sort_order);
   }
 
-  const rows = DEFAULT_2027_HABITS.map((h) => ({
+  const seeded: RoutineHabit[] = DEFAULT_2027_HABITS.map((h) => ({
+    id: stableHabitId(profileId, h.slug),
     profile_id: profileId,
     slug: h.slug,
     title: h.title,
@@ -154,13 +186,8 @@ export async function ensureDefaultRoutineHabits(profileId: string): Promise<Rou
     is_active: true,
   }));
 
-  const { data: inserted } = await admin
-    .from('routine_habits')
-    .upsert(rows, { onConflict: 'profile_id,slug' })
-    .select('*')
-    .order('sort_order', { ascending: true });
-
-  return (inserted || []) as RoutineHabit[];
+  await redis.set(key, seeded);
+  return seeded;
 }
 
 export async function getRoutineDashboardData(
@@ -168,7 +195,7 @@ export async function getRoutineDashboardData(
   requestedDate?: string,
   year = 2027
 ): Promise<RoutineDashboardData> {
-  const admin = getRadarAdminClient();
+  const redis = getRoutineRedis();
   const todayDate = getJakartaDateParts().ymd;
   const selectedDate =
     requestedDate && /^\d{4}-\d{2}-\d{2}$/.test(requestedDate) ? requestedDate : todayDate;
@@ -177,28 +204,34 @@ export async function getRoutineDashboardData(
   const activeHabits = allHabits.filter((h) => h.is_active);
   const activeIds = new Set(activeHabits.map((h) => h.id));
 
-  const yearStart = `${year}-01-01`;
-  const yearEnd = `${year}-12-31`;
-
-  const { data: logs } = await admin
-    .from('routine_logs')
-    .select('habit_id, log_date, is_done')
-    .eq('profile_id', profileId)
-    .eq('is_done', true)
-    .gte('log_date', yearStart)
-    .lte('log_date', yearEnd);
+  // Year hash stores keys "<date>:<habitId>" -> 1
+  const yearMap = (await redis.hgetall<Record<string, number>>(yearLogsKey(profileId, year))) || {};
 
   const selectedDateDoneSet = new Set<string>();
   const habitYearCounts = new Map<string, number>();
   const dateDoneCounts = new Map<string, number>();
 
-  for (const row of logs || []) {
-    if (!activeIds.has(row.habit_id)) continue;
-    if (row.log_date === selectedDate) {
-      selectedDateDoneSet.add(row.habit_id);
+  for (const [entryKey, val] of Object.entries(yearMap)) {
+    if (!val) continue;
+    const sep = entryKey.indexOf(':');
+    if (sep <= 0) continue;
+    const logDate = entryKey.slice(0, sep);
+    const habitId = entryKey.slice(sep + 1);
+    if (!activeIds.has(habitId)) continue;
+
+    if (logDate === selectedDate) {
+      selectedDateDoneSet.add(habitId);
     }
-    habitYearCounts.set(row.habit_id, (habitYearCounts.get(row.habit_id) ?? 0) + 1);
-    dateDoneCounts.set(row.log_date, (dateDoneCounts.get(row.log_date) ?? 0) + 1);
+    habitYearCounts.set(habitId, (habitYearCounts.get(habitId) ?? 0) + 1);
+    dateDoneCounts.set(logDate, (dateDoneCounts.get(logDate) ?? 0) + 1);
+  }
+
+  // Also ensure day set is synced if year != 2027 or selectedDate is outside `year`
+  if (!selectedDate.startsWith(`${year}-`)) {
+    const dayMembers = await redis.smembers(dayLogsKey(profileId, selectedDate));
+    for (const id of dayMembers) {
+      if (activeIds.has(id)) selectedDateDoneSet.add(id);
+    }
   }
 
   const totalActiveCount = activeHabits.length;
@@ -256,29 +289,28 @@ export async function toggleRoutineLog(
   logDate?: string,
   forceState?: boolean
 ): Promise<{ habitId: string; logDate: string; isDone: boolean }> {
-  const admin = getRadarAdminClient();
+  const redis = getRoutineRedis();
   const dateStr =
     logDate && /^\d{4}-\d{2}-\d{2}$/.test(logDate) ? logDate : getJakartaDateParts().ymd;
+  const year = Number(dateStr.slice(0, 4)) || 2027;
+  const dKey = dayLogsKey(profileId, dateStr);
+  const yKey = yearLogsKey(profileId, year);
+  const field = `${dateStr}:${habitId}`;
 
-  const { data: existing } = await admin
-    .from('routine_logs')
-    .select('id, is_done')
-    .eq('profile_id', profileId)
-    .eq('habit_id', habitId)
-    .eq('log_date', dateStr)
-    .maybeSingle();
+  const currentlyDone = Boolean(await redis.sismember(dKey, habitId));
+  const nextDone = typeof forceState === 'boolean' ? forceState : !currentlyDone;
 
-  const nextDone = typeof forceState === 'boolean' ? forceState : !(existing?.is_done ?? false);
-
-  await admin.from('routine_logs').upsert(
-    {
-      profile_id: profileId,
-      habit_id: habitId,
-      log_date: dateStr,
-      is_done: nextDone,
-    },
-    { onConflict: 'habit_id,log_date' }
-  );
+  if (nextDone) {
+    await Promise.all([
+      redis.sadd(dKey, habitId),
+      redis.hset(yKey, { [field]: 1 }),
+    ]);
+  } else {
+    await Promise.all([
+      redis.srem(dKey, habitId),
+      redis.hdel(yKey, field),
+    ]);
+  }
 
   return { habitId, logDate: dateStr, isDone: nextDone };
 }
@@ -287,50 +319,45 @@ export async function addRoutineHabit(
   profileId: string,
   input: { title: string; category?: RoutineCategory; target_label?: string }
 ): Promise<RoutineHabit> {
-  const admin = getRadarAdminClient();
-  await ensureDefaultRoutineHabits(profileId);
-
-  const { data: existing } = await admin
-    .from('routine_habits')
-    .select('sort_order')
-    .eq('profile_id', profileId)
-    .order('sort_order', { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  const nextOrder = (existing?.sort_order ?? 100) + 10;
+  const redis = getRoutineRedis();
+  const habits = await ensureDefaultRoutineHabits(profileId);
   const slug = slugifyHabit(input.title);
+  const existingIdx = habits.findIndex((h) => h.slug === slug);
+  const maxOrder = habits.reduce((acc, h) => Math.max(acc, h.sort_order), 100);
 
-  const { data, error } = await admin
-    .from('routine_habits')
-    .upsert(
-      {
-        profile_id: profileId,
-        slug,
-        title: input.title.trim(),
-        category: input.category || 'health',
-        target_label: (input.target_label || '').trim(),
-        sort_order: nextOrder,
-        is_active: true,
-      },
-      { onConflict: 'profile_id,slug' }
-    )
-    .select('*')
-    .single();
-
-  if (error || !data) {
-    throw new Error(error?.message || 'Failed to save habit');
+  let saved: RoutineHabit;
+  if (existingIdx >= 0) {
+    saved = {
+      ...habits[existingIdx],
+      title: input.title.trim(),
+      category: input.category || habits[existingIdx].category,
+      target_label: (input.target_label ?? habits[existingIdx].target_label).trim(),
+      is_active: true,
+    };
+    habits[existingIdx] = saved;
+  } else {
+    saved = {
+      id: stableHabitId(profileId, slug),
+      profile_id: profileId,
+      slug,
+      title: input.title.trim(),
+      category: input.category || 'health',
+      target_label: (input.target_label || '').trim(),
+      sort_order: maxOrder + 10,
+      is_active: true,
+    };
+    habits.push(saved);
   }
-  return data as RoutineHabit;
+
+  await redis.set(habitsKey(profileId), habits);
+  return saved;
 }
 
 export async function archiveRoutineHabit(profileId: string, habitId: string): Promise<void> {
-  const admin = getRadarAdminClient();
-  await admin
-    .from('routine_habits')
-    .update({ is_active: false })
-    .eq('id', habitId)
-    .eq('profile_id', profileId);
+  const redis = getRoutineRedis();
+  const habits = await ensureDefaultRoutineHabits(profileId);
+  const updated = habits.map((h) => (h.id === habitId ? { ...h, is_active: false } : h));
+  await redis.set(habitsKey(profileId), updated);
 }
 
 export function formatRoutineTelegramMessage(
